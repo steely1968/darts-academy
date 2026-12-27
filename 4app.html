@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#111111">
+<title>Two Player Darts</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#f1f1f1;color:#222;overflow-x:hidden}
+header{background:#111;color:white;text-align:center;padding:4px 8px;position:relative}
+header h1{font-size:18px}
+header p{font-size:10px;color:#ccc;margin-top:1px}
+.home-link{position:absolute;right:8px;top:50%;transform:translateY(-50%);color:white;text-decoration:none;font-size:9px;font-weight:bold;padding:3px 5px;border:1px solid #777;border-radius:5px}
+main{width:100%;max-width:650px;margin:auto;padding:2px}
+.panel{background:white;border-radius:8px;padding:4px;margin-bottom:3px;box-shadow:0 2px 5px #0001}
+.scores{display:grid;grid-template-columns:1fr 1fr;gap:4px}
+.player{border:2px solid #ddd;border-radius:7px;padding:2px;text-align:center}
+.player.active{border-color:#d49b29;background:#fff9e9}
+.player-name{font-size:11px;font-weight:bold;padding:1px;cursor:pointer}
+.remaining{font-size:26px;font-weight:bold;font-variant-numeric:tabular-nums}
+.player.active .remaining{color:#a36a00}
+.visit{font-size:9px;color:#666}
+.accuracy{font-size:9px;font-weight:bold;color:#218b50;margin-top:1px}
+.turn-heading{text-align:center;font-weight:bold;font-size:12px;margin-bottom:3px}
+.dart-slots{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.dart-slot{background:#eee;border-radius:6px;padding:3px 2px;text-align:center;min-height:34px}
+.dart-slot strong{display:block;font-size:16px}
+.dart-slot span{font-size:9px;color:#777}
+.game-message{text-align:center;font-size:10px;color:#555;margin-top:1px}
+.board-panel{padding:3px;overflow:hidden}
+.board-wrap{width:100%;aspect-ratio:1/1;background:#171717;border-radius:8px;overflow:hidden;touch-action:none;position:relative}
+#board{display:block;width:100%;height:100%;touch-action:none}
+.darts-logo{position:absolute;top:8px;right:8px;width:55px;height:55px;object-fit:contain;z-index:2;pointer-events:none}
+.board-instruction{text-align:center;font-size:10px;color:#666;padding:3px 2px 1px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+button{border:0;border-radius:7px;padding:7px 3px;font-size:11px;font-weight:bold;cursor:pointer;touch-action:manipulation}
+.secondary{background:#e8e8e8;color:#222}
+button:disabled{opacity:.4;cursor:not-allowed}
+.checkout{text-align:center;font-weight:bold;color:#a36a00;margin-top:2px;font-size:11px}
+.settings-title{text-align:center;font-weight:bold;font-size:12px;margin-bottom:4px}
+.settings-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.setting{background:#f1f1f1;border-radius:6px;padding:4px 2px;text-align:center}
+.setting label{display:block;font-size:9px;font-weight:bold;margin-bottom:3px}
+.setting input{
+width:100%;
+min-width:0;
+border:2px solid #aaa;
+border-radius:5px;
+padding:5px 2px;
+text-align:center;
+font-size:17px;
+font-weight:bold;
+background:white;
+color:#111;
+pointer-events:auto;
+-webkit-appearance:none;
+appearance:none;
+user-select:text;
+-webkit-user-select:text;
+}
+.setting input:focus{outline:2px solid #d49b29;border-color:#a36a00}
+.setting small{font-size:8px;color:#666}
+.settings-note{text-align:center;font-size:9px;color:#666;margin-top:3px}
+footer{text-align:center;color:#777;font-size:9px;padding:2px}
+
+@media(max-width:360px){
+.setting label{font-size:8px}
+.setting input{font-size:15px}
+}
+
+@media(min-width:600px){
+main{padding:8px}
+.panel{padding:7px;margin-bottom:5px}
+.board-panel{padding:8px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<a class="home-link" href="https://darts-academy.com">⌂ HOME</a>
+<h1>TWO PLAYER DARTS</h1>
+<p>Human Player · Virtual Opponent</p>
+</header>
+
+<main>
+
+<div class="panel">
+<div class="settings-title">VIRTUAL OPPONENT POWER SETTINGS</div>
+<div class="settings-grid">
+
+<div class="setting">
+<label for="treblePower">TREBLE / BULL</label>
+<input id="treblePower" type="text" inputmode="decimal" value="65" autocomplete="off" spellcheck="false">
+<small>% chance</small>
+</div>
+
+<div class="setting">
+<label for="doublePower">DOUBLE / 25</label>
+<input id="doublePower" type="text" inputmode="decimal" value="50" autocomplete="off" spellcheck="false">
+<small>% chance</small>
+</div>
+
+<div class="setting">
+<label for="singlePower">SINGLES</label>
+<input id="singlePower" type="text" inputmode="decimal" value="90" autocomplete="off" spellcheck="false">
+<small>% chance</small>
+</div>
+
+</div>
+<div class="settings-note">
+Treble percentage also controls inner bull (50). Double percentage also controls outer bull (25).
+</div>
+</div>
+
+<div class="panel">
+<div class="scores">
+<div class="player active" id="playerBox0">
+<div class="player-name" id="playerName0" onclick="editPlayerName()">PLAYER 1</div>
+<div class="remaining" id="score0">501</div>
+<div class="visit" id="visit0">At the oche</div>
+</div>
+
+<div class="player" id="playerBox1">
+<div class="player-name">VIRTUAL OPPONENT</div>
+<div class="remaining" id="score1">501</div>
+<div class="visit" id="visit1">Waiting</div>
+<div class="accuracy" id="accuracy1">ACCURACY: 0%</div>
+</div>
+</div>
+</div>
+
+<div class="panel">
+<div class="turn-heading" id="turnHeading">PLAYER 1 — YOUR TURN</div>
+<div class="dart-slots">
+<div class="dart-slot"><strong id="dart1">—</strong><span>DART 1</span></div>
+<div class="dart-slot"><strong id="dart2">—</strong><span>DART 2</span></div>
+<div class="dart-slot"><strong id="dart3">—</strong><span>DART 3</span></div>
+</div>
+<div class="game-message" id="message"></div>
+<div class="checkout" id="checkout"></div>
+</div>
+
+<div class="panel board-panel">
+<div class="board-wrap">
+<svg id="board" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid meet"></svg>
+<img src="/images/darts-logo.webp" class="darts-logo" alt="Darts Logo">
+</div>
+<div class="board-instruction" id="boardInstruction">
+Touch the board to magnify that area.
+</div>
+</div>
+
+<div class="panel">
+<div class="controls">
+<button class="secondary" onclick="undoLast()">UNDO LAST DART</button>
+<button class="secondary" id="newLegButton" onclick="startNextLeg()" disabled>NEW LEG</button>
+<button class="secondary" onclick="newGame()">NEW GAME</button>
+</div>
+</div>
+
+</main>
+
+<footer>Darts · Human vs Virtual · 501 Double Out</footer>
+
+<script>
+const NS="http://www.w3.org/2000/svg";
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const R={
+outer:250,
+doubleInner:230,
+trebleOuter:157.35,
+trebleInner:135,
+outerBull:23.38,
+bull:9.34
+};
+
+const FULL_VIEW="0 0 600 600";
+
+let playerNames=["PLAYER 1","VIRTUAL OPPONENT"];
+let scores=[501,501];
+let player=0;
+let darts=[];
+let phase="aim";
+let markers=[];
+let gameOver=false;
+let visitStartScore=501;
+let startingPlayer=0;
+let legWins=[0,0];
+
+let virtualThrows=0;
+let virtualHits=0;
+let virtualTimer=null;
+
+let totalDartsThrown=[0,0];
+
+let probabilities={
+treble:65,
+double:50,
+single:90
+};
+
+const svg=document.getElementById("board");
+
+/* SETTINGS */
+
+function readSettings(){
+
+const t=document.getElementById("treblePower");
+const d=document.getElementById("doublePower");
+const s=document.getElementById("singlePower");
+
+function clean(input,previous){
+const raw=input.value.trim();
+if(raw==="")return previous;
+const n=Number(raw);
+if(!Number.isFinite(n))return previous;
+return Math.max(0,Math.min(100,n));
+}
+
+probabilities={
+treble:clean(t,probabilities.treble),
+double:clean(d,probabilities.double),
+single:clean(s,probabilities.single)
+};
+}
+
+function chance(percent){
+return Math.random()*100<percent;
+}
+
+/* CHECKOUT CALCULATOR */
+
+const checkoutThrows=[];
+
+for(let n=1;n<=20;n++){
+checkoutThrows.push({score:n,label:"S"+n,type:"single"});
+checkoutThrows.push({score:n*2,label:"D"+n,type:"double"});
+checkoutThrows.push({score:n*3,label:"T"+n,type:"treble"});
+}
+
+checkoutThrows.push({score:25,label:"25",type:"outerbull"});
+checkoutThrows.push({score:50,label:"BULL",type:"bull"});
+
+checkoutThrows.sort((a,b)=>b.score-a.score);
+
+const checkoutFinishes=checkoutThrows.filter(t=>
+t.type==="double"||t.type==="bull"
+);
+
+function findCheckout(target,maxDarts=3){
+
+if(target<2||target>170||maxDarts<1)return null;
+
+for(const finish of checkoutFinishes){
+if(finish.score===target)return [finish.label];
+}
+
+if(maxDarts>=2){
+for(const first of checkoutThrows){
+if(first.score>=target)continue;
+const remainder=target-first.score;
+
+for(const finish of checkoutFinishes){
+if(finish.score===remainder)return [first.label,finish.label];
+}
+}
+}
+
+if(maxDarts>=3){
+for(const first of checkoutThrows){
+if(first.score>=target)continue;
+const afterFirst=target-first.score;
+
+for(const second of checkoutThrows){
+if(second.score>=afterFirst)continue;
+const remainder=afterFirst-second.score;
+
+for(const finish of checkoutFinishes){
+if(finish.score===remainder){
+return [first.label,second.label,finish.label];
+}
+}
+}
+}
+}
+
+return null;
+}
+
+/* PLAYER NAME */
+
+function editPlayerName(){
+
+const name=prompt("Enter your name:",playerNames[0]);
+if(name===null)return;
+
+if(!name.trim()){
+alert("Please enter a name.");
+return;
+}
+
+playerNames[0]=name.trim();
+updatePlayerNames();
+}
+
+function updatePlayerNames(){
+
+document.getElementById("playerName0").textContent=
+playerNames[0]+" · "+legWins[0]+" LEGS";
+
+document.getElementById("turnHeading").textContent=
+playerNames[player]+" — YOUR TURN";
+}
+
+/* VIRTUAL ACCURACY */
+
+function updateAccuracy(){
+
+const accuracy=virtualThrows===0?0:
+Math.round(virtualHits/virtualThrows*100);
+
+document.getElementById("accuracy1").textContent=
+"ACCURACY: "+accuracy+"%";
+}
+
+/* SVG DRAWING */
+
+function el(name,attrs,parent){
+
+const e=document.createElementNS(NS,name);
+Object.entries(attrs).forEach(([k,v])=>e.setAttribute(k,v));
+if(parent)parent.appendChild(e);
+return e;
+}
+
+function polar(r,a){
+
+const t=a*Math.PI/180;
+return{x:300+r*Math.sin(t),y:300-r*Math.cos(t)};
+}
+
+function ringPath(r1,r2,a1,a2){
+
+const p1=polar(r2,a1);
+const p2=polar(r2,a2);
+const p3=polar(r1,a2);
+const p4=polar(r1,a1);
+
+return `M${p1.x} ${p1.y}
+A${r2} ${r2} 0 0 1 ${p2.x} ${p2.y}
+L${p3.x} ${p3.y}
+A${r1} ${r1} 0 0 0 ${p4.x} ${p4.y} Z`;
+}
+
+function wedgeColour(i,ring){
+
+const even=i%2===0;
+if(ring==="double"||ring==="treble")return even?"#c72c32":"#218b50";
+return even?"#171717":"#e9e7dd";
+}
+
+function sectorAt(x,y){
+
+const dx=x-300;
+const dy=300-y;
+let angle=Math.atan2(dx,dy)*180/Math.PI;
+if(angle<0)angle+=360;
+const index=Math.floor((angle+9)/18)%20;
+return{number:ORDER[index],index};
+}
+
+function scoreAt(x,y){
+
+const dx=x-300;
+const dy=y-300;
+const radius=Math.sqrt(dx*dx+dy*dy);
+
+if(radius>R.outer)return{score:0,label:"MISS",double:false};
+if(radius<=R.bull)return{score:50,label:"BULL",double:true};
+if(radius<=R.outerBull)return{score:25,label:"25",double:false};
+
+const sector=sectorAt(x,y);
+let multiplier=1;
+let ring="S";
+
+if(radius>=R.doubleInner){
+multiplier=2;
+ring="D";
+}else if(radius>=R.trebleInner&&radius<=R.trebleOuter){
+multiplier=3;
+ring="T";
+}
+
+return{
+score:sector.number*multiplier,
+label:ring+sector.number,
+double:multiplier===2
+};
+}
+
+function drawBoard(){
+
+svg.innerHTML="";
+el("circle",{cx:300,cy:300,r:258,fill:"#090909"},svg);
+el("circle",{cx:300,cy:300,r:250,fill:"#222"},svg);
+
+ORDER.forEach((num,i)=>{
+
+const angle=i*18;
+
+const rings=[
+{name:"double",inner:R.doubleInner,outer:R.outer},
+{name:"outerSingle",inner:R.trebleOuter,outer:R.doubleInner},
+{name:"treble",inner:R.trebleInner,outer:R.trebleOuter},
+{name:"innerSingle",inner:R.outerBull,outer:R.trebleInner}
+];
+
+rings.forEach(r=>{
+el("path",{
+d:ringPath(r.inner,r.outer,angle-9,angle+9),
+fill:wedgeColour(i,r.name),
+stroke:"#aaa",
+"stroke-width":"1"
+},svg);
+});
+
+const p=polar(273,angle);
+
+el("text",{
+x:p.x,y:p.y+8,
+"text-anchor":"middle",
+"font-size":"24",
+"font-weight":"bold",
+fill:"white"
+},svg).textContent=num;
+});
+
+el("circle",{cx:300,cy:300,r:R.outerBull,fill:"#c72c32",stroke:"#ddd","stroke-width":"1"},svg);
+el("circle",{cx:300,cy:300,r:R.bull,fill:"#218b50",stroke:"#ddd","stroke-width":"1"},svg);
+
+markers.forEach(m=>{
+el("circle",{
+cx:m.x,cy:m.y,r:7,
+fill:m.player===0?"#ffd52a":"#48a9ff",
+stroke:"#111","stroke-width":"2"
+},svg);
+
+el("text",{
+x:m.x+8,y:m.y-8,
+fill:"white","font-size":"12",
+"font-weight":"bold",
+stroke:"#111","stroke-width":"2",
+"paint-order":"stroke"
+},svg).textContent=m.dart;
+});
+}
+
+function setView(view){
+svg.setAttribute("viewBox",view);
+}
+
+function screenToBoard(event){
+
+const point=svg.createSVGPoint();
+point.x=event.clientX;
+point.y=event.clientY;
+
+const matrix=svg.getScreenCTM();
+if(!matrix)return null;
+
+const converted=point.matrixTransform(matrix.inverse());
+return{x:converted.x,y:converted.y};
+}
+
+/* ZOOM */
+
+function startZoom(point){
+
+phase="select";
+const size=190;
+
+let x=point.x-size/2;
+let y=point.y-size/2;
+
+x=Math.max(0,Math.min(600-size,x));
+y=Math.max(0,Math.min(600-size,y));
+
+setView(`${x} ${y} ${size} ${size}`);
+
+document.getElementById("boardInstruction").textContent=
+"Select the scoring bed where your dart landed.";
+
+drawBoard();
+}
+
+function returnToNormal(){
+
+phase="aim";
+setView(FULL_VIEW);
+
+document.getElementById("boardInstruction").textContent=
+"Touch the board to magnify that area.";
+
+drawBoard();
+}
+
+/* DART POINT GENERATION */
+
+function pointInRing(number,ring){
+
+const index=ORDER.indexOf(number);
+const angle=index*18+(Math.random()-.5)*5;
+
+let radius;
+
+if(ring==="T")radius=140+Math.random()*12;
+else if(ring==="D")radius=234+Math.random()*10;
+else radius=55+Math.random()*65;
+
+return polar(radius,angle);
+}
+
+function pointInBull(inner){
+
+const angle=Math.random()*360;
+const radius=inner?Math.random()*8:12+Math.random()*9;
+return polar(radius,angle);
+}
+
+function randomMiss(number){
+
+const index=ORDER.indexOf(number);
+const adjacent=[
+number,
+ORDER[(index+1)%20],
+ORDER[(index+19)%20]
+];
+
+const chosen=adjacent[Math.floor(Math.random()*adjacent.length)];
+return pointInRing(chosen,"S");
+}
+
+/* VIRTUAL OPPONENT TARGET CHOICE */
+
+function virtualTarget(){
+
+const remaining=scores[1];
+const dartsLeft=3-darts.length;
+
+/* Always check whether a checkout route exists
+using the darts still available. */
+
+if(remaining>=2 && remaining<=170){
+const route=findCheckout(remaining,dartsLeft);
+
+if(route && route.length){
+return route[0];
+}
+}
+
+/* No checkout available: choose a sensible scoring
+target which cannot deliberately leave 1 or bust. */
+
+const targets=[
+"T20","T19","T18","T17","T16","T15",
+"T14","T13","T12","T11","T10",
+"D20","D19","D18","D17","D16","D15",
+"D14","D13","D12","D11","D10",
+"S20","S19","S18","S17","S16","S15",
+"S14","S13","S12","S11","S10",
+"S9","S8","S7","S6","S5","S4","S3","S2"
+];
+
+for(const target of targets){
+
+const match=target.match(/^([SDT])(\d+)$/);
+if(!match)continue;
+
+const multiplier=match[1]==="T"?3:
+match[1]==="D"?2:1;
+
+const value=Number(match[2])*multiplier;
+const afterHit=remaining-value;
+
+if(afterHit>=2){
+return target;
+}
+}
+
+/* If the score is too low for a safe scoring target,
+use a valid double checkout where possible. */
+
+if(remaining>=2 && remaining<=40 && remaining%2===0){
+return "D"+(remaining/2);
+}
+
+return "S1";
+}
+
+/* VIRTUAL DART ACCURACY */
+
+function makeVirtualDart(target){
+
+const match=target.match(/^([SDT])(\d+)$/);
+
+if(match){
+
+const ring=match[1];
+const number=parseInt(match[2]);
+
+if(ring==="T"){
+
+if(chance(probabilities.treble)){
+return{point:pointInRing(number,"T"),hit:true};
+}
+
+return{
+point:chance(75)?pointInRing(number,"S"):randomMiss(number),
+hit:false
+};
+}
+
+if(ring==="D"){
+
+if(chance(probabilities.double)){
+return{point:pointInRing(number,"D"),hit:true};
+}
+
+return{
+point:chance(75)?pointInRing(number,"S"):randomMiss(number),
+hit:false
+};
+}
+
+if(chance(probabilities.single)){
+return{point:pointInRing(number,"S"),hit:true};
+}
+
+return{point:randomMiss(number),hit:false};
+}
+
+if(target==="BULL"){
+
+if(chance(probabilities.treble)){
+return{point:pointInBull(true),hit:true};
+}
+
+return{
+point:chance(70)?pointInBull(false):randomMiss(20),
+hit:false
+};
+}
+
+if(target==="25"){
+
+if(chance(probabilities.double)){
+return{point:pointInBull(false),hit:true};
+}
+
+return{point:randomMiss(20),hit:false};
+}
+
+return{point:randomMiss(20),hit:false};
+}
+
+/* VIRTUAL TURN */
+
+function scheduleVirtualTurn(delay=900){
+
+clearTimeout(virtualTimer);
+if(gameOver||player!==1)return;
+virtualTimer=setTimeout(virtualThrow,delay);
+}
+
+function virtualThrow(){
+
+if(gameOver||player!==1||phase!=="aim")return;
+
+if(darts.length===0&&markers.length){
+markers=[];
+drawBoard();
+clearDartDisplay();
+}
+
+readSettings();
+
+/* Recalculate the target from the current score
+every time the virtual opponent throws. */
+
+const target=virtualTarget();
+const generated=makeVirtualDart(target);
+
+document.getElementById("message").textContent=
+"VIRTUAL OPPONENT AIMING FOR "+target+"...";
+
+startZoom(generated.point);
+
+setTimeout(()=>{
+
+if(gameOver||player!==1||phase!=="select")return;
+recordDart(generated.point,generated.hit);
+
+},650);
+}
+
+/* HUMAN BOARD INPUT */
+
+function handleBoardTouch(event){
+
+event.preventDefault();
+if(gameOver||player===1)return;
+
+const point=screenToBoard(event);
+if(!point)return;
+
+if(phase==="aim"){
+
+if(darts.length===0&&markers.length){
+markers=[];
+drawBoard();
+clearDartDisplay();
+}
+
+startZoom(point);
+return;
+}
+
+if(phase==="select"){
+recordDart(point,null);
+}
+}
+
+/* DART DISPLAY */
+
+function clearDartDisplay(){
+
+for(let i=1;i<=3;i++){
+document.getElementById("dart"+i).textContent="—";
+}
+
+document.getElementById("checkout").textContent="";
+}
+
+function updateVisit(){
+
+for(let i=0;i<3;i++){
+document.getElementById("dart"+(i+1)).textContent=
+darts[i]?darts[i].label+" ("+darts[i].score+")":"—";
+}
+
+updateScores();
+}
+
+/* SCORES */
+
+function updateScores(){
+
+document.getElementById("score0").textContent=scores[0];
+document.getElementById("score1").textContent=scores[1];
+
+document.getElementById("playerBox0").classList.toggle("active",player===0);
+document.getElementById("playerBox1").classList.toggle("active",player===1);
+
+document.getElementById("visit0").textContent=player===0?"At the oche":"Waiting";
+document.getElementById("visit1").textContent=player===1?"At the oche":"Waiting";
+
+updateAccuracy();
+
+if(!gameOver){
+document.getElementById("turnHeading").textContent=
+playerNames[player]+" — YOUR TURN";
+}
+}
+
+/* WINNER */
+
+function showWinner(winningPlayer,finish){
+
+gameOver=true;
+clearTimeout(virtualTimer);
+legWins[winningPlayer]++;
+
+updatePlayerNames();
+
+document.getElementById("turnHeading").textContent=
+playerNames[winningPlayer]+" WINS!";
+
+document.getElementById("message").textContent=
+"GAME OVER — CONGRATULATIONS!";
+
+document.getElementById("score"+winningPlayer).textContent="WINNER";
+
+document.getElementById("visit"+winningPlayer).textContent=
+winningPlayer===1?
+"ACCURACY: "+(virtualThrows?Math.round(virtualHits/virtualThrows*100):0)+"%":
+"LEG WINNER";
+
+document.getElementById("checkout").textContent=
+"Finished on "+finish+" — "+
+totalDartsThrown[winningPlayer]+" darts thrown";
+
+document.getElementById("newLegButton").disabled=false;
+}
+
+/* RECORD DART */
+
+function recordDart(point,virtualHit=null){
+
+const result=scoreAt(point.x,point.y);
+
+const dart={
+x:point.x,
+y:point.y,
+player:player,
+score:result.score,
+label:result.label,
+double:!!result.double
+};
+
+darts.push(dart);
+totalDartsThrown[player]++;
+
+if(player===1){
+virtualThrows++;
+if(virtualHit)virtualHits++;
+updateAccuracy();
+}
+
+markers.push({
+x:point.x,y:point.y,player:player,dart:darts.length
+});
+
+const runningTotal=darts.reduce((sum,d)=>sum+d.score,0);
+const remaining=visitStartScore-runningTotal;
+
+scores[player]=remaining;
+
+returnToNormal();
+updateVisit();
+
+if(remaining===0&&result.double){
+showWinner(player,result.label);
+return;
+}
+
+if(remaining<0||remaining===1||(remaining===0&&!result.double)){
+
+const bustedPlayer=playerNames[player];
+const dartsInVisit=darts.length;
+
+scores[player]=visitStartScore;
+darts=[];
+markers.splice(-dartsInVisit,dartsInVisit);
+
+player=1-player;
+visitStartScore=scores[player];
+
+updateScores();
+drawBoard();
+
+document.getElementById("message").textContent=
+"BUST! "+bustedPlayer+"'s score returns to "+
+scores[1-player]+". "+playerNames[player]+" to throw.";
+
+scheduleVirtualTurn(1200);
+return;
+}
+
+if(darts.length===3){
+finishVisit();
+}else{
+
+document.getElementById("message").textContent=
+"Dart "+darts.length+" recorded.";
+
+if(player===1)scheduleVirtualTurn(850);
+}
+}
+
+/* FINISH VISIT */
+
+function finishVisit(){
+
+const total=darts.reduce((sum,d)=>sum+d.score,0);
+const remaining=visitStartScore-total;
+
+if(remaining<0||remaining===1){
+scores[player]=visitStartScore;
+document.getElementById("message").textContent=
+"BUST! Score returns to "+visitStartScore+".";
+}else{
+scores[player]=remaining;
+document.getElementById("message").textContent=
+"Visit total: "+total+". "+playerNames[player]+" scored "+total+".";
+}
+
+darts=[];
+player=1-player;
+visitStartScore=scores[player];
+
+updateScores();
+
+document.getElementById("message").textContent+=
+" "+playerNames[player]+" to throw.";
+
+scheduleVirtualTurn(1200);
+}
+
+/* UNDO HUMAN DART */
+
+function undoLast(){
+
+if(gameOver||player===1)return;
+
+if(phase==="select"){
+returnToNormal();
+return;
+}
+
+if(darts.length===0)return;
+
+const removed=darts.pop();
+markers.pop();
+
+if(removed){
+totalDartsThrown[0]=Math.max(0,totalDartsThrown[0]-1);
+scores[0]=visitStartScore-
+darts.reduce((sum,d)=>sum+d.score,0);
+}
+
+updateVisit();
+drawBoard();
+
+document.getElementById("message").textContent=
+"Last dart removed. Touch the board to throw again.";
+}
+
+/* NEXT LEG */
+
+function startNextLeg(){
+
+if(!gameOver)return;
+
+startingPlayer=1-startingPlayer;
+scores=[501,501];
+player=startingPlayer;
+
+darts=[];
+markers=[];
+phase="aim";
+gameOver=false;
+visitStartScore=501;
+
+clearTimeout(virtualTimer);
+
+setView(FULL_VIEW);
+clearDartDisplay();
+
+document.getElementById("message").textContent=
+"Next leg! "+playerNames[player]+" throws first.";
+
+document.getElementById("newLegButton").disabled=true;
+document.getElementById("boardInstruction").textContent=
+"Touch the board to magnify that area.";
+
+updateScores();
+updatePlayerNames();
+drawBoard();
+
+scheduleVirtualTurn(1200);
+}
+
+/* NEW GAME */
+
+function newGame(){
+
+clearTimeout(virtualTimer);
+readSettings();
+
+scores=[501,501];
+player=0;
+startingPlayer=0;
+
+darts=[];
+markers=[];
+phase="aim";
+gameOver=false;
+visitStartScore=501;
+
+totalDartsThrown=[0,0];
+legWins=[0,0];
+
+virtualThrows=0;
+virtualHits=0;
+
+setView(FULL_VIEW);
+clearDartDisplay();
+
+document.getElementById("message").textContent=
+"New game! Touch the dartboard where your dart lands.";
+
+document.getElementById("newLegButton").disabled=true;
+document.getElementById("boardInstruction").textContent=
+"Touch the board to magnify that area.";
+
+updateScores();
+updatePlayerNames();
+drawBoard();
+}
+
+/* START */
+
+svg.addEventListener("pointerdown",handleBoardTouch,{passive:false});
+
+drawBoard();
+updateScores();
+updatePlayerNames();
+
+</script>
+
+</body>
+</html>
+
