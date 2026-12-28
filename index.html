@@ -2,70 +2,437 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111111">
-<title>Instant Window Cleaning Quote</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080808">
+<title>Darts Academy</title>
 
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Arial,sans-serif;background:#f3f3f3;color:#222}
-header{background:#111;color:white;text-align:center;padding:28px 15px}
-header h1{font-size:29px;letter-spacing:1px}
-header p{margin-top:8px;color:#ccc}
-.container{max-width:750px;margin:25px auto;padding:15px}
-.card{background:white;padding:25px;border-radius:12px;box-shadow:0 3px 15px #00000012;margin-bottom:18px}
-h2{font-size:23px;margin-bottom:12px}
-.intro{color:#666;margin-bottom:22px;line-height:1.5}
-.progress{height:7px;background:#ddd;border-radius:10px;margin-bottom:22px}
-.progress div{height:7px;background:#159b72;border-radius:10px;width:16.6%;transition:.3s}
-.step{display:none}
-.step.active{display:block}
-label{display:block;font-weight:bold;margin:17px 0 7px}
-input{width:100%;padding:14px;border:1px solid #ccc;border-radius:7px;font-size:16px;background:white}
-.choice-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.bedroom-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.choice{border:2px solid #ddd;padding:15px;border-radius:8px;cursor:pointer;text-align:center;font-weight:bold;background:white;user-select:none}
-.choice.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
-.choice small{display:block;font-weight:normal;margin-top:5px;color:#666}
-.bedroom-grid .choice{font-size:22px;padding:18px}
-.service-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.service{border:2px solid #ddd;padding:18px 10px;border-radius:9px;cursor:pointer;text-align:center;background:white;font-weight:bold}
-.service.selected{border-color:#159b72;background:#eaf8f2;color:#08744e}
-.service small{display:block;font-weight:normal;margin-top:6px;color:#666}
-.buttons{display:flex;gap:10px;margin-top:25px}
-button{border:0;padding:15px;border-radius:7px;font-size:16px;font-weight:bold;cursor:pointer}
-.next{background:#159b72;color:white;flex:1}
-.back{background:#ddd;color:#222;min-width:100px}
-.sms{background:#159b72;color:white;width:100%;margin-top:15px}
-.copy{background:#333;color:white;width:100%;margin-top:10px}
-.confirm-button{background:#159b72;color:white;width:100%;margin-top:15px}
-button:hover{opacity:.9}
-.summary-row{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px solid #eee;gap:12px}
-.total{font-size:25px;color:#159b72;font-weight:bold;margin-top:18px}
-.section-heading{font-weight:bold;font-size:17px;margin-top:22px;padding-bottom:8px;border-bottom:2px solid #eee}
-.note{font-size:13px;color:#777;margin-top:12px;line-height:1.5}
-footer{background:#111;color:#ccc;text-align:center;padding:25px;margin-top:35px;font-size:13px}
-.success{display:none;background:#eaf8f2;padding:15px;border-radius:8px;color:#08744e;margin-top:15px;line-height:1.6}
-.confirmation{display:none;text-align:center;padding:15px 0}
-.confirmation-icon{width:75px;height:75px;background:#eaf8f2;color:#08744e;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:42px;font-weight:bold;margin:0 auto 20px}
-.confirmation h2{color:#08744e;font-size:27px}
-.confirmation-message{line-height:1.7;color:#555;margin:15px 0 22px}
-.confirmation-box{background:#f7f7f7;border-radius:9px;padding:18px;text-align:left;margin-top:20px}
-.confirmation-box h3{margin-bottom:12px}
-.confirmation-box p{padding:7px 0;border-bottom:1px solid #e5e5e5;line-height:1.5}
-.confirmation-total{font-size:22px;font-weight:bold;color:#159b72;margin-top:15px}
-.return-instructions{background:#eaf8f2;border:2px solid #159b72;border-radius:9px;padding:18px;margin-top:20px;line-height:1.6}
-.return-instructions h3{color:#08744e;margin-bottom:10px}
-.return-instructions ol{padding-left:22px;text-align:left}
-.return-instructions li{margin:8px 0}
-.pending-message{background:#fff7e6;color:#805500;border-radius:8px;padding:13px;margin-top:15px;line-height:1.5}
-@media(max-width:500px){
-.container{padding:10px;margin:12px auto}
-.card{padding:19px}
-header h1{font-size:25px}
-.choice-grid,.service-grid{grid-template-columns:1fr 1fr}
-.bedroom-grid .choice{padding:16px 8px}
-.buttons button{padding:14px 9px}
+
+:root{
+--gold:#f5c400;
+--black:#050505;
+--white:#fff;
+}
+
+body{
+background:#080808;
+color:white;
+font-family:Arial,Helvetica,sans-serif;
+min-height:100vh;
+}
+
+header{
+position:relative;
+overflow:hidden;
+text-align:center;
+padding:30px 15px 22px;
+background:
+radial-gradient(ellipse at 50% 40%,#393939 0%,#171717 45%,#050505 100%);
+border-bottom:4px solid var(--gold);
+}
+
+.header-art{
+position:absolute;
+inset:0;
+display:flex;
+align-items:center;
+justify-content:space-between;
+padding:0 2%;
+opacity:.65;
+pointer-events:none;
+}
+
+.dartboard{
+width:clamp(105px,20vw,250px);
+aspect-ratio:1;
+border-radius:50%;
+border:9px solid #888;
+background:
+radial-gradient(circle,
+#d9a900 0 5%,
+#171717 5.5% 10%,
+#d6c69a 10.5% 35%,
+#111 35.5% 39%,
+#c9b88c 39.5% 65%,
+#111 65.5% 70%,
+#b49b6a 70.5% 83%,
+#111 83.5% 88%,
+#b81919 88.5% 91%,
+#111 91.5%);
+box-shadow:0 0 22px #000,0 0 12px #aaa;
+position:relative;
+}
+
+.dartboard:before{
+content:"";
+position:absolute;
+inset:48%;
+border-radius:50%;
+background:#c91e19;
+border:3px solid #e7bd00;
+}
+
+.dartboard:after{
+content:"";
+position:absolute;
+top:4%;
+bottom:4%;
+left:49%;
+width:2px;
+background:#111;
+box-shadow:0 0 0 0 #111;
+transform:rotate(25deg);
+}
+
+.brand{
+position:relative;
+z-index:2;
+}
+
+.brand h1{
+font-size:clamp(43px,8vw,91px);
+font-weight:1000;
+font-style:italic;
+line-height:.95;
+letter-spacing:2px;
+color:#fff;
+-webkit-text-stroke:1px #aaa;
+text-shadow:
+3px 4px 0 #333,
+0 0 12px #f5c400,
+0 0 30px #b78b00;
+}
+
+.brand h1 span{
+color:#f5c400;
+display:block;
+font-size:.72em;
+letter-spacing:8px;
+margin-top:7px;
+-webkit-text-stroke:0;
+}
+
+.brand p{
+margin-top:15px;
+font-size:clamp(12px,2vw,19px);
+font-weight:bold;
+font-style:italic;
+letter-spacing:4px;
+}
+
+.gold-line{
+height:2px;
+background:linear-gradient(90deg,transparent,#f5c400,transparent);
+margin-top:20px;
+}
+
+.hero-strip{
+background:linear-gradient(90deg,#050505,#242424,#050505);
+border-bottom:2px solid #b98f00;
+border-top:1px solid #554300;
+text-align:center;
+padding:15px 8px;
+font-size:clamp(15px,2.5vw,27px);
+font-weight:1000;
+font-style:italic;
+letter-spacing:1px;
+}
+
+.hero-strip span{
+color:var(--gold);
+}
+
+main{
+max-width:1600px;
+margin:auto;
+padding:22px 15px 30px;
+}
+
+.search-area{
+display:flex;
+justify-content:center;
+margin:0 auto 22px;
+}
+
+.search-area input{
+width:100%;
+max-width:520px;
+padding:14px 22px;
+border-radius:30px;
+border:2px solid #8d7200;
+background:#171717;
+color:white;
+font-size:16px;
+outline:none;
+box-shadow:0 0 12px #000;
+}
+
+.search-area input:focus{
+border-color:#ffdb29;
+box-shadow:0 0 13px #c69b00;
+}
+
+.section-title{
+text-align:center;
+font-size:clamp(20px,3vw,29px);
+font-weight:1000;
+letter-spacing:3px;
+margin-bottom:20px;
+}
+
+.section-title span{color:var(--gold)}
+
+.categories{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:15px;
+}
+
+.category{
+--accent:#168cff;
+--shade:#063c79;
+border:2px solid var(--accent);
+border-radius:17px;
+overflow:hidden;
+background:#080808;
+box-shadow:0 5px 18px #000,0 0 8px color-mix(in srgb,var(--accent),transparent 65%);
+transition:.2s;
+}
+
+.category:hover{
+transform:translateY(-5px);
+box-shadow:0 0 22px color-mix(in srgb,var(--accent),transparent 30%);
+}
+
+.category-top{
+min-height:330px;
+display:flex;
+flex-direction:column;
+text-align:center;
+background:
+radial-gradient(ellipse at 50% 58%,var(--shade),#080808 75%);
+}
+
+.category-heading{
+min-height:70px;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:12px 7px;
+background:linear-gradient(180deg,var(--accent),var(--shade));
+border-bottom:2px solid var(--accent);
+font-size:clamp(15px,1.7vw,23px);
+font-weight:1000;
+text-transform:uppercase;
+text-shadow:2px 2px 3px #000;
+}
+
+.category-art{
+flex:1;
+min-height:145px;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:12px 5px;
+position:relative;
+}
+
+.art-symbol{
+font-size:clamp(65px,8vw,112px);
+line-height:1;
+filter:drop-shadow(0 8px 8px #000);
+}
+
+.category-description{
+padding:0 10px 12px;
+min-height:65px;
+display:flex;
+justify-content:center;
+align-items:center;
+text-align:center;
+font-size:clamp(12px,1.3vw,16px);
+line-height:1.35;
+font-weight:bold;
+}
+
+.category-action{
+width:100%;
+border:2px solid var(--accent);
+border-radius:0;
+padding:14px 5px;
+background:linear-gradient(180deg,var(--accent),var(--shade));
+color:white;
+font-size:clamp(13px,1.4vw,19px);
+font-weight:1000;
+cursor:pointer;
+text-shadow:1px 2px 3px #000;
+}
+
+.category-action:hover{
+filter:brightness(1.25);
+}
+
+.game-list{
+display:none;
+padding:12px;
+background:#101010;
+border-top:1px solid var(--accent);
+}
+
+.category.open .game-list{display:block}
+
+.game-link{
+display:block;
+padding:13px 10px;
+margin-bottom:9px;
+border-radius:7px;
+border-left:4px solid var(--accent);
+background:#252525;
+color:white;
+text-decoration:none;
+font-size:14px;
+font-weight:bold;
+}
+
+.game-link:last-child{margin-bottom:0}
+
+.game-link small{
+display:block;
+margin-top:5px;
+color:#ccc;
+font-size:11px;
+font-weight:normal;
+}
+
+.game-link:hover{background:#383838}
+
+.placeholder{
+border-left-style:dashed;
+color:#ddd;
+}
+
+.placeholder small{color:#f5c400}
+
+.no-results{
+display:none;
+text-align:center;
+color:#ddd;
+padding:25px;
+}
+
+.total-panel{
+margin-top:28px;
+display:grid;
+grid-template-columns:1fr 2fr 1fr;
+align-items:center;
+border:2px solid var(--gold);
+border-radius:20px;
+padding:15px;
+background:linear-gradient(110deg,#080808,#242424,#080808);
+box-shadow:0 0 12px #000;
+text-align:center;
+}
+
+.total-side{
+padding:8px;
+}
+
+.total-side strong{
+display:block;
+color:var(--gold);
+font-size:clamp(22px,4vw,39px);
+}
+
+.total-side small{
+display:block;
+margin-top:5px;
+font-weight:bold;
+letter-spacing:2px;
+}
+
+.total-message{
+padding:12px;
+border-left:2px solid var(--gold);
+border-right:2px solid var(--gold);
+font-size:clamp(14px,2vw,23px);
+font-weight:bold;
+font-style:italic;
+line-height:1.4;
+}
+
+.total-message span{color:var(--gold)}
+
+footer{
+text-align:center;
+padding:24px 10px;
+background:#000;
+border-top:3px solid #9d7900;
+}
+
+.footer-brand{
+color:var(--gold);
+font-size:22px;
+font-weight:1000;
+letter-spacing:3px;
+}
+
+.footer-links{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:10px;
+margin:17px 0;
+}
+
+.footer-links a{
+color:#ddd;
+text-decoration:none;
+font-size:12px;
+font-weight:bold;
+padding:5px 10px;
+}
+
+.footer-links a:hover{color:var(--gold)}
+
+footer p{
+color:#777;
+font-size:11px;
+margin-top:12px;
+}
+
+@media(max-width:1050px){
+.categories{grid-template-columns:repeat(3,minmax(0,1fr))}
+.category-top{min-height:290px}
+}
+
+@media(max-width:650px){
+header{padding:25px 8px 18px}
+.header-art{opacity:.28;padding:0}
+.dartboard{width:95px;border-width:5px}
+.brand h1{font-size:47px}
+.brand h1 span{font-size:.7em;letter-spacing:5px}
+.brand p{letter-spacing:2px;font-size:11px}
+.hero-strip{font-size:14px;line-height:1.5;padding:12px 5px}
+main{padding:17px 9px 24px}
+.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.category-top{min-height:245px}
+.category-heading{font-size:14px;min-height:58px}
+.category-art{min-height:115px}
+.art-symbol{font-size:66px}
+.category-description{font-size:12px;min-height:58px}
+.category-action{font-size:13px;padding:12px 3px}
+.total-panel{grid-template-columns:1fr 1.5fr 1fr;padding:9px 3px}
+.total-message{font-size:12px;padding:8px}
+.total-side strong{font-size:24px}
+.total-side small{font-size:9px;letter-spacing:1px}
+.footer-links{gap:3px}
+}
+
+@media(max-width:360px){
+.category-heading{font-size:12px}
+.category-top{min-height:225px}
+.art-symbol{font-size:55px}
 }
 </style>
 </head>
@@ -73,528 +440,183 @@ header h1{font-size:25px}
 <body>
 
 <header>
-<h1>YOUR COMPANY NAME</h1>
-<p>Professional cleaning at a price you'll love</p>
+<div class="header-art">
+<div class="dartboard"></div>
+<div class="dartboard"></div>
+</div>
+
+<div class="brand">
+<h1>DARTS <span>ACADEMY</span></h1>
+<p>PLAY &nbsp; • &nbsp; PRACTISE &nbsp; • &nbsp; IMPROVE</p>
+</div>
+<div class="gold-line"></div>
 </header>
 
-<div class="container">
-<div class="card">
-
-<div class="progress" id="progressContainer">
-<div id="progress"></div>
+<div class="hero-strip">
+<span>101</span> DARTS GAMES
+&nbsp; <span>●</span> &nbsp;
+FIVE GREAT CATEGORIES
+&nbsp; <span>●</span> &nbsp;
+ENDLESS FUN
 </div>
 
-<!-- STEP 1 -->
-<div class="step active" id="step1">
-<h2>Postcode: We need to enusre we clean windows in your area!</h2>
-<p class="intro">Enter your postcode to start your instant quote.</p>
-<label>Property postcode</label>
-<input id="postcode" placeholder="e.g. DN6 0AA" maxlength="10" autocomplete="postal-code">
-<div class="buttons">
-<button class="next" onclick="nextStep(1)">Get Started →</button>
-</div>
+<main>
+
+<div class="search-area">
+<input id="search" type="search"
+placeholder="🔍 Search games and categories..."
+oninput="searchGames()">
 </div>
 
-<!-- STEP 2 -->
-<div class="step" id="step2">
-<h2>Property details, We need to know the size of property were cleaning!</h2>
-<p class="intro">Choose your property type.</p>
+<h2 class="section-title">CHOOSE YOUR <span>CHALLENGE</span></h2>
 
-<div class="choice-grid">
-<div class="choice selected" onclick="choose(this,'property','Detached')">Detached</div>
-<div class="choice" onclick="choose(this,'property','Semi-detached')">Semi-detached</div>
-<div class="choice" onclick="choose(this,'property','Terraced')">Terraced</div>
-<div class="choice" onclick="choose(this,'property','Bungalow')">Bungalow</div>
-<div class="choice" onclick="choose(this,'property','Flat')">Flat</div>
-<div class="choice" onclick="choose(this,'property','Other')">Other</div>
+<div class="categories" id="categories">
+
+<section class="category" style="--accent:#168cff;--shade:#063c79">
+<div class="category-top">
+<div class="category-heading">DART GAMES</div>
+<div class="category-art"><div class="art-symbol">🎯</div></div>
+<div class="category-description">Classic and modern dart games</div>
+</div>
+<button class="category-action" onclick="toggleCategory(this)">EXPLORE GAMES &nbsp; ▶</button>
+<div class="game-list">
+<a class="game-link placeholder" href="#" data-placeholder>
+Your Dart Game 2 <small>Add your game link here</small>
+</a>
+</div>
+</section>
+
+<section class="category" style="--accent:#13c34d;--shade:#075321">
+<div class="category-top">
+<div class="category-heading">COMPUTER OPPONENTS</div>
+<div class="category-art"><div class="art-symbol">🤖</div></div>
+<div class="category-description">Take on computer-controlled opponents</div>
+</div>
+<button class="category-action" onclick="toggleCategory(this)">PLAY COMPUTER &nbsp; ▶</button>
+<div class="game-list">
+<p style="text-align:center;color:#aaa;padding:10px;font-size:13px">Computer opponents coming soon.</p>
+</div>
+</section>
+
+<section class="category" style="--accent:#ed2929;--shade:#671010">
+<div class="category-top">
+<div class="category-heading">HUMAN OPPONENTS</div>
+<div class="category-art"><div class="art-symbol">👥</div></div>
+<div class="category-description">Challenge friends and other players</div>
+</div>
+<button class="category-action" onclick="toggleCategory(this)">PLAY AGAINST PEOPLE &nbsp; ▶</button>
+<div class="game-list">
+<a class="game-link" href="https://darts-academy.com/2app.html">
+Two Player Bingo Darts <small>PLAY GAME →</small>
+</a>
+<a class="game-link placeholder" href="#" data-placeholder>
+Your Dart Game 3 <small>Add your game link here</small>
+</a>
+</div>
+</section>
+
+<section class="category" style="--accent:#bd42f5;--shade:#4a1269">
+<div class="category-top">
+<div class="category-heading">TRADING</div>
+<div class="category-art"><div class="art-symbol">🔄</div></div>
+<div class="category-description">Trading games and checkout challenges</div>
+</div>
+<button class="category-action" onclick="toggleCategory(this)">EXPLORE TRADING &nbsp; ▶</button>
+<div class="game-list">
+<p style="text-align:center;color:#aaa;padding:10px;font-size:13px">Trading features coming soon.</p>
+</div>
+</section>
+
+<section class="category" style="--accent:#00c9c9;--shade:#075454">
+<div class="category-top">
+<div class="category-heading">DART TRACKING</div>
+<div class="category-art"><div class="art-symbol">📊</div></div>
+<div class="category-description">Analyse scores and track your progress</div>
+</div>
+<button class="category-action" onclick="toggleCategory(this)">VIEW TRACKING &nbsp; ▶</button>
+<div class="game-list">
+<a class="game-link placeholder" href="#" data-placeholder>
+Your Dart Game 4 <small>Add your game link here</small>
+</a>
+</div>
+</section>
+
 </div>
 
-<label>How many bedrooms?</label>
-<div class="bedroom-grid">
-<div class="choice" onclick="choose(this,'bedrooms','1')">1</div>
-<div class="choice" onclick="choose(this,'bedrooms','2')">2</div>
-<div class="choice selected" onclick="choose(this,'bedrooms','3')">3</div>
-<div class="choice" onclick="choose(this,'bedrooms','4')">4</div>
-<div class="choice" onclick="choose(this,'bedrooms','5')">5</div>
-<div class="choice" onclick="choose(this,'bedrooms','6')">6</div>
+<div class="no-results" id="noResults">
+No matching categories found.
 </div>
 
-<div class="buttons">
-<button class="back" onclick="nextStep(2,-1)">Back</button>
-<button class="next" onclick="nextStep(2)">Continue →</button>
-</div>
-</div>
-
-<!-- STEP 3 -->
-<div class="step" id="step3">
-<h2>Window cleaning</h2>
-<p class="intro">Does your property have a conservatory?</p>
-
-<div class="choice-grid">
-<div class="choice selected" onclick="choose(this,'conservatory','No')">NO</div>
-<div class="choice" onclick="choose(this,'conservatory','Yes')">YES</div>
+<section class="total-panel">
+<div class="total-side">
+<strong>🏆 101</strong>
+<small>TOTAL GAMES</small>
 </div>
 
-<p class="note">If you select YES, your conservatory will be included with your regular window cleaning service.</p>
-
-<div class="buttons">
-<button class="back" onclick="nextStep(3,-1)">Back</button>
-<button class="next" onclick="nextStep(3)">Continue →</button>
-</div>
+<div class="total-message">
+Sharpen your skills, challenge your friends<br>
+and enjoy the <span>ultimate darts experience!</span>
 </div>
 
-<!-- STEP 4 -->
-<div class="step" id="step4">
-<h2>Additional cleaning services</h2>
-<p class="intro">Would you like any of these additional one-off services? Simply press continue if not rquired!</p>
-
-<div class="service-grid">
-<div class="service" onclick="toggleService(this,'fascia')">
-Fascia & Soffit Cleaning
-<small>One-off service</small>
+<div class="total-side">
+<strong>🎯</strong>
+<small>DARTS ACADEMY</small>
 </div>
-<div class="service" onclick="toggleService(this,'gutters')">
-Gutter Cleaning
-<small>One-off service</small>
-</div>
-</div>
+</section>
 
-<div class="buttons">
-<button class="back" onclick="nextStep(4,-1)">Back</button>
-<button class="next" onclick="nextStep(4)">Continue →</button>
-</div>
-</div>
-
-<!-- STEP 5 -->
-<div class="step" id="step5">
-<h2>Window cleaning frequency</h2>
-<p class="intro">Choose how often you would like your windows cleaned.</p>
-
-<div class="choice-grid">
-<div class="choice selected" onclick="choose(this,'frequency','4')">
-Every 4 weeks
-<small>Regular cleaning</small>
-</div>
-<div class="choice" onclick="choose(this,'frequency','8')">
-Every 8 weeks
-<small>Less frequent cleaning</small>
-</div>
-</div>
-
-<div class="buttons">
-<button class="back" onclick="nextStep(5,-1)">Back</button>
-<button class="next" onclick="nextStep(5)">See My Quote →</button>
-</div>
-</div>
-
-<!-- STEP 6 -->
-<div class="step" id="step6">
-<h2>Your quote</h2>
-<p class="intro">Here is your cleaning price.</p>
-
-<div id="quoteDetails"></div>
-<div class="total" id="total"></div>
-
-<p class="note">
-Window and conservatory cleaning are regular services. Fascia and gutter cleaning are one-off services.
-</p>
-
-<div class="buttons">
-<button class="back" onclick="nextStep(6,-1)">Back</button>
-<button class="next" onclick="nextStep(6)">Happy Book Now →</button>
-</div>
-</div>
-
-<!-- STEP 7 -->
-<div class="step" id="step7">
-<h2>Almost there!</h2>
-<p class="intro">Enter your details to send your booking enquiry by text.</p>
-
-<label>First name</label>
-<input id="firstName" placeholder="First name" autocomplete="given-name">
-
-<label>Surname</label>
-<input id="surname" placeholder="Surname" autocomplete="family-name">
-
-<label>Email address</label>
-<input id="email" type="email" placeholder="Email address" autocomplete="email">
-
-<label>Contact telephone</label>
-<input id="phone" type="tel" placeholder="Telephone number" autocomplete="tel">
-
-<label>House number and street</label>
-<input id="address" placeholder="House number and street" autocomplete="address-line1">
-
-<label>Address line 2 (optional)</label>
-<input id="address2" placeholder="Optional" autocomplete="address-line2">
-
-<label>Town / City</label>
-<input id="town" placeholder="Town or city" autocomplete="address-level2">
-
-<label>Property postcode</label>
-<input id="customerPostcode" placeholder="Postcode" maxlength="10" autocomplete="postal-code">
-
-<label>Any additional information?</label>
-<input id="extra" placeholder="Optional information">
-
-<button class="sms" onclick="sendText()">Send Instant Booking by Text</button>
-<button class="copy" onclick="copyEnquiry()">Copy Enquiry Details</button>
-
-<div class="success" id="success">
-Your enquiry details have been copied. You can now paste them into a message.
-</div>
-
-<div class="return-instructions">
-<h3>What happens next?</h3>
-<ol>
-<li>Press the green <strong>Send Booking by Text</strong> button.</li>
-<li>Your messaging app will open with your booking.</li>
-<li>Press <strong>Send</strong> to send your enquiry to us.</li>
-<li>Return to this browser page after sending.</li>
-<li>Press the button below to see your confirmation.</li>
-</ol>
-
-<button class="confirm-button" onclick="showConfirmation()">
-I've sent my text – Show Confirmation
-</button>
-</div>
-
-<div class="buttons">
-<button class="back" onclick="nextStep(7,-1)">Back</button>
-</div>
-
-<p class="note">Please remember to press Send in your messaging app. Your booking is not sent until you do.</p>
-</div>
-
-<!-- CONFIRMATION SCREEN -->
-<div class="confirmation" id="confirmation">
-<div class="confirmation-icon">✓</div>
-<h2>Thank you!</h2>
-<p class="confirmation-message">
-Your booking confirmation is ready.<br>
-Thank you for choosing (Your Company) window cleaning service, We will drop you a text the day before your 1st clean is scheduled.
-</p>
-
-<div class="confirmation-box">
-<h3>Your booking summary</h3>
-<p><strong>Name:</strong> <span id="confirmName"></span></p>
-<p><strong>Mobile:</strong> <span id="confirmPhone"></span></p>
-<p><strong>Property:</strong> <span id="confirmProperty"></span></p>
-<p><strong>Postcode:</strong> <span id="confirmPostcode"></span></p>
-<p><strong>Services:</strong> <span id="confirmServices"></span></p>
-<p><strong>Frequency:</strong> <span id="confirmFrequency"></span></p>
-<div class="confirmation-total" id="confirmTotal"></div>
-</div>
-
-<p class="confirmation-message">
-We have received your booking and will be in touch shortly to confirm your service date.
-</p>
-<p class="note">If you have not already done so, please make sure your text message has been sent to us.</p>
-</div>
-
-</div>
-</div>
+</main>
 
 <footer>
-<p>Professional Window Cleaning</p>
-<p style="margin-top:8px">Reliable • Affordable • Professional</p>
-<p style="margin-top:8px">Enquiries: 07735 873694</p>
+<div class="footer-brand">DARTS ACADEMY</div>
+
+<div class="footer-links">
+<a href="index.html">HOME</a>
+<a href="#categories">GAME CATEGORIES</a>
+<a href="#categories">HOW TO PLAY</a>
+<a href="#categories">ABOUT</a>
+<a href="mailto:contact@darts-academy.com">CONTACT</a>
+</div>
+
+<p>PLAY • PRACTISE • IMPROVE</p>
+<p>© Darts Academy</p>
 </footer>
 
 <script>
+function toggleCategory(button){
+const category=button.closest(".category");
+category.classList.toggle("open");
+}
 
-// EDIT YOUR PRICES HERE
+function searchGames(){
+const query=document.getElementById("search").value.toLowerCase().trim();
+const categories=document.querySelectorAll(".category");
+let visible=0;
 
-const PRICES = {
-minimum: 10,
-bedroom: 2,
-conservatory: 4,
-fascia: 65,
-gutters: 65,
-eightWeeklyMultiplier: 1.20
-};
+categories.forEach(category=>{
+const matches=category.innerText.toLowerCase().includes(query);
+category.style.display=matches?"":"none";
 
-const BUSINESS_NUMBER = "447735873694";
-
-let currentStep = 1;
-
-let selections = {
-property: "Detached",
-bedrooms: "3",
-conservatory: "No",
-fascia: false,
-gutters: false,
-frequency: "4"
-};
-
-// Copy postcode from first step into customer address field
-document.getElementById('postcode').addEventListener('input',function(){
-document.getElementById('customerPostcode').value=this.value;
+if(matches){
+visible++;
+if(query) category.classList.add("open");
+}else{
+category.classList.remove("open");
+}
 });
 
-// Combine first name and surname
-function getCustomerName(){
-return (
-document.getElementById('firstName').value.trim()+' '+
-document.getElementById('surname').value.trim()
-).trim();
+document.getElementById("noResults").style.display=
+visible===0?"block":"none";
 }
 
-function choose(element,key,value){
-let parent=element.parentElement;
-parent.querySelectorAll('.choice').forEach(c=>{
-c.classList.remove('selected');
+document.querySelectorAll("[data-placeholder]").forEach(link=>{
+link.addEventListener("click",function(event){
+event.preventDefault();
+alert("This game link will be added when the game is ready.");
 });
-element.classList.add('selected');
-selections[key]=value;
-updateQuote();
-}
-
-function toggleService(element,key){
-selections[key]=!selections[key];
-element.classList.toggle('selected',selections[key]);
-updateQuote();
-}
-
-function nextStep(step,direction=1){
-
-if(direction===1){
-if(step===1 && !document.getElementById('postcode').value.trim()){
-alert('Please enter your postcode.');
-return;
-}
-if(step===5){
-updateQuote();
-}
-}
-
-currentStep=step+direction;
-
-document.querySelectorAll('.step').forEach(s=>{
-s.classList.remove('active');
 });
-
-document.getElementById('step'+currentStep).classList.add('active');
-
-document.getElementById('progress').style.width=
-(currentStep/7*100)+'%';
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-function calculate(){
-
-let bedrooms=Number(selections.bedrooms);
-let windowPrice=PRICES.minimum+
-((bedrooms-1)*PRICES.bedroom);
-
-if(selections.conservatory==='Yes'){
-windowPrice+=PRICES.conservatory;
-}
-
-if(selections.frequency==='8'){
-windowPrice*=PRICES.eightWeeklyMultiplier;
-}
-
-let oneOffTotal=0;
-let lines=[];
-
-if(selections.fascia){
-lines.push({name:'Fascia & soffit cleaning',price:PRICES.fascia});
-oneOffTotal+=PRICES.fascia;
-}
-
-if(selections.gutters){
-lines.push({name:'Gutter cleaning',price:PRICES.gutters});
-oneOffTotal+=PRICES.gutters;
-}
-
-return {
-windowPrice,
-oneOffTotal,
-lines,
-total:windowPrice+oneOffTotal
-};
-}
-
-function updateQuote(){
-
-let result=calculate();
-let details=document.getElementById('quoteDetails');
-
-details.innerHTML=`
-<div class="summary-row"><span>Property type</span><strong>${selections.property}</strong></div>
-<div class="summary-row"><span>Bedrooms</span><strong>${selections.bedrooms}</strong></div>
-<div class="summary-row"><span>Postcode</span><strong>${document.getElementById('postcode').value.toUpperCase()}</strong></div>
-<div class="section-heading">Regular cleaning</div>
-<div class="summary-row"><span>Window cleaning</span><strong>Included</strong></div>
-<div class="summary-row"><span>Conservatory</span><strong>${selections.conservatory}</strong></div>
-<div class="summary-row"><span>Frequency</span><strong>Every ${selections.frequency} weeks</strong></div>
-<div class="summary-row"><span>Regular cleaning price</span><strong>£${result.windowPrice.toFixed(2)}</strong></div>
-`;
-
-if(result.oneOffTotal>0){
-details.innerHTML+=`<div class="section-heading">One-off services</div>`;
-result.lines.forEach(line=>{
-details.innerHTML+=`
-<div class="summary-row"><span>${line.name}</span><strong>£${line.price.toFixed(2)}</strong></div>`;
-});
-details.innerHTML+=`
-<div class="summary-row"><strong>One-off services total</strong><strong>£${result.oneOffTotal.toFixed(2)}</strong></div>`;
-}
-
-document.getElementById('total').innerHTML=
-'Total upon service completion: £'+result.total.toFixed(2)+
-`<div style="font-size:14px;color:#666;font-weight:normal;margin-top:8px">
-£${result.windowPrice.toFixed(2)} regular cleaning per visit
-${result.oneOffTotal>0?' + £'+result.oneOffTotal.toFixed(2)+' one-off services':''}
-</div>`;
-}
-
-function getEnquiry(){
-
-let result=calculate();
-
-let serviceList=result.lines.map(line=>
-`${line.name}: £${line.price.toFixed(2)} (One-off)`
-).join('\n');
-
-return `NEW WINDOW CLEANING BOOKING
-
-Name: ${getCustomerName()}
-Email: ${document.getElementById('email').value}
-Telephone: ${document.getElementById('phone').value}
-
-Property address: ${document.getElementById('address').value}
-Address line 2: ${document.getElementById('address2').value}
-Town / City: ${document.getElementById('town').value}
-Postcode: ${document.getElementById('customerPostcode').value}
-
-Property type: ${selections.property}
-Bedrooms: ${selections.bedrooms}
-
-REGULAR CLEANING:
-Window cleaning: Yes
-Conservatory: ${selections.conservatory}
-Frequency: Every ${selections.frequency} weeks
-Regular cleaning price: £${result.windowPrice.toFixed(2)} per visit
-
-ONE-OFF SERVICES:
-${serviceList || 'None selected'}
-One-off services total: £${result.oneOffTotal.toFixed(2)}
-
-TOTAL COST UPON SERVICE COMPLETION: £${result.total.toFixed(2)}
-
-Additional information:
-${document.getElementById('extra').value}`;
-}
-
-function validateDetails(){
-
-let name=getCustomerName();
-let email=document.getElementById('email').value.trim();
-let phone=document.getElementById('phone').value.trim();
-let address=document.getElementById('address').value.trim();
-let town=document.getElementById('town').value.trim();
-let postcode=document.getElementById('customerPostcode').value.trim();
-
-if(!name||!email||!phone||!address||!town||!postcode){
-alert('Please complete your name, email, telephone, full address and postcode.');
-return false;
-}
-
-if(!document.getElementById('email').checkValidity()){
-alert('Please enter a valid email address.');
-return false;
-}
-
-return true;
-}
-
-function sendText(){
-
-if(!validateDetails())return;
-
-let message=getEnquiry();
-
-let smsURL='sms:'+BUSINESS_NUMBER+
-'?&body='+encodeURIComponent(message);
-
-window.location.href=smsURL;
-
-}
-
-function showConfirmation(){
-
-if(!validateDetails())return;
-
-let result=calculate();
-
-document.getElementById('confirmName').textContent=getCustomerName();
-
-document.getElementById('confirmPhone').textContent=
-document.getElementById('phone').value;
-
-document.getElementById('confirmProperty').textContent=
-selections.property+' ('+selections.bedrooms+' bedrooms)';
-
-document.getElementById('confirmPostcode').textContent=
-document.getElementById('customerPostcode').value.toUpperCase();
-
-let services=['Window cleaning'];
-
-if(selections.conservatory==='Yes'){
-services.push('Conservatory cleaning');
-}
-if(selections.fascia){
-services.push('Fascia & soffit cleaning');
-}
-if(selections.gutters){
-services.push('Gutter cleaning');
-}
-
-document.getElementById('confirmServices').textContent=
-services.join(', ');
-
-document.getElementById('confirmFrequency').textContent=
-'Every '+selections.frequency+' weeks';
-
-document.getElementById('confirmTotal').textContent=
-'Price upon service completion: £'+result.total.toFixed(2);
-
-document.querySelectorAll('.step').forEach(s=>{
-s.classList.remove('active');
-});
-
-document.getElementById('progressContainer').style.display='none';
-document.getElementById('confirmation').style.display='block';
-
-window.scrollTo({top:0,behavior:'smooth'});
-}
-
-async function copyEnquiry(){
-
-if(!validateDetails())return;
-
-let message=getEnquiry();
-
-try{
-await navigator.clipboard.writeText(message);
-document.getElementById('success').style.display='block';
-}catch(error){
-let area=document.createElement('textarea');
-area.value=message;
-document.body.appendChild(area);
-area.select();
-document.execCommand('copy');
-area.remove();
-document.getElementById('success').style.display='block';
-}
-
-}
-
 </script>
 
 </body>
 </html>
+
 
