@@ -32,62 +32,34 @@ radial-gradient(ellipse at 50% 40%,#393939 0%,#171717 45%,#050505 100%);
 border-bottom:4px solid var(--gold);
 }
 
-.header-art{
-position:absolute;
-inset:0;
+/* HEADER WITH TWO TRANSPARENT LOGOS */
+
+.academy-header{
+width:100%;
+max-width:1400px;
+margin:auto;
 display:flex;
 align-items:center;
 justify-content:space-between;
-padding:0 2%;
-opacity:.65;
-pointer-events:none;
+gap:15px;
 }
 
-.dartboard{
-width:clamp(105px,20vw,250px);
-aspect-ratio:1;
-border-radius:50%;
-border:9px solid #888;
-background:
-radial-gradient(circle,
-#d9a900 0 5%,
-#171717 5.5% 10%,
-#d6c69a 10.5% 35%,
-#111 35.5% 39%,
-#c9b88c 39.5% 65%,
-#111 65.5% 70%,
-#b49b6a 70.5% 83%,
-#111 83.5% 88%,
-#b81919 88.5% 91%,
-#111 91.5%);
-box-shadow:0 0 22px #000,0 0 12px #aaa;
-position:relative;
-}
-
-.dartboard:before{
-content:"";
-position:absolute;
-inset:48%;
-border-radius:50%;
-background:#c91e19;
-border:3px solid #e7bd00;
-}
-
-.dartboard:after{
-content:"";
-position:absolute;
-top:4%;
-bottom:4%;
-left:49%;
-width:2px;
-background:#111;
-box-shadow:0 0 0 0 #111;
-transform:rotate(25deg);
+.header-logo{
+display:block;
+width:clamp(75px,15vw,190px);
+height:auto;
+max-height:190px;
+object-fit:contain;
+background:transparent;
+flex-shrink:0;
+filter:drop-shadow(0 0 12px rgba(245,196,0,.35));
 }
 
 .brand{
 position:relative;
 z-index:2;
+flex:1;
+text-align:center;
 }
 
 .brand h1{
@@ -407,12 +379,35 @@ margin-top:12px;
 }
 
 @media(max-width:650px){
-header{padding:25px 8px 18px}
-.header-art{opacity:.28;padding:0}
-.dartboard{width:95px;border-width:5px}
-.brand h1{font-size:47px}
-.brand h1 span{font-size:.7em;letter-spacing:5px}
-.brand p{letter-spacing:2px;font-size:11px}
+header{padding:20px 5px 15px}
+
+.academy-header{
+gap:3px;
+}
+
+.header-logo{
+width:clamp(48px,15vw,85px);
+max-height:95px;
+}
+
+.brand h1{
+font-size:clamp(23px,6.5vw,47px);
+letter-spacing:1px;
+}
+
+.brand h1 span{
+font-size:.7em;
+letter-spacing:3px;
+}
+
+.brand p{
+letter-spacing:1px;
+font-size:9px;
+margin-top:10px;
+}
+
+.gold-line{margin-top:15px}
+
 .hero-strip{font-size:14px;line-height:1.5;padding:12px 5px}
 main{padding:17px 9px 24px}
 .categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
@@ -430,6 +425,10 @@ main{padding:17px 9px 24px}
 }
 
 @media(max-width:360px){
+.header-logo{width:44px}
+.brand h1{font-size:21px}
+.brand h1 span{letter-spacing:2px}
+.brand p{font-size:8px}
 .category-heading{font-size:12px}
 .category-top{min-height:225px}
 .art-symbol{font-size:55px}
@@ -440,15 +439,25 @@ main{padding:17px 9px 24px}
 <body>
 
 <header>
-<div class="header-art">
-<div class="dartboard"></div>
-<div class="dartboard"></div>
-</div>
+<div class="academy-header">
+
+<img
+src="images/darts-logo.webp"
+class="header-logo"
+alt="Darts Academy logo">
 
 <div class="brand">
 <h1>DARTS <span>ACADEMY</span></h1>
 <p>PLAY &nbsp; • &nbsp; PRACTISE &nbsp; • &nbsp; IMPROVE</p>
 </div>
+
+<img
+src="images/darts-logo.webp"
+class="header-logo"
+alt="Darts Academy logo">
+
+</div>
+
 <div class="gold-line"></div>
 </header>
 
@@ -618,5 +627,7 @@ alert("This game link will be added when the game is ready.");
 
 </body>
 </html>
+
+
 
 
