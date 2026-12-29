@@ -1,19 +1,24 @@
+
+
+Skip to content
+Using Gmail with screen readers
+(no subject)
+Inbox
+
+martin steel <martinsteel940@gmail.com>
+05:37 (12 minutes ago)
+to me
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101419">
-<meta name="description" content="Two Player Bingo Darts - make your called number with exactly three darts.">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black">
-<meta name="apple-mobile-web-app-title" content="Bingo Darts">
-<title>Bingo Darts | Darts Academy</title>
-<link rel="canonical" href="https://darts-academy.com/3app.html">
-<link rel="manifest" href="/manifest.json">
+<meta name="description" content="Dartopoly: roll, throw, claim and upgrade territories in an original darts strategy game.">
+<title>DARTOPOLY | Darts Academy</title>
+<link rel="canonical" href="https://darts-academy.com/dartopoly.html">
 <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/app-icon.svg">
 
 <style>
 :root{
@@ -25,10 +30,8 @@ color-scheme:dark;
 --text:#f4f7fa;
 --muted:#a4b1bf;
 --accent:#d9ff74;
---blue:#2584ee;
---gold:#ffd400;
---active:var(--blue);
---red:#ff7777
+--green:#70e4ad;
+--active:#2584ee
 }
 
 *{box-sizing:border-box}
@@ -42,129 +45,132 @@ font-family:Arial,Helvetica,sans-serif;
 -webkit-tap-highlight-color:transparent
 }
 
-button,input,a{touch-action:manipulation;font:inherit}
-button{cursor:pointer;color:inherit}
+button,a,select{touch-action:manipulation}
+button,select,input{font:inherit;color:inherit}
+button{cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
 
-button:focus-visible,a:focus-visible,input:focus-visible{
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
 outline:3px solid var(--accent);
 outline-offset:2px
 }
 
 header{
-max-width:1600px;
 width:100%;
+max-width:1600px;
 margin:auto;
-padding:7px 12px;
+padding:10px 18px;
 display:flex;
 align-items:center;
 justify-content:space-between;
-gap:8px;
-border-bottom:1px solid var(--line)
+border-bottom:1px solid var(--line);
+gap:8px
 }
 
 .brand{
 display:flex;
 align-items:center;
-gap:9px;
+gap:10px;
 min-width:0
 }
 
 .brand img{
-width:37px;
-height:37px;
+width:43px;
+height:43px;
 object-fit:contain;
 flex:none
 }
 
 .brand small{
-display:block;
 font-size:9px;
 letter-spacing:2px;
 font-weight:800;
-color:var(--muted)
+color:var(--muted);
+display:block
 }
 
 h1{
-margin:3px 0 0;
-font-size:clamp(22px,4vw,32px);
+font-size:clamp(23px,4vw,32px);
 line-height:1;
-font-weight:900;
-letter-spacing:.3px
+margin:3px 0 0;
+letter-spacing:.5px;
+font-weight:900
 }
 
 .home{
-border:1px solid var(--line);
-border-radius:8px;
-padding:8px 10px;
-background:var(--panel);
-text-decoration:none;
-color:var(--text);
 font-size:11px;
 font-weight:900;
-white-space:nowrap
+text-decoration:none;
+color:var(--text);
+border:1px solid var(--line);
+padding:10px;
+border-radius:9px;
+white-space:nowrap;
+background:var(--panel)
 }
 
 main{
 width:100%;
 max-width:1600px;
 margin:auto;
-padding:6px 8px;
+padding:10px 18px;
 display:grid;
-grid-template-columns:minmax(0,1fr) minmax(310px,400px);
-grid-template-areas:
-"board players"
-"board turn"
-"board tickets"
-"board controls";
-grid-template-rows:auto auto auto 1fr;
-gap:7px;
+grid-template-columns:minmax(0,1fr) minmax(300px,370px);
+grid-template-areas:"board players" "board turn" "board controls";
+grid-template-rows:auto auto 1fr;
+gap:9px;
 align-items:start
 }
 
 .panel{
-min-width:0;
 background:var(--panel);
 border:1px solid var(--line);
-border-radius:12px;
-padding:9px;
+border-radius:14px;
+min-width:0;
+padding:11px;
 box-shadow:0 8px 24px #0002
 }
 
 .players-panel{grid-area:players}
-.turn-panel{grid-area:turn}
-.tickets-panel{grid-area:tickets}
-.board-panel{grid-area:board}
-.controls-panel{grid-area:controls}
 
-.scores,.tickets{
+.panel-label{
+font-size:10px;
+font-weight:900;
+letter-spacing:.6px;
+color:var(--muted);
+display:flex;
+justify-content:space-between;
+gap:6px;
+margin-bottom:6px
+}
+
+.panel-label b{color:var(--green)}
+
+.players{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:6px
 }
 
-.player,.ticket{
---pc:var(--blue);
+.player{
 background:var(--card);
 border:1px solid var(--line);
 border-top:3px solid var(--pc);
 border-radius:9px;
-min-width:0
-}
-
-.player.two,.ticket.two{
---pc:var(--gold)
-}
-
-.player{
 padding:6px 8px;
 text-align:left;
+min-width:0;
 width:100%
 }
 
 .player.active,.player.winner{
 border-color:var(--pc);
-background:color-mix(in srgb,var(--pc) 13%,var(--card))
+background:color-mix(in srgb,var(--pc) 11%,var(--card))
+}
+
+.player.bankrupt{
+opacity:.5;
+border-color:#555
 }
 
 .player-name{
@@ -176,201 +182,167 @@ text-overflow:ellipsis;
 white-space:nowrap
 }
 
-.remaining{
-font-size:clamp(27px,3vw,39px);
+.cash-balance{
+font-size:clamp(27px,3vw,42px);
 font-weight:900;
 color:var(--pc);
 line-height:1.05;
 font-variant-numeric:tabular-nums;
-display:block;
-margin-top:2px
+display:block
 }
 
-.visit{
-display:block;
+.player-meta{
 font-size:10px;
 color:var(--muted);
+display:flex;
+justify-content:space-between;
+gap:4px;
+flex-wrap:wrap;
 margin-top:3px
 }
 
-.progress{
-display:block;
-height:4px;
-margin-top:5px;
-background:#303a44;
-border-radius:4px;
-overflow:hidden
-}
+.turn-panel{grid-area:turn}
 
-.progress i{
-display:block;
-height:100%;
-width:0;
-background:var(--pc)
-}
-
-.turn-heading{
-margin:0 0 6px;
+.turn-title{
+font-size:15px;
+font-weight:900;
+line-height:1.2;
+overflow-wrap:anywhere;
+margin:0 0 7px;
 display:flex;
 align-items:center;
-gap:7px;
-font-size:14px;
-font-weight:900;
-overflow-wrap:anywhere
+gap:7px
 }
 
-.turn-heading:before{
+.turn-title:before{
 content:"";
 background:var(--active);
 width:8px;
 height:8px;
-border-radius:50%;
 flex:none;
+border-radius:50%;
 box-shadow:0 0 10px var(--active)
 }
 
-.targets{
+.info{
 display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:5px
+grid-template-columns:1fr 1fr;
+gap:6px
 }
 
-.target{
-min-width:0;
+.info-card{
 background:var(--card);
 border-radius:8px;
-padding:6px
+padding:6px;
+min-width:0
 }
 
-.target span{
-display:block;
+.info-card small{
 font-size:9px;
-font-weight:900;
-color:var(--muted)
-}
-
-.target strong{
 display:block;
-font-size:28px;
-font-weight:900;
-color:var(--accent);
-margin-top:2px;
-line-height:1.05
-}
-
-.target:nth-child(2) strong{color:var(--text)}
-.target:nth-child(3) strong{color:var(--active)}
-
-.dart-caption{
-font-size:9px;
-font-weight:800;
 color:var(--muted);
-margin:6px 0 3px
+font-weight:900
 }
 
-.dart-slots{
+.info-card strong{
+font-size:19px;
+display:block;
+color:var(--accent);
+line-height:1.1;
+margin-top:3px;
+overflow-wrap:anywhere
+}
+
+.info-card span{
+font-size:10px;
+color:var(--muted);
+display:block;
+margin-top:3px;
+overflow-wrap:anywhere
+}
+
+.darts{
 display:grid;
 grid-template-columns:repeat(3,minmax(0,1fr));
-gap:5px
+gap:6px;
+margin-top:8px
 }
 
-.dart-slot{
+.dart{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+text-align:center;
+min-height:43px;
+padding:5px 2px;
 min-width:0;
 display:flex;
 flex-direction:column;
 justify-content:center;
-gap:2px;
-background:var(--card);
-border:1px solid var(--line);
-border-radius:7px;
-padding:5px 2px;
-text-align:center;
-min-height:43px
-}
-
-.dart-slot.next{border-color:var(--active)}
-.dart-slot strong{font-size:15px}
-.dart-slot span{font-size:9px;color:var(--muted)}
-
-.game-message{
-font-size:12px;
-line-height:1.35;
-color:#d2dbe3;
-margin:6px 0 0;
-overflow-wrap:anywhere
-}
-
-.checkout{
-font-size:11px;
-font-weight:900;
-color:var(--accent);
-margin-top:4px
-}
-
-.checkout.bust{color:var(--red)}
-
-.ticket{padding:5px}
-
-.ticket-title{
-font-size:10px;
-font-weight:900;
-color:var(--pc);
-margin:0 0 5px;
-overflow:hidden;
-text-overflow:ellipsis;
-white-space:nowrap
-}
-
-.ticket-grid{
-display:grid;
-grid-template-columns:repeat(5,minmax(0,1fr));
 gap:3px
 }
 
-.ticket-number{
-min-width:0;
-background:#29333d;
-color:var(--text);
-border:1px solid transparent;
-border-radius:4px;
-text-align:center;
+.dart.next{border-color:var(--active)}
+.dart strong{font-size:15px;overflow-wrap:anywhere}
+.dart small{font-size:9px;color:var(--muted)}
+
+.message{
 font-size:12px;
-font-weight:900;
-padding:5px 0;
-font-variant-numeric:tabular-nums
+color:#d2dbe3;
+line-height:1.4;
+margin:8px 0 0;
+overflow-wrap:anywhere
 }
 
-.ticket-number.done{
-background:var(--pc);
-color:#101419;
-text-decoration:line-through
-}
-
-.ticket-number.current-call{
-border:1px solid var(--accent);
+.roll{
+width:100%;
+margin-top:8px;
 background:var(--accent);
-color:#101419;
-box-shadow:0 0 7px #d9ff744c
+color:#151b12;
+border:0;
+border-radius:9px;
+min-height:42px;
+font-size:13px;
+font-weight:900
 }
+
+.roll[hidden]{display:none}
 
 .board-panel{
+grid-area:board;
 display:flex;
 flex-direction:column;
 min-height:0;
-padding:4px;
 overflow:hidden
+}
+
+.board-top,.board-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+flex:none
+}
+
+.board-top{margin-bottom:6px}
+.board-top b{font-size:12px}
+
+.board-top span{
+color:var(--accent);
+font-size:10px;
+font-weight:900;
+text-align:right
 }
 
 .board-wrap{
 width:100%;
 aspect-ratio:1;
-min-width:0;
 min-height:0;
-position:relative;
-overflow:hidden;
+min-width:0;
 background:radial-gradient(circle,#26303a,#0a0d11 75%);
 border:1px solid var(--line);
-border-radius:8px;
+border-radius:10px;
+overflow:hidden;
 touch-action:none
 }
 
@@ -385,25 +357,13 @@ user-select:none;
 cursor:crosshair
 }
 
-.board-bottom{
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:6px;
-margin-top:4px
-}
+.board-bottom{margin-top:6px}
 
-.board-instruction{
-font-size:10px;
+.instruction{
+font-size:11px;
 line-height:1.25;
 color:var(--muted);
 flex:1
-}
-
-.controls{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:5px
 }
 
 .btn{
@@ -417,9 +377,7 @@ padding:7px;
 line-height:1.2
 }
 
-.btn:hover:not(:disabled){
-border-color:var(--accent)
-}
+.btn:hover:not(:disabled){border-color:var(--accent)}
 
 .btn.primary{
 background:var(--accent);
@@ -429,22 +387,30 @@ color:#141a13
 
 .btn[hidden]{display:none}
 
+.controls-panel{grid-area:controls}
+
+.controls{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:5px
+}
+
 footer{
 text-align:center;
-padding:3px 8px 6px;
+padding:4px 8px 8px;
 font-size:10px;
 color:var(--muted)
 }
 
 dialog{
-color:var(--text);
-background:var(--panel);
-border:1px solid var(--line);
-border-radius:16px;
 width:calc(100% - 24px);
 max-width:440px;
 max-height:85dvh;
 overflow:auto;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:17px;
+color:var(--text);
 padding:17px;
 box-shadow:0 18px 65px #000a
 }
@@ -454,22 +420,16 @@ background:#05080cd1;
 backdrop-filter:blur(4px)
 }
 
-dialog h2{
-margin:0 0 10px;
-font-size:21px
-}
+dialog h2{margin:0 0 10px;font-size:21px}
+dialog h3{font-size:13px;margin:14px 0 6px}
 
 dialog p,dialog li{
 font-size:13px;
-line-height:1.5;
+line-height:1.45;
 color:#c9d4df
 }
 
-dialog ol{
-padding-left:20px;
-margin:0
-}
-
+dialog ol{padding-left:19px;margin:0}
 dialog li{margin-bottom:6px}
 
 .actions{
@@ -483,16 +443,110 @@ flex:1;
 min-height:44px
 }
 
-input{
+.dice-row{
+display:flex;
+justify-content:center;
+gap:14px;
+margin:18px 0
+}
+
+.die{
+width:78px;
+height:78px;
+border-radius:15px;
+background:#f5f6f4;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+grid-template-rows:repeat(3,1fr);
+gap:5px;
+padding:12px;
+box-shadow:0 5px 0 #9da5ac
+}
+
+.die i{
 width:100%;
-color:var(--text);
+aspect-ratio:1;
+border-radius:50%;
+background:#171a1d;
+visibility:hidden
+}
+
+.die i.on{visibility:visible}
+
+.dice-total{
+text-align:center;
+font-size:28px;
+font-weight:900;
+color:var(--accent);
+margin:8px 0
+}
+
+.dice-status{
+text-align:center;
+min-height:40px
+}
+
+.field{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+margin-top:10px;
+font-weight:800;
+font-size:13px
+}
+
+select,input{
 background:var(--card);
 border:1px solid var(--line);
 border-radius:8px;
-padding:11px
+padding:9px;
+min-width:0;
+min-height:41px
 }
 
-/* DESKTOP FULL SCREEN */
+.name-input{width:100%}
+
+.list-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+border-bottom:1px solid var(--line);
+padding:8px 0;
+font-size:12px;
+flex-wrap:wrap
+}
+
+.list-row small{color:var(--muted)}
+.list-row b{overflow-wrap:anywhere}
+.list-row .tag{white-space:normal}
+
+.tag{
+display:inline-block;
+border-radius:6px;
+padding:3px 6px;
+background:#27303a;
+font-size:10px;
+font-weight:bold;
+white-space:nowrap
+}
+
+.house-badge{
+font-size:15px;
+font-weight:900;
+white-space:nowrap
+}
+
+.event{
+padding:7px 0;
+border-bottom:1px solid var(--line);
+font-size:12px;
+color:#c9d4df;
+overflow-wrap:anywhere
+}
+
+/* DESKTOP */
 
 @media(min-width:850px) and (min-height:560px){
 
@@ -507,13 +561,13 @@ main{
 height:100%;
 min-height:0;
 align-content:stretch;
-grid-template-rows:auto auto auto minmax(max-content,1fr)
+grid-template-rows:auto auto minmax(max-content,1fr)
 }
 
 .board-panel{
 align-self:stretch;
 display:grid;
-grid-template-rows:minmax(0,1fr) auto
+grid-template-rows:auto minmax(0,1fr) auto
 }
 
 .board-wrap{
@@ -523,16 +577,17 @@ aspect-ratio:auto
 
 }
 
-@media(min-width:850px) and (max-height:680px){
+@media(min-width:850px) and (max-height:760px){
 
-header{padding:5px 12px}
-.brand img{width:30px;height:30px}
-.panel{padding:6px}
-.board-panel{padding:3px}
-.remaining{font-size:29px}
-.target strong{font-size:22px}
-.ticket-number{padding:3px 0}
-.dart-slot{min-height:34px}
+header{padding:7px 18px}
+.brand img{width:35px;height:35px}
+main{padding:7px 18px;gap:6px}
+.panel{padding:8px}
+.cash-balance{font-size:32px}
+.player{padding:4px 7px}
+.message{margin-top:5px}
+.turn-title{margin-bottom:5px}
+.dart{min-height:37px}
 
 }
 
@@ -540,69 +595,435 @@ header{padding:5px 12px}
 
 @media(max-width:849px){
 
-header{padding:5px 8px}
-
-.brand img{width:30px;height:30px}
-.brand{gap:6px}
-
-.home{
-font-size:10px;
-padding:7px
-}
+header{padding:8px 10px}
+.brand img{width:34px;height:34px}
+.brand{gap:7px}
+.home{font-size:10px;padding:7px}
 
 main{
-max-width:720px;
-padding:3px;
-gap:4px;
+max-width:620px;
+padding:6px 8px;
+gap:6px;
 grid-template-columns:minmax(0,1fr);
-grid-template-areas:
-"players"
-"turn"
-"board"
-"tickets"
-"controls";
+grid-template-areas:"players" "turn" "board" "controls";
 grid-template-rows:auto
 }
 
-.panel{
-padding:5px;
-border-radius:9px
-}
-
-.board-panel{padding:2px}
+.panel{padding:7px;border-radius:11px}
 .player{padding:4px 6px}
-.remaining{font-size:27px}
+.cash-balance{font-size:27px}
 .player-name{font-size:10px}
-.visit{font-size:9px}
-.progress{margin-top:3px}
-.turn-heading{font-size:12px;margin-bottom:4px}
-.targets,.dart-slots,.scores,.tickets{gap:4px}
-.target{padding:4px 5px}
-.target span{font-size:8px}
-.target strong{font-size:22px}
-.dart-caption{font-size:8px;margin:4px 0 2px}
-.dart-slot{min-height:31px;padding:3px 2px;gap:1px}
-.dart-slot strong{font-size:12px}
-.dart-slot span{font-size:8px}
-.game-message{font-size:10px;margin-top:4px}
-.checkout{font-size:10px;margin-top:2px}
-.ticket{padding:3px}
-.ticket-title{font-size:9px;margin-bottom:3px}
-.ticket-grid{gap:2px}
-.ticket-number{font-size:10px;padding:3px 0}
-.btn{font-size:10px;min-height:34px;padding:5px}
-.controls .btn{min-height:42px}
+.player-meta{font-size:9px}
+.panel-label{font-size:9px;margin-bottom:4px}
+.turn-title{font-size:12px;margin-bottom:5px}
+.info-card{padding:4px 6px}
+.info-card strong{font-size:15px}
+.info-card small{font-size:8px}
+.info-card span{font-size:9px}
+.darts{margin-top:5px}
+.dart{min-height:34px;padding:3px 2px;gap:1px}
+.dart strong{font-size:12px}
+.dart small{font-size:8px}
+.message{font-size:11px;margin-top:5px}
+.roll{min-height:38px;margin-top:5px;font-size:12px}
+.board-top b{font-size:11px}
+.board-top span{font-size:9px}
+.instruction{font-size:10px}
+.btn{font-size:10px;min-height:39px;padding:5px}
+.controls .btn{min-height:43px}
+footer{padding-bottom:calc(7px + env(safe-area-inset-bottom))}
 
-footer{
-font-size:9px;
-padding-bottom:calc(4px + env(safe-area-inset-bottom))
 }
+
+@media(max-width:849px) and (min-height:650px) and (orientation:portrait){
+
+body{
+height:100dvh;
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+main{
+height:100%;
+min-height:0;
+grid-template-rows:auto auto minmax(0,1fr) auto;
+align-content:stretch
+}
+
+.board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+.board-wrap{
+height:100%;
+aspect-ratio:auto
+}
+
+}
+
+/* MAXIMUM BOARD SPACE */
+
+@media(min-width:850px){
+
+header{padding:7px 12px}
+main{padding:5px 8px;gap:6px}
+.board-panel{padding:4px}
+.board-top{margin-bottom:3px}
+.board-bottom{margin-top:3px}
+
+}
+
+@media(max-width:849px){
+
+header{padding:5px 8px}
+.brand img{width:30px;height:30px}
+main{max-width:720px;padding:3px;gap:4px}
+.panel{padding:5px}
+.board-panel{padding:2px;border-radius:8px}
+.board-top{display:none}
+.board-bottom{margin-top:3px;padding:0 3px}
+.board-wrap{border-radius:7px}
+
+.players{
+gap:4px;
+grid-template-columns:repeat(var(--players,2),minmax(0,1fr))
+}
+
+.player{
+padding:3px 4px;
+border-radius:6px
+}
+
+.cash-balance{
+font-size:clamp(19px,5.8vw,30px);
+letter-spacing:-.6px;
+white-space:nowrap
+}
+
+.player-meta{display:none}
+.player.bankrupt .player-meta{display:block}
+.player.bankrupt .player-meta span+span{display:none}
+.panel-label{margin-bottom:3px}
+.turn-title{margin-bottom:3px}
+.info{gap:4px}
+.info-card{padding:3px 5px}
+.info-card strong{font-size:14px;margin-top:1px}
+.info-card span{margin-top:1px}
+.darts{gap:4px;margin-top:4px}
+.dart{min-height:30px}
+.message{margin-top:4px;font-size:10px}
+.roll{margin-top:4px;min-height:34px}
+.controls .btn{min-height:40px}
+footer{padding-top:2px;font-size:9px}
+
+}
+
+@media(max-width:849px) and (min-height:720px) and (orientation:portrait){
+
+.board-wrap{min-height:min(88vw,450px)}
+
+}
+
+@media(max-width:849px) and (max-height:719px){
+
+body{height:auto;min-height:100dvh;display:block}
+main{height:auto;grid-template-rows:auto}
+.board-panel{display:flex}
+.board-wrap{height:auto;aspect-ratio:1}
 
 }
 
 @media(prefers-reduced-motion:reduce){
-
 *{transition:none!important}
+}
+
+/* =====================================
+FULL-SCREEN BUTTON AND FITTED LAYOUT
+===================================== */
+
+.header-actions{
+display:flex;
+align-items:center;
+gap:5px;
+flex:none
+}
+
+.fullscreen-button{
+color:var(--text);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+font-size:11px;
+font-weight:900;
+padding:10px;
+white-space:nowrap;
+line-height:1.15
+}
+
+.fullscreen-button:hover,
+.fullscreen-button[aria-pressed="true"]{
+border-color:var(--accent);
+color:var(--accent)
+}
+
+html.fit-screen{
+overflow:hidden;
+background:var(--bg)
+}
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+html.fit-screen header{
+padding:5px 8px;
+min-height:0
+}
+
+html.fit-screen footer{
+display:none
+}
+
+html.fit-screen main{
+height:100%;
+min-height:0;
+padding:4px;
+gap:5px;
+align-content:stretch;
+overflow:auto
+}
+
+html.fit-screen .board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto;
+min-height:0;
+padding:3px
+}
+
+/* KEEP THE DARTBOARD PROPORTIONS INTACT */
+
+html.fit-screen .board-wrap{
+height:100%;
+min-height:0;
+aspect-ratio:auto
+}
+
+html.fit-screen .board-top{
+margin-bottom:3px
+}
+
+html.fit-screen .board-bottom{
+margin-top:3px
+}
+
+html.fit-screen .panel{
+margin:0
+}
+
+/* DESKTOP FULL SCREEN */
+
+@media(min-width:850px){
+
+html.fit-screen main{
+grid-template-rows:auto auto minmax(max-content,1fr)
+}
+
+}
+
+/* MOBILE PORTRAIT FULL SCREEN */
+
+@media(max-width:849px){
+
+.fullscreen-button{
+font-size:10px;
+padding:7px
+}
+
+header h1{
+font-size:clamp(18px,4.8vw,26px)
+}
+
+html.fit-screen main{
+max-width:none;
+grid-template-rows:auto auto minmax(0,1fr) auto;
+grid-template-areas:
+"players"
+"turn"
+"board"
+"controls"
+}
+
+html.fit-screen .board-top{
+display:none
+}
+
+html.fit-screen .board-panel{
+grid-template-rows:minmax(0,1fr) auto
+}
+
+html.fit-screen .panel{
+padding:4px
+}
+
+html.fit-screen .board-panel{
+padding:2px
+}
+
+html.fit-screen .cash-balance{
+font-size:clamp(15px,5vw,29px)
+}
+
+html.fit-screen .controls .btn{
+min-height:34px
+}
+
+html.fit-screen .board-bottom .btn{
+min-height:32px
+}
+
+html.fit-screen .message{
+font-size:10px;
+margin-top:3px
+}
+
+html.fit-screen .roll{
+min-height:32px
+}
+
+}
+
+/* MOBILE LANDSCAPE FULL SCREEN */
+
+@media(max-width:849px) and (min-width:540px) and (orientation:landscape){
+
+html.fit-screen main{
+grid-template-columns:minmax(0,1fr) minmax(235px,42%);
+grid-template-areas:
+"board players"
+"board turn"
+"board controls";
+grid-template-rows:auto auto minmax(max-content,1fr)
+}
+
+html.fit-screen .players{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+html.fit-screen .cash-balance{
+font-size:21px
+}
+
+}
+
+/* EXTRA COMPACT ON SHORT SCREENS */
+
+@media(max-height:460px){
+
+html.fit-screen header{
+padding:3px 7px
+}
+
+html.fit-screen .brand img{
+width:25px;
+height:25px
+}
+
+html.fit-screen .brand small{
+font-size:8px
+}
+
+html.fit-screen h1{
+font-size:18px
+}
+
+html.fit-screen .home,
+html.fit-screen .fullscreen-button{
+padding:5px;
+font-size:10px
+}
+
+html.fit-screen .panel{
+padding:4px
+}
+
+html.fit-screen .board-panel{
+padding:2px
+}
+
+html.fit-screen .player{
+padding:2px 4px
+}
+
+html.fit-screen .player-meta{
+display:none
+}
+
+html.fit-screen .cash-balance{
+font-size:20px
+}
+
+html.fit-screen .turn-title{
+font-size:11px;
+margin-bottom:3px
+}
+
+html.fit-screen .info-card{
+padding:3px 5px
+}
+
+html.fit-screen .info-card strong{
+font-size:14px
+}
+
+html.fit-screen .dart{
+min-height:26px;
+padding:2px
+}
+
+html.fit-screen .dart strong{
+font-size:12px
+}
+
+html.fit-screen .darts{
+margin-top:4px
+}
+
+html.fit-screen .roll{
+min-height:28px;
+margin-top:3px
+}
+
+html.fit-screen .message{
+font-size:10px;
+margin-top:3px
+}
+
+html.fit-screen .btn{
+min-height:30px;
+font-size:10px;
+padding:4px
+}
+
+html.fit-screen .board-top{
+display:none
+}
+
+html.fit-screen .board-panel{
+grid-template-rows:minmax(0,1fr) auto
+}
 
 }
 
@@ -619,113 +1040,80 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <div>
 <small>DARTS ACADEMY</small>
-<h1>BINGO DARTS</h1>
+<h1>DARTOPOLY</h1>
 </div>
 
 </div>
+
+<div class="header-actions">
+
+<button class="fullscreen-button"
+id="fullscreenButton"
+type="button"
+aria-pressed="false"
+title="Fit the game to your screen">
+⛶ FULL SCREEN
+</button>
 
 <a class="home" href="https://darts-academy.com">⌂ HOME</a>
+
+</div>
 
 </header>
 
 <main>
 
-<!-- PLAYER SCORE CARDS -->
+<!-- PLAYER CASH CARDS -->
 
-<section class="panel players-panel" aria-label="Player progress">
+<section class="panel players-panel" aria-label="Player cash balances">
 
-<div class="scores">
+<div class="panel-label">
 
-<button class="player" id="playerBox0" type="button" aria-label="Edit player 1 name">
+<span id="round">TURN 1 · BANK £0</span>
 
-<span class="player-name" id="playerName0">PLAYER 1</span>
-
-<strong class="remaining" id="score0">0/20</strong>
-
-<span class="visit" id="visit0">20 numbers left</span>
-
-<span class="progress">
-<i id="progress0"></i>
-</span>
-
-</button>
-
-<button class="player two" id="playerBox1" type="button" aria-label="Edit player 2 name">
-
-<span class="player-name" id="playerName1">PLAYER 2</span>
-
-<strong class="remaining" id="score1">0/20</strong>
-
-<span class="visit" id="visit1">20 numbers left</span>
-
-<span class="progress">
-<i id="progress1"></i>
-</span>
-
-</button>
+<span>PLAYERS REMAINING <b id="remaining">2 / 2</b></span>
 
 </div>
+
+<div class="players" id="players"></div>
 
 </section>
 
 <!-- CURRENT TURN -->
 
-<section class="panel turn-panel" aria-label="Current visit">
+<section class="panel turn-panel" aria-label="Current turn">
 
-<h2 class="turn-heading" id="turnHeading"></h2>
+<h2 class="turn-title" id="turnTitle"></h2>
 
-<div class="targets">
+<div class="info">
 
-<div class="target">
-<span>CALLED NUMBER</span>
-<strong id="calledNumber">—</strong>
-</div>
+<div class="info-card">
 
-<div class="target">
-<span>VISIT TOTAL</span>
-<strong id="visitTotal">0</strong>
-</div>
+<small>VISITING TERRITORY</small>
 
-<div class="target">
-<span>STILL NEEDED</span>
-<strong id="needed">—</strong>
-</div>
+<strong id="territory">20</strong>
+
+<span id="territoryOwner"></span>
 
 </div>
 
-<div class="dart-caption" id="dartCaption">CURRENT VISIT</div>
+<div class="info-card">
 
-<div class="dart-slots" id="dartSlots"></div>
+<small>TURN STATUS</small>
 
-<p class="game-message" id="message" role="status" aria-live="polite"></p>
+<strong id="turnStatus">ROLL DICE</strong>
 
-<div class="checkout" id="checkout"></div>
-
-</section>
-
-<!-- BINGO TICKETS -->
-
-<section class="panel tickets-panel" aria-label="Bingo tickets">
-
-<div class="tickets">
-
-<div class="ticket">
-
-<h2 class="ticket-title" id="ticketTitle0">PLAYER 1</h2>
-
-<div class="ticket-grid" id="ticket0"></div>
-
-</div>
-
-<div class="ticket two">
-
-<h2 class="ticket-title" id="ticketTitle1">PLAYER 2</h2>
-
-<div class="ticket-grid" id="ticket1"></div>
+<span id="diceSummary"></span>
 
 </div>
 
 </div>
+
+<div class="darts" id="darts"></div>
+
+<p class="message" id="message" role="status" aria-live="polite"></p>
+
+<button class="roll" id="rollOpen" type="button">⚄ ROLL TWO DICE</button>
 
 </section>
 
@@ -733,21 +1121,27 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <section class="panel board-panel" aria-label="Dartboard">
 
+<div class="board-top">
+
+<b>CIRCULAR TERRITORY ROUTE</b>
+
+<span id="boardStatus"></span>
+
+</div>
+
 <div class="board-wrap" id="boardWrap">
 
 <svg id="board"
 viewBox="0 0 600 600"
 preserveAspectRatio="xMidYMid meet"
-aria-label="Interactive dartboard">
+aria-label="Interactive dartboard with ownership track">
 </svg>
 
 </div>
 
 <div class="board-bottom">
 
-<div class="board-instruction" id="boardInstruction">
-Tap the board to magnify a scoring area.
-</div>
+<div class="instruction" id="instruction"></div>
 
 <button class="btn" id="back" type="button" hidden>BACK</button>
 
@@ -765,9 +1159,11 @@ Tap the board to magnify a scoring area.
 
 <button class="btn" id="undo" type="button">↶ UNDO</button>
 
-<button class="btn primary" id="newGame" type="button">NEW GAME</button>
+<button class="btn" id="portfolio" type="button">PORTFOLIOS</button>
 
-<button class="btn" id="rules" type="button">GAME RULES</button>
+<button class="btn" id="rules" type="button">RULES</button>
+
+<button class="btn primary" id="newGame" type="button">NEW GAME</button>
 
 </div>
 
@@ -775,15 +1171,195 @@ Tap the board to magnify a scoring area.
 
 </main>
 
-<footer>Three darts · Exact total · Complete your ticket</footer>
+<footer>Roll · Throw · Claim · Survive</footer>
 
-<!-- NEW GAME POPUP -->
+<!-- DICE MODAL -->
+
+<dialog id="diceDialog">
+
+<h2 id="diceTitle">Roll the dice</h2>
+
+<div class="dice-row">
+
+<div class="die" id="die0" aria-label="Die one"></div>
+
+<div class="die" id="die1" aria-label="Die two"></div>
+
+</div>
+
+<div class="dice-total" id="diceTotal">—</div>
+
+<p class="dice-status" id="diceStatus">
+Roll two dice to move clockwise around the territory route.
+</p>
+
+<div class="actions">
+
+<button class="btn" id="diceCancel" type="button">CANCEL</button>
+
+<button class="btn primary" id="diceRoll" type="button">ROLL DICE</button>
+
+</div>
+
+</dialog>
+
+<!-- PROPERTY PURCHASE -->
+
+<dialog id="dealDialog">
+
+<h2 id="dealTitle"></h2>
+
+<p id="dealText"></p>
+
+<p id="dealCash"></p>
+
+<div class="actions">
+
+<button class="btn" id="decline" type="button">DECLINE</button>
+
+<button class="btn primary" id="accept" type="button">CONFIRM</button>
+
+</div>
+
+</dialog>
+
+<!-- TURN SETTLEMENT -->
+
+<dialog id="settlementDialog">
+
+<h2 id="settlementTitle">Turn settlement</h2>
+
+<div id="settlementDetails"></div>
+
+<div class="actions">
+
+<button class="btn primary" id="closeSettlement" type="button">CONTINUE</button>
+
+</div>
+
+</dialog>
+
+<!-- PROPERTY PORTFOLIOS -->
+
+<dialog id="portfolioDialog">
+
+<h2>Player portfolios</h2>
+
+<div id="portfolioContent"></div>
+
+<h3>Recent transactions</h3>
+
+<div id="transactions"></div>
+
+<div class="actions">
+
+<button class="btn primary" id="closePortfolio" type="button">CLOSE</button>
+
+</div>
+
+</dialog>
+
+<!-- GAME RULES -->
+
+<dialog id="rulesDialog">
+
+<h2>GAME RULES</h2>
+
+<ol>
+
+<li>Choose 2–4 players. Everyone starts at territory 20 with the selected virtual cash.</li>
+
+<li>Use FULL SCREEN for a compact, screen-fitting layout. Where the browser supports it, this also hides browser chrome.</li>
+
+<li>The coloured inner singles show current player positions. Shared territories divide the inner single into individual coloured sections.</li>
+
+<li>Roll two dice once per turn and move clockwise by their total. Rolling doubles earns £25, but no extra turn.</li>
+
+<li>Throw three darts. Hits on unclaimed or your own territories earn their normal score in pounds.</li>
+
+<li>Hit a double on the territory you are visiting to purchase it if unclaimed. The price is the territory number multiplied by £10.</li>
+
+<li>Hit the treble of ANY territory you own to unlock a house purchase, regardless of where the dice placed you. Build up to three houses. Each house costs the territory number multiplied by £5.</li>
+
+<li>Visiting an opponent's territory creates a challenge bill:
+<ul>
+<li>Land only: number × £3.</li>
+<li>One house: number × £5.</li>
+<li>Two houses: number × £7.</li>
+<li>Three houses: number × £9.</li>
+</ul>
+</li>
+
+<li>Hits on the exact territory number reduce the challenge bill instead of earning cash.</li>
+
+<li>Example: territory 20 with two houses costs £140. T20, T20 and S20 clears the entire bill.</li>
+
+<li>Hitting another rival territory adds a debt equal to the dart score multiplied by (one plus the number of houses). A shield blocks one such debt.</li>
+
+<li>Inner bull earns £50 and one shield (maximum two). Outer bull earns £25. Misses earn nothing.</li>
+
+<li>
+<strong>PROGRESSIVE BANK CHARGES</strong>
+<ul>
+<li>Turns 1–30: FREE.</li>
+<li>Turns 31–60: £50.</li>
+<li>Turns 61–90: £100.</li>
+<li>Turn 91 onwards: £200.</li>
+</ul>
+Turn numbers count all players' turns combined. Bank charges are reserved when rolling and paid after three darts, before other bills. Bank charges cannot be defended or shielded and remove money from the game.
+</li>
+
+<li>All debts are settled after three darts. You cannot spend money reserved for outstanding debts.</li>
+
+<li>If cash is insufficient, owned territories are sold to the bank at half their original investment, cheapest first.</li>
+
+<li>If a player still cannot pay, they are bankrupt and leave the game. Their territory is released. A zero balance alone is not bankruptcy.</li>
+
+<li>The last solvent player wins. All money is virtual.</li>
+
+</ol>
+
+<div class="actions">
+
+<button class="btn primary" id="closeRules" type="button">CLOSE</button>
+
+</div>
+
+</dialog>
+
+<!-- NEW GAME -->
 
 <dialog id="newDialog">
 
 <h2>Start a new game?</h2>
 
-<p>Two different random bingo tickets will be generated. Your current game will be reset.</p>
+<p>All cash balances and territories will be reset.</p>
+
+<label class="field">
+
+Players
+
+<select id="playerCount">
+<option value="2">2 players</option>
+<option value="3">3 players</option>
+<option value="4">4 players</option>
+</select>
+
+</label>
+
+<label class="field">
+
+Starting cash
+
+<select id="startCash">
+<option value="500">£500</option>
+<option value="1000" selected>£1,000</option>
+<option value="1500">£1,500</option>
+</select>
+
+</label>
+
+<p>Last solvent player wins. All money is virtual.</p>
 
 <div class="actions">
 
@@ -795,37 +1371,7 @@ Tap the board to magnify a scoring area.
 
 </dialog>
 
-<!-- GAME RULES -->
-
-<dialog id="rulesDialog">
-
-<h2>Game rules</h2>
-
-<ol>
-
-<li>Each player receives a different ticket of 20 random numbers between 3 and 100, with their own random call sequence.</li>
-
-<li>Each player throws exactly three darts per turn to make their own called number.</li>
-
-<li>All three darts must hit a scoring area. A miss or scoring over the target is a bust, but all three darts must still be thrown.</li>
-
-<li>Singles, doubles and trebles score normally. Outer bull scores 25 and inner bull scores 50.</li>
-
-<li>The total must equal the called number after exactly three darts. If successful, that number is completed; otherwise the same number remains for your next turn.</li>
-
-<li>Players alternate turns. The first player to complete all 20 numbers wins.</li>
-
-</ol>
-
-<div class="actions">
-
-<button class="btn primary" id="closeRules" type="button">CLOSE RULES</button>
-
-</div>
-
-</dialog>
-
-<!-- PLAYER NAME EDITOR -->
+<!-- EDIT PLAYER NAME -->
 
 <dialog id="nameDialog">
 
@@ -833,11 +1379,12 @@ Tap the board to magnify a scoring area.
 
 <h2>Edit player name</h2>
 
-<input id="nameInput"
+<input class="name-input"
+id="nameInput"
+aria-label="Player name"
 maxlength="24"
 required
-autocomplete="off"
-aria-label="Player name">
+autocomplete="off">
 
 <div class="actions">
 
@@ -865,121 +1412,168 @@ const ORDER=[
 3,19,7,16,8,11,14,9,12,5
 ];
 
-const R={
-outer:250,
-doubleInner:230,
-trebleOuter:157.35,
-trebleInner:135,
-outerBull:23.38,
-bull:9.34
-};
-
-const FULL_VIEW="0 0 600 600";
-
 const COLORS=[
 "#2584ee",
-"#FFD400"
+"#ffd400",
+"#b580ff",
+"#ff8066"
 ];
+
+/* ORIGINAL DARTBOARD DIMENSIONS */
+
+const R={
+outer:246,
+doubleInner:226,
+trebleOuter:155,
+trebleInner:133,
+outerBull:23,
+bull:9.2
+};
+
+const FULL="0 0 600 600";
 
 let names=[
 "PLAYER 1",
-"PLAYER 2"
+"PLAYER 2",
+"PLAYER 3",
+"PLAYER 4"
 ];
+
+let state=fresh(2,1000);
 
 let history=[];
-
 let zoomed=false;
-
+let rolling=false;
 let editIndex=0;
 
-let state=fresh();
+/* INITIAL GAME STATE */
 
-/* RANDOM BINGO TICKETS */
-
-function shuffle(a){
-
-for(let i=a.length-1;i>0;i--){
-
-const j=Math.floor(Math.random()*(i+1));
-
-[a[i],a[j]]=[a[j],a[i]];
-
-}
-
-return a;
-
-}
-
-function makeTicket(){
-
-return shuffle(
-
-Array.from({length:98},(_,i)=>i+3)
-
-)
-
-.slice(0,20)
-
-.sort((a,b)=>a-b);
-
-}
-
-/* NEW GAME STATE */
-
-function fresh(){
-
-const tickets=[
-makeTicket(),
-makeTicket()
-];
-
-while(tickets[0].join(",")===tickets[1].join(",")){
-
-tickets[1]=makeTicket();
-
-}
+function fresh(count,cash){
 
 return {
 
-tickets,
+players:Array.from({length:count},()=>({
+cash,
+pos:0,
+shields:0,
+bankrupt:false
+})),
 
-callOrders:tickets.map(t=>shuffle([...t])),
-
-callIndexes:[0,0],
-
-completed:[[],[]],
-
-player:0,
-
+startCash:cash,
+properties:{},
+turn:0,
+round:1,
+completedTurns:0,
+phase:"roll",
+dice:null,
 darts:[],
-
-total:0,
-
-bust:false,
-
 markers:[],
-
-previous:null,
-
+pending:null,
+debts:[],
+visit:null,
 winner:null,
-
-message:"Player 1, make your called number with exactly three darts."
+log:[],
+message:"Player 1, roll the dice to begin."
 
 };
 
 }
 
-/* ACTIVE PLAYER'S CALLED NUMBER */
+/* CASH AND PROPERTY CALCULATIONS */
 
-const called=()=>
+const fmt=n=>"£"+n.toLocaleString("en-GB");
 
-state.callOrders[state.player][state.callIndexes[state.player]]??null;
+const signed=n=>(n<0?"−":"+")+fmt(Math.abs(n));
 
-/* SVG HELPERS */
+const current=()=>state.players[state.turn];
 
-function node(name,attrs,parent){
+const land=()=>ORDER[current().pos];
 
-const e=document.createElementNS(NS,name);
+const owner=n=>state.properties[n];
+
+const buyPrice=n=>10*n;
+
+const upgradePrice=n=>5*n;
+
+const rent=(n,level)=>n*(3+2*level);
+
+/* PROGRESSIVE BANK CHARGES */
+
+const bankCharge=turn=>
+turn<=30?0:
+turn<=60?50:
+turn<=90?100:
+200;
+
+const activeBankCharge=()=>
+bankCharge(state.completedTurns+1);
+
+const development=level=>[
+"EMPTY LAND",
+"1 HOUSE",
+"2 HOUSES",
+"3 HOUSES"
+][level];
+
+function buildSite(n){
+
+const p=owner(n);
+
+return p&&p.owner===state.turn&&p.level<3?p:null;
+
+}
+
+function canBuild(){
+
+return ORDER.some(n=>buildSite(n));
+
+}
+
+function portfolio(i){
+
+return Object.entries(state.properties)
+.filter(([,p])=>p.owner===i);
+
+}
+
+function amountOwed(){
+
+return state.debts.reduce((a,d)=>a+d.amount,0)
++(state.visit?state.visit.amount:0);
+
+}
+
+function available(){
+
+return Math.max(0,current().cash-amountOwed());
+
+}
+
+function alive(){
+
+return state.players
+.map((p,i)=>p.bankrupt?-1:i)
+.filter(i=>i>=0);
+
+}
+
+function log(text){
+
+state.log.unshift("R"+state.round+" · "+text);
+
+}
+
+function snapshot(){
+
+history.push(JSON.stringify(state));
+
+}
+
+/* SVG DRAWING HELPERS */
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
 
 for(const [k,v] of Object.entries(attrs)){
 
@@ -988,18 +1582,6 @@ e.setAttribute(k,v);
 }
 
 if(parent)parent.appendChild(e);
-
-return e;
-
-}
-
-function make(tag,cls,text){
-
-const e=document.createElement(tag);
-
-if(cls)e.className=cls;
-
-if(text!==undefined)e.textContent=text;
 
 return e;
 
@@ -1019,29 +1601,22 @@ y:300-r*Math.cos(t)
 
 }
 
-function ringPath(r1,r2,a1,a2){
+function ring(r1,r2,a1,a2){
 
 const a=polar(r2,a1);
-
 const b=polar(r2,a2);
-
 const c=polar(r1,a2);
-
 const d=polar(r1,a1);
 
 return "M"+a.x+" "+a.y+
-
 " A"+r2+" "+r2+" 0 0 1 "+b.x+" "+b.y+
-
 " L"+c.x+" "+c.y+
-
 " A"+r1+" "+r1+" 0 0 0 "+d.x+" "+d.y+
-
 " Z";
 
 }
 
-/* DARTBOARD SCORING */
+/* DART SCORING */
 
 function scoreAt(x,y){
 
@@ -1049,28 +1624,19 @@ const r=Math.hypot(x-300,y-300);
 
 if(r>R.outer){
 
-return {
-score:null,
-label:"MISS"
-};
+return {n:0,m:0,value:0,label:"MISS"};
 
 }
 
 if(r<=R.bull){
 
-return {
-score:50,
-label:"BULL"
-};
+return {n:0,m:0,value:50,label:"BULL"};
 
 }
 
 if(r<=R.outerBull){
 
-return {
-score:25,
-label:"25"
-};
+return {n:0,m:0,value:25,label:"25"};
 
 }
 
@@ -1080,39 +1646,141 @@ if(a<0)a+=360;
 
 const n=ORDER[Math.floor((a+9)/18)%20];
 
-const m=
-r>=R.doubleInner?2:
-r>=R.trebleInner&&r<=R.trebleOuter?3:
-1;
+const m=r>=R.doubleInner?2:
+r>=R.trebleInner&&r<=R.trebleOuter?3:1;
 
 return {
-
-score:n*m,
-
+n,
+m,
+value:n*m,
 label:(m===2?"D":m===3?"T":"S")+n
-
 };
 
 }
 
-/* DRAW FULL DARTBOARD */
+/* PLAYER LOCATION HIGHLIGHTS */
 
-function drawBoard(){
+function drawPositions(a,here){
+
+if(!here.length)return;
+
+const group=node("g",{
+
+"pointer-events":"none",
+
+"aria-label":"Player positions"
+
+},svg);
+
+const span=(R.trebleInner-R.outerBull)/here.length;
+
+here.forEach((z,k)=>{
+
+const inner=R.outerBull+k*span;
+
+const outer=inner+span;
+
+const active=z.j===(
+state.winner!==null?
+state.winner:
+state.turn
+);
+
+/* COLOUR THE INNER SINGLE */
+
+const path=node("path",{
+
+d:ring(inner,outer,a-9,a+9),
+
+fill:COLORS[z.j],
+
+stroke:active?"#fff":"#14191e",
+
+"stroke-width":active?1.7:1,
+
+"data-position-player":z.j
+
+},group);
+
+node("title",{},path).textContent=
+
+names[z.j]+" · "+ORDER[z.pl.pos];
+
+/* DETERMINE LABEL SIZE */
+
+const single=here.length===1;
+
+let label=single?
+
+names[z.j].toUpperCase():
+
+here.length===2&&names[z.j].length<=10?
+
+names[z.j].toUpperCase():
+
+"P"+(z.j+1);
+
+if(label.length>16){
+
+label=label.slice(0,15)+"…";
+
+}
+
+const start=inner+(single?12:4);
+
+const end=outer-(single?7:4);
+
+const q=polar((start+end)/2,a);
+
+const angle=a<=180?a-90:a-270;
+
+/* STRETCH THE NAME ALONG THE SEGMENT */
+
+node("text",{
+
+x:q.x,
+
+y:q.y,
+
+transform:"rotate("+angle+" "+q.x+" "+q.y+")",
+
+"text-anchor":"middle",
+
+"dominant-baseline":"central",
+
+"font-size":single?12:9,
+
+"font-family":"Arial, sans-serif",
+
+"font-weight":900,
+
+fill:"#101419",
+
+"textLength":Math.max(8,end-start),
+
+"lengthAdjust":"spacingAndGlyphs",
+
+"data-position-label":z.j
+
+},group).textContent=label;
+
+});
+
+}
+
+/* DRAW DARTBOARD */
+
+function draw(){
 
 svg.replaceChildren();
 
 node("circle",{
 
 cx:300,
-
 cy:300,
-
 r:293,
-
 fill:"#101417",
-
 stroke:"#444c54",
-
 "stroke-width":1.5
 
 },svg);
@@ -1121,57 +1789,171 @@ ORDER.forEach((n,i)=>{
 
 const a=i*18;
 
-const single=i%2?"#e9e7dd":"#171717";
+const even=i%2===0;
 
-const multi=i%2?"#218b50":"#c72c32";
+const p=owner(n);
+
+const selected=current().pos===i;
+
+const single=even?"#171717":"#e9e7dd";
+
+const double=even?"#c72c32":"#218b50";
+
+const here=state.players
+
+.map((pl,j)=>({pl,j}))
+
+.filter(z=>!z.pl.bankrupt&&z.pl.pos===i);
+
+/* STANDARD SCORING RINGS */
 
 const rings=[
 
-[R.doubleInner,R.outer,multi],
+[R.doubleInner,R.outer,double],
 
 [R.trebleOuter,R.doubleInner,single],
 
-[R.trebleInner,R.trebleOuter,multi],
+[R.trebleInner,R.trebleOuter,double],
 
 [R.outerBull,R.trebleInner,single]
 
 ];
 
-for(const [r1,r2,fill] of rings){
+for(const [r1,r2,colour] of rings){
+
+const buildTarget=
+
+r1===R.trebleInner&&
+
+state.phase==="throw"&&
+
+buildSite(n);
 
 node("path",{
 
-d:ringPath(r1,r2,a-9,a+9),
+d:ring(r1,r2,a-9,a+9),
 
-fill,
+fill:colour,
 
-stroke:"#aaa",
+stroke:buildTarget?"#d9ff74":"#aeb1b3",
 
-"stroke-width":1
+"stroke-width":buildTarget?3:1
 
 },svg);
 
 }
 
-/* NUMBER LABELS */
+/* PLAYER LOCATIONS */
 
-const p=polar(273,a);
+drawPositions(a,here);
+
+/* OUTER TERRITORY TRACK */
+
+node("path",{
+
+d:ring(249,291,a-8.5,a+8.5),
+
+fill:"#202830",
+
+stroke:selected?"#d9ff74":p?COLORS[p.owner]:"#111",
+
+"stroke-width":selected?3:1.5
+
+},svg);
+
+/* OWNERSHIP COLOURS */
+
+if(p){
+
+node("path",{
+
+d:ring(287,291,a-8,a+8),
+
+fill:COLORS[p.owner]
+
+},svg);
+
+/* COLOUR-CODED HOUSES */
+
+for(let k=0;k<p.level;k++){
+
+const q=polar(
+
+254,
+
+a+(k-(p.level-1)/2)*3.3
+
+);
+
+node("path",{
+
+d:"M-6 0 L0 -6 L6 0 L4.5 0 L4.5 5 L-4.5 5 L-4.5 0 Z",
+
+transform:"translate("+q.x+" "+q.y+")",
+
+fill:COLORS[p.owner],
+
+stroke:"#fff",
+
+"stroke-width":.7,
+
+"stroke-linejoin":"round"
+
+},svg);
+
+}
+
+}
+
+/* DARTBOARD NUMBER */
+
+const t=polar(268,a);
 
 node("text",{
 
-x:p.x,
+x:t.x,
 
-y:p.y+7,
+y:t.y+5,
 
 "text-anchor":"middle",
 
-"font-size":22,
+fill:p?COLORS[p.owner]:"#fff",
 
-"font-weight":900,
+"font-size":17,
 
-fill:"#fff"
+"font-weight":900
 
 },svg).textContent=n;
+
+/* ADDITIONAL POSITION MARKERS */
+
+here.forEach((z,k)=>{
+
+const q=polar(
+
+283,
+
+a+(k-(here.length-1)/2)*3.5
+
+);
+
+node("circle",{
+
+cx:q.x,
+
+cy:q.y,
+
+r:4.8,
+
+fill:COLORS[z.j],
+
+stroke:"#fff",
+
+"stroke-width":1.3
+
+},svg);
+
+});
 
 });
 
@@ -1207,7 +1989,7 @@ stroke:"#ddd"
 
 },svg);
 
-/* PLAYER COLOURED DART MARKERS */
+/* DART MARKERS */
 
 for(const m of state.markers){
 
@@ -1223,7 +2005,7 @@ fill:"#111",
 
 stroke:"#fff",
 
-"stroke-width":1.4
+"stroke-width":1.5
 
 },svg);
 
@@ -1233,7 +2015,7 @@ cx:m.x,
 
 cy:m.y,
 
-r:4.5,
+r:4,
 
 fill:COLORS[m.player]
 
@@ -1243,269 +2025,487 @@ fill:COLORS[m.player]
 
 }
 
-/* DRAW BINGO TICKETS */
+/* INTERFACE HELPERS */
 
-function drawTickets(){
+function make(tag,cls,txt){
 
-for(let p=0;p<2;p++){
+const e=document.createElement(tag);
 
-$("ticketTitle"+p).textContent=names[p];
+if(cls)e.className=cls;
 
-const box=$("ticket"+p);
+if(txt!==undefined)e.textContent=txt;
 
-box.replaceChildren();
-
-for(const n of state.tickets[p]){
-
-const done=
-
-state.completed[p].includes(n);
-
-const active=
-
-state.winner===null&&
-
-p===state.player&&
-
-n===called()&&
-
-!done;
-
-const cell=make(
-
-"div",
-
-"ticket-number"+
-
-(done?" done":"")+
-
-(active?" current-call":""),
-
-n
-
-);
-
-box.append(cell);
+return e;
 
 }
 
-}
-
-}
-
-/* UPDATE GAME INTERFACE */
+/* RENDER GAME */
 
 function render(){
 
 const over=state.winner!==null;
 
-const p=state.player;
+const n=land();
 
-const target=called();
+const p=owner(n);
 
 document.documentElement.style.setProperty(
 
 "--active",
 
-COLORS[over?state.winner:p]
+COLORS[over?state.winner:state.turn]
 
 );
 
-/* PLAYER SCORE CARDS */
+document.documentElement.style.setProperty(
 
-for(let i=0;i<2;i++){
+"--players",
 
-const n=state.completed[i].length;
-
-$("playerName"+i).textContent=
-
-names[i]+" ✎";
-
-$("score"+i).textContent=
-
-n+"/20";
-
-$("visit"+i).textContent=
-
-n===20?"BINGO COMPLETE":(20-n)+" numbers left";
-
-$("progress"+i).style.width=
-
-n*5+"%";
-
-$("playerBox"+i).classList.toggle(
-
-"active",
-
-!over&&i===p
+state.players.length
 
 );
 
-$("playerBox"+i).classList.toggle(
+const turnNumber=state.completedTurns+(over?0:1);
 
-"winner",
+$("round").textContent=over?
 
-state.winner===i
+"TURNS PLAYED "+turnNumber:
+
+"TURN "+turnNumber+" · BANK "+fmt(activeBankCharge());
+
+$("remaining").textContent=
+
+alive().length+" / "+state.players.length;
+
+$("players").replaceChildren();
+
+/* PLAYER CARDS */
+
+state.players.forEach((x,i)=>{
+
+const b=make(
+
+"button",
+
+"player"+
+
+(i===state.turn&&!over?" active":"")+
+
+(i===state.winner?" winner":"")+
+
+(x.bankrupt?" bankrupt":"")
 
 );
 
-}
+b.type="button";
 
-/* ACTIVE PLAYER AND CURRENT TARGET */
+b.style.setProperty("--pc",COLORS[i]);
 
-$("turnHeading").textContent=
+b.onclick=()=>editName(i);
 
-over?
+b.append(
+
+make("span","player-name",names[i]+" ✎"),
+
+make("strong","cash-balance",fmt(x.cash))
+
+);
+
+const meta=make("div","player-meta");
+
+meta.append(
+
+make("span","",x.bankrupt?"BANKRUPT":"CASH"),
+
+make("span","",
+
+portfolio(i).length+" ZONES · "+x.shields+" SHIELDS")
+
+);
+
+b.append(meta);
+
+$("players").append(b);
+
+});
+
+/* TURN INFORMATION */
+
+$("turnTitle").textContent=over?
 
 names[state.winner]+" WINS!":
 
-names[p]+" — YOUR TURN";
+names[state.turn]+" — YOUR TURN";
 
-$("calledNumber").textContent=
+$("territory").textContent=n;
 
-over?"—":target;
+$("territoryOwner").textContent=p?
 
-$("visitTotal").textContent=
+names[p.owner]+" · "+development(p.level)+
 
-state.total;
+(p.owner===state.turn&&p.level<3?
 
-$("needed").textContent=
+" · T"+n+" "+fmt(upgradePrice(n)):""):
 
-over?"—":
+"UNCLAIMED · "+fmt(buyPrice(n));
 
-state.bust?"BUST":
+$("turnStatus").textContent=
 
-Math.max(0,target-state.total);
+over?"GAME OVER":
 
-/* KEEP PREVIOUS VISIT VISIBLE */
+state.phase==="roll"?"ROLL DICE":
 
-const previous=state.previous;
+"DART "+Math.min(3,state.darts.length+1)+" OF 3";
 
-const shown=previous?
+$("diceSummary").textContent=state.dice?
 
-previous.darts:
+state.dice.join(" + ")+" = "+
 
-state.darts;
+(state.dice[0]+state.dice[1])+
 
-$("dartCaption").textContent=
+(state.dice[0]===state.dice[1]?" · DOUBLE":"")+
 
-previous?
+(amountOwed()?" · "+fmt(amountOwed())+" DUE":""):
 
-names[previous.player]+
+"TWO DICE";
 
-" — LAST VISIT · "+
+/* DART SLOTS */
 
-previous.total+
-
-" / "+previous.target:
-
-"CURRENT VISIT";
-
-$("dartSlots").replaceChildren();
+$("darts").replaceChildren();
 
 for(let i=0;i<3;i++){
 
-const d=shown[i];
+const d=state.darts[i];
 
-const slot=make(
+const b=make(
 
 "div",
 
-"dart-slot"+
+"dart"+
 
-(!d&&!over&&!previous&&i===shown.length?
+(!d&&!over&&state.phase==="throw"&&
 
-" next":"")
+i===state.darts.length?" next":"")
 
 );
 
-slot.append(
+b.append(
 
 make("strong","",d?d.label:"—"),
 
-make(
-
-"span",
-
-"",
-
-d?
-
-d.score===null?
-
-"MISS / BUST":
-
-d.score+" POINTS":
-
-"DART "+(i+1)
-
-)
+make("small","",d?d.note:"DART "+(i+1))
 
 );
 
-$("dartSlots").append(slot);
+$("darts").append(b);
 
 }
-
-/* MESSAGES */
 
 $("message").textContent=state.message;
 
-let status="";
+$("rollOpen").hidden=state.phase!=="roll"||over;
 
-if(over){
+$("rollOpen").disabled=rolling;
 
-status="BINGO · 20 NUMBERS COMPLETED";
+$("miss").disabled=
 
-}else if(state.bust){
+state.phase!=="throw"||over||!!state.pending;
 
-status="BUST — finish all three darts";
+$("undo").disabled=
 
-}else if(state.darts.length>0&&state.total===target){
-
-status="Target reached early — all three darts must score";
-
-}else if(state.darts.length>0){
-
-status=(3-state.darts.length)+" dart(s) left";
-
-}
-
-$("checkout").textContent=status;
-
-$("checkout").classList.toggle(
-
-"bust",
-
-!over&&state.bust
-
-);
-
-/* CONTROL BUTTONS */
-
-$("boardWrap").classList.toggle("zoomed",zoomed);
+(!history.length&&!zoomed)||rolling||!!state.pending;
 
 $("back").hidden=!zoomed;
 
-$("miss").disabled=over;
+$("boardWrap").classList.toggle("zoomed",zoomed);
 
-$("undo").disabled=!history.length&&!zoomed;
+$("boardStatus").textContent=
 
-$("boardInstruction").textContent=
+over?"GAME OVER":
 
-over?
+zoomed?"SELECT EXACT DART":
 
-"Game complete. Start a new game or undo.":
+state.phase==="roll"?"ROLL TO MOVE":
 
-zoomed?
+canBuild()?"OWNED TREBLES BUILD":
 
-"Select the exact scoring area.":
+"VISITING "+n;
+
+$("instruction").textContent=
+
+over?"Start a new game or undo.":
+
+zoomed?"Select the exact scoring area.":
+
+state.phase==="roll"?"Roll both dice before throwing.":
+
+canBuild()?"Hit a highlighted, owned treble to build. Tap to zoom.":
 
 "Tap the board to magnify a scoring area.";
 
-drawTickets();
+draw();
 
-drawBoard();
+}
+
+/* VIRTUAL DICE */
+
+function setDice(id,n){
+
+const patterns={
+
+1:[4],
+
+2:[0,8],
+
+3:[0,4,8],
+
+4:[0,2,6,8],
+
+5:[0,2,4,6,8],
+
+6:[0,2,3,5,6,8]
+
+};
+
+const box=$(id);
+
+box.replaceChildren();
+
+box.setAttribute("aria-label","Die: "+n);
+
+for(let i=0;i<9;i++){
+
+box.append(
+
+make("i",patterns[n].includes(i)?"on":"")
+
+);
+
+}
+
+}
+
+function rollValue(){
+
+return 1+Math.floor(Math.random()*6);
+
+}
+
+function openDice(){
+
+if(
+
+state.phase!=="roll"||
+
+rolling||
+
+state.winner!==null
+
+)return;
+
+$("diceTitle").textContent=
+
+names[state.turn]+" — Roll dice";
+
+setDice("die0",1);
+
+setDice("die1",1);
+
+$("diceTotal").textContent="—";
+
+$("diceStatus").textContent=
+
+"Move clockwise around the dartboard territory route. Bank charge this turn: "+
+
+fmt(activeBankCharge())+".";
+
+$("diceRoll").textContent="ROLL DICE";
+
+$("diceRoll").disabled=false;
+
+$("diceCancel").hidden=false;
+
+$("diceDialog").showModal();
+
+}
+
+/* MOVE PLAYER */
+
+function applyRoll(a,b){
+
+if(state.phase!=="roll"||state.winner!==null)return;
+
+snapshot();
+
+state.dice=[a,b];
+
+const pl=current();
+
+const steps=a+b;
+
+pl.pos=(pl.pos+steps)%ORDER.length;
+
+const bonus=a===b?25:0;
+
+pl.cash+=bonus;
+
+state.phase="throw";
+
+state.darts=[];
+
+state.markers=[];
+
+state.debts=[];
+
+/* RESERVE BANK CHARGE */
+
+const charge=activeBankCharge();
+
+if(charge){
+
+state.debts.push({
+
+owner:-1,
+
+amount:charge
+
+});
+
+}
+
+/* CHALLENGE BILL */
+
+const p=owner(land());
+
+state.visit=p&&p.owner!==state.turn?
+
+{
+
+owner:p.owner,
+
+amount:rent(land(),p.level)
+
+}:null;
+
+state.message=
+
+"Visited territory "+land()+
+
+(bonus?" · Double: +£25.":".")+
+
+(state.visit?
+
+" Challenge bill "+fmt(state.visit.amount)+
+
+". Hit this number to reduce it.":
+
+canBuild()?
+
+" Hit any owned treble to build.":
+
+" Throw three darts.");
+
+log(
+
+names[state.turn]+" rolled "+steps+
+
+" and visited "+land()+
+
+(bonus?" (+£25).":".")
+
+);
+
+if(state.visit){
+
+log("Challenge bill: "+fmt(state.visit.amount));
+
+}
+
+if(charge){
+
+state.message+=
+
+" Bank charge: "+fmt(charge)+" due after 3 darts.";
+
+log("Bank charge reserved: "+fmt(charge));
+
+}
+
+render();
+
+}
+
+/* ANIMATE DICE */
+
+function animateRoll(){
+
+if(rolling)return;
+
+if(state.phase==="throw"){
+
+$("diceDialog").close();
+
+return;
+
+}
+
+if(state.phase!=="roll")return;
+
+rolling=true;
+
+$("diceRoll").disabled=true;
+
+$("diceCancel").hidden=true;
+
+$("diceStatus").textContent="Rolling…";
+
+let ticks=0;
+
+const reduced=matchMedia(
+
+"(prefers-reduced-motion: reduce)"
+
+).matches;
+
+const timer=setInterval(()=>{
+
+const a=rollValue();
+
+const b=rollValue();
+
+setDice("die0",a);
+
+setDice("die1",b);
+
+$("diceTotal").textContent=a+b;
+
+if(++ticks>=(reduced?1:9)){
+
+clearInterval(timer);
+
+rolling=false;
+
+applyRoll(a,b);
+
+$("diceStatus").textContent=
+
+"Moved to territory "+land()+
+
+(a===b?" · +£25 bonus.":"")+
+
+(state.visit?
+
+" · Defence: "+fmt(state.visit.amount):"")+
+
+" · Bank: "+fmt(activeBankCharge());
+
+$("diceRoll").textContent="BEGIN THROWING";
+
+$("diceRoll").disabled=false;
+
+}
+
+},reduced?20:80);
 
 }
 
@@ -1515,85 +2515,121 @@ function resetView(){
 
 zoomed=false;
 
-svg.setAttribute("viewBox",FULL_VIEW);
+svg.setAttribute("viewBox",FULL);
 
 }
 
-/* CLEAR PREVIOUS PLAYER'S VISIT */
+/* RECORD DART */
 
-function clearPrevious(){
-
-if(state.previous){
-
-state.previous=null;
-
-state.markers=[];
-
-}
-
-}
-
-/* MAGNIFY BOARD */
-
-function startZoom(q){
-
-clearPrevious();
-
-zoomed=true;
-
-const size=190;
-
-const x=Math.max(
-
-0,
-
-Math.min(600-size,q.x-size/2)
-
-);
-
-const y=Math.max(
-
-0,
-
-Math.min(600-size,q.y-size/2)
-
-);
-
-svg.setAttribute(
-
-"viewBox",
-
-x+" "+y+" "+size+" "+size
-
-);
-
-render();
-
-}
-
-/* RECORD A DART */
-
-function recordDart(q){
+function record(q){
 
 if(
 
+state.phase!=="throw"||
+
 state.winner!==null||
 
-state.darts.length>=3
+state.pending
 
 )return;
 
-/* SAVE STATE FOR UNDO */
+snapshot();
 
-history.push(JSON.stringify(state));
+const t=scoreAt(q.x,q.y);
 
-clearPrevious();
+const pl=current();
 
-const d=scoreAt(q.x,q.y);
+const p=owner(t.n);
 
-const target=called();
+let cash=0;
 
-state.darts.push(d);
+let fee=0;
+
+let saved=0;
+
+let extra="";
+
+let note="";
+
+/* DEFEND VISITED TERRITORY */
+
+if(state.visit&&t.n===land()){
+
+saved=Math.min(state.visit.amount,t.value);
+
+state.visit.amount-=saved;
+
+extra=" · Challenge bill reduced by "+fmt(saved)+".";
+
+note=fmt(saved)+" SAVED";
+
+}
+
+/* HITTING RIVAL PROPERTY */
+
+else if(t.n&&p&&p.owner!==state.turn){
+
+if(pl.shields>0){
+
+pl.shields--;
+
+extra=" · Shield blocked the rival debt.";
+
+note="SHIELDED";
+
+}else{
+
+fee=t.value*(p.level+1);
+
+state.debts.push({
+
+owner:p.owner,
+
+amount:fee
+
+});
+
+extra=" · "+fmt(fee)+" owed to "+names[p.owner]+".";
+
+note=fmt(fee)+" DUE";
+
+}
+
+}
+
+/* EARN CASH */
+
+else{
+
+cash=t.value;
+
+pl.cash+=cash;
+
+note=signed(cash);
+
+if(t.value===50&&t.n===0){
+
+pl.shields=Math.min(2,pl.shields+1);
+
+extra=" · Shield awarded if space available.";
+
+}
+
+}
+
+state.darts.push({
+
+...t,
+
+cash,
+
+fee,
+
+saved,
+
+note
+
+});
 
 state.markers.push({
 
@@ -1601,33 +2637,173 @@ x:q.x,
 
 y:q.y,
 
-player:state.player
+player:state.turn
 
 });
 
-/* A MISS IS AUTOMATIC BUST */
+state.message=t.label+" · "+note+extra;
 
-if(d.score===null){
+log(names[state.turn]+" hit "+t.label+" ("+note+")");
 
-state.bust=true;
+/* PURCHASE TERRITORY */
 
-}else{
+if(t.n===land()&&t.m===2&&!p){
 
-state.total+=d.score;
+state.pending={
 
-/* GOING OVER THE TARGET IS BUST */
+kind:"buy",
 
-if(state.total>target){
+n:t.n,
 
-state.bust=true;
+cost:buyPrice(t.n)
+
+};
 
 }
+
+/* BUILD HOUSE ON ANY OWNED TREBLE */
+
+const site=buildSite(t.n);
+
+if(t.m===3&&site){
+
+state.pending={
+
+kind:"upgrade",
+
+n:t.n,
+
+cost:upgradePrice(t.n)
+
+};
 
 }
 
 resetView();
 
-/* ALL THREE DARTS MUST BE THROWN */
+render();
+
+if(state.pending){
+
+openDeal();
+
+}else{
+
+afterDart();
+
+}
+
+}
+
+/* PURCHASE DIALOG */
+
+function openDeal(){
+
+const d=state.pending;
+
+if(!d)return;
+
+$("dealTitle").textContent=
+
+(d.kind==="buy"?"Claim territory ":"Build house on territory ")+d.n;
+
+$("dealText").textContent=d.kind==="buy"?
+
+"Purchase this territory for "+fmt(d.cost)+
+
+". Rival visits and hits can generate cash.":
+
+"Build house "+(owner(d.n).level+1)+
+
+" for "+fmt(d.cost)+
+
+". Visiting charge increases to "+
+
+fmt(rent(d.n,owner(d.n).level+1))+".";
+
+$("dealCash").textContent=
+
+"Spendable cash: "+fmt(available())+
+
+" (after reserved debts).";
+
+$("accept").disabled=available()<d.cost;
+
+$("accept").textContent=
+
+available()<d.cost?
+
+"NOT ENOUGH CASH":
+
+d.kind==="buy"?"PURCHASE":"BUILD HOUSE";
+
+$("dealDialog").showModal();
+
+}
+
+/* CONFIRM OR DECLINE PURCHASE */
+
+function resolveDeal(yes){
+
+const d=state.pending;
+
+if(!d)return;
+
+if(yes&&available()>=d.cost){
+
+current().cash-=d.cost;
+
+if(d.kind==="buy"){
+
+state.properties[d.n]={
+
+owner:state.turn,
+
+level:0,
+
+invested:d.cost
+
+};
+
+}else{
+
+owner(d.n).level++;
+
+owner(d.n).invested+=d.cost;
+
+}
+
+state.message=
+
+names[state.turn]+
+
+(d.kind==="buy"?" purchased ":" built a house on ")+
+
+"territory "+d.n+".";
+
+log(state.message+" (-"+fmt(d.cost)+")");
+
+}else{
+
+state.message=
+
+(d.kind==="buy"?"Purchase":"House purchase")+
+
+" declined. Dart still counts.";
+
+log(names[state.turn]+": "+state.message);
+
+}
+
+state.pending=null;
+
+$("dealDialog").close();
+
+afterDart();
+
+}
+
+function afterDart(){
 
 if(state.darts.length===3){
 
@@ -1635,125 +2811,281 @@ finishTurn();
 
 }else{
 
-state.message=
-
-state.bust?
-
-"BUST! Throw your remaining dart(s).":
-
-state.total===target?
-
-"Target reached early. All three darts must hit a scoring area.":
-
-"Visit total: "+state.total+
-
-". "+(3-state.darts.length)+
-
-" dart(s) remaining.";
-
-}
-
 render();
 
 }
 
-/* COMPLETE THE CURRENT TURN */
+}
+
+/* SETTLE CASH DEBTS */
+
+function settle(){
+
+const pl=current();
+
+const i=state.turn;
+
+const events=[];
+
+const bills=[...state.debts];
+
+if(state.visit&&state.visit.amount>0){
+
+bills.push({...state.visit});
+
+}
+
+const sum=bills.reduce((a,b)=>a+b.amount,0);
+
+const selling=portfolio(i)
+
+.sort((a,b)=>a[1].invested-b[1].invested);
+
+/* AUTOMATIC PROPERTY SALES */
+
+while(pl.cash<sum&&selling.length){
+
+const [n,p]=selling.shift();
+
+const refund=Math.floor(p.invested/2);
+
+delete state.properties[n];
+
+pl.cash+=refund;
+
+events.push(
+
+"Sold territory "+n+
+
+" to the bank for "+fmt(refund)+"."
+
+);
+
+}
+
+/* PAY BANK AND OTHER PLAYERS */
+
+let unpaid=0;
+
+for(const bill of bills){
+
+const paid=Math.min(pl.cash,bill.amount);
+
+pl.cash-=paid;
+
+if(bill.owner>=0){
+
+state.players[bill.owner].cash+=paid;
+
+}
+
+unpaid+=bill.amount-paid;
+
+events.push(
+
+"Paid "+fmt(paid)+
+
+" of "+fmt(bill.amount)+
+
+(bill.owner<0?
+
+" to the bank (removed from the game).":
+
+" to "+names[bill.owner]+".")
+
+);
+
+}
+
+/* BANKRUPTCY */
+
+if(unpaid>0){
+
+pl.bankrupt=true;
+
+pl.shields=0;
+
+for(const [n] of portfolio(i)){
+
+delete state.properties[n];
+
+}
+
+events.push(
+
+names[i]+" is BANKRUPT. Unpaid debt: "+fmt(unpaid)+"."
+
+);
+
+}
+
+state.debts=[];
+
+state.visit=null;
+
+events.forEach(log);
+
+return events;
+
+}
+
+/* SETTLEMENT POPUP */
+
+function showSettlement(events,title){
+
+$("settlementTitle").textContent=title;
+
+const list=$("settlementDetails");
+
+list.replaceChildren();
+
+for(const e of events){
+
+list.append(make("p","",e));
+
+}
+
+$("settlementDialog").showModal();
+
+}
+
+/* END TURN */
 
 function finishTurn(){
 
-const p=state.player;
+const previous=names[state.turn];
 
-const target=called();
+const events=settle();
 
-const success=
+const survivors=alive();
 
-!state.bust&&
+state.completedTurns++;
 
-state.total===target;
+/* LAST SOLVENT PLAYER WINS */
 
-/* EXACT TOTAL AFTER THREE DARTS */
+if(survivors.length===1){
 
-if(success){
+state.winner=survivors[0];
 
-state.completed[p].push(target);
-
-state.callIndexes[p]++;
-
-/* CHECK FOR BINGO */
-
-if(state.completed[p].length===20){
-
-state.winner=p;
+state.phase="over";
 
 state.message=
 
-"BINGO! "+names[p]+
+names[state.winner]+
 
-" has completed all 20 numbers!";
+" WINS! Last solvent player with "+
+
+fmt(state.players[state.winner].cash)+
+
+" in cash.";
+
+log(state.message);
+
+render();
+
+showSettlement(
+
+[...events,state.message],
+
+"GAME OVER"
+
+);
 
 return;
 
 }
 
-}
+/* NEXT SOLVENT PLAYER */
 
-/* TURN RESULT */
+let next=state.turn;
 
-const result=
+do{
 
-success?
+next=(next+1)%state.players.length;
 
-names[p]+" completed "+target+"!":
+if(next===0)state.round++;
 
-names[p]+
+}while(state.players[next].bankrupt);
 
-(state.bust?
+const bankrupt=current().bankrupt;
 
-" BUST!":
+state.turn=next;
 
-" did not reach "+target+".")+
+state.phase="roll";
 
-" Target remains "+target+".";
-
-/* RETAIN THE PREVIOUS VISIT */
-
-state.previous={
-
-player:p,
-
-target,
-
-total:state.total,
-
-darts:[...state.darts],
-
-bust:state.bust
-
-};
-
-/* SWITCH PLAYER */
-
-state.player=1-p;
+state.dice=null;
 
 state.darts=[];
 
-state.total=0;
-
-state.bust=false;
+state.markers=[];
 
 state.message=
 
-result+" "+names[state.player]+", your turn.";
+previous+
+
+(bankrupt?" is bankrupt. ":" finished the turn. ")+
+
+names[next]+", roll the dice.";
+
+render();
+
+if(events.length){
+
+showSettlement(
+
+events,
+
+bankrupt?"PLAYER BANKRUPT":"Turn settlement"
+
+);
 
 }
 
-/* TOUCH AND MOUSE INPUT */
+}
+
+/* UNDO */
+
+function undo(){
+
+if(rolling||state.pending)return;
+
+if(zoomed){
+
+resetView();
+
+render();
+
+return;
+
+}
+
+if(!history.length)return;
+
+state=JSON.parse(history.pop());
+
+resetView();
+
+state.message=
+
+"Last action undone. "+
+
+names[state.turn]+
+
+", continue your turn.";
+
+render();
+
+}
+
+/* DARTBOARD TOUCH AND MOUSE INPUT */
 
 function pointer(e){
 
 if(
 
-state.winner!==null||
+state.phase!=="throw"||
+
+state.pending||
 
 !e.isPrimary||
 
@@ -1773,6 +3105,9 @@ pt.x=e.clientX;
 
 pt.y=e.clientY;
 
+/* PRESERVES ACCURATE TOUCH LOCATIONS
+IN NORMAL AND FULL-SCREEN MODES */
+
 const q=pt.matrixTransform(matrix.inverse());
 
 const v=svg.viewBox.baseVal;
@@ -1789,73 +3124,165 @@ q.y>v.y+v.height
 
 )return;
 
-/* FIRST TOUCH ZOOMS */
-
 if(!zoomed){
 
-startZoom(q);
+const size=190;
+
+const x=Math.max(
+
+0,
+
+Math.min(600-size,q.x-size/2)
+
+);
+
+const y=Math.max(
+
+0,
+
+Math.min(600-size,q.y-size/2)
+
+);
+
+zoomed=true;
+
+svg.setAttribute(
+
+"viewBox",
+
+x+" "+y+" "+size+" "+size
+
+);
+
+render();
 
 }else{
 
-/* SECOND TOUCH SCORES */
-
-recordDart(q);
+record(q);
 
 }
 
 }
 
-/* UNDO LAST DART */
+/* PROPERTY PORTFOLIOS */
 
-function undoLast(){
+function showPortfolio(){
 
-if(zoomed){
+const d=$("portfolioContent");
 
-resetView();
+d.replaceChildren();
 
-render();
+state.players.forEach((pl,i)=>{
 
-return;
+const h=make(
+
+"h3",
+
+"",
+
+names[i]+" · "+fmt(pl.cash)+
+
+(pl.bankrupt?" · BANKRUPT":" CASH")
+
+);
+
+h.style.color=COLORS[i];
+
+d.append(h);
+
+const cash=make("div","list-row");
+
+cash.append(
+
+make("b","",fmt(pl.cash)+" cash"),
+
+make(
+
+"small",
+
+"",
+
+pl.shields+" shields · "+portfolio(i).length+" zones"
+
+)
+
+);
+
+d.append(cash);
+
+for(const [n,p] of portfolio(i)){
+
+const row=make("div","list-row");
+
+row.append(
+
+make("b","","Territory "+n),
+
+make(
+
+"span",
+
+"tag",
+
+development(p.level)+
+
+" · "+fmt(rent(n,p.level))+
+
+" visit · "+fmt(Math.floor(p.invested/2))+
+
+" resale"
+
+)
+
+);
+
+const houses=make(
+
+"span",
+
+"house-badge",
+
+p.level?"⌂".repeat(p.level):"LAND"
+
+);
+
+houses.style.color=COLORS[i];
+
+row.prepend(houses);
+
+d.append(row);
 
 }
 
-if(!history.length)return;
+});
 
-state=JSON.parse(history.pop());
+const logBox=$("transactions");
 
-resetView();
+logBox.replaceChildren();
 
-state.message="Last dart undone.";
+if(!state.log.length){
 
-render();
+logBox.append(
+
+make("p","","No transactions yet.")
+
+);
 
 }
 
-/* START NEW GAME */
+for(const entry of state.log.slice(0,40)){
 
-function newGame(){
+logBox.append(make("div","event",entry));
 
-state=fresh();
+}
 
-history=[];
-
-resetView();
-
-state.message=
-
-names[0]+
-
-", make your called number with exactly three darts.";
-
-render();
+$("portfolioDialog").showModal();
 
 }
 
 /* EDIT PLAYER NAME */
 
 function editName(i){
-
-if(state.winner!==null)return;
 
 editIndex=i;
 
@@ -1867,7 +3294,232 @@ $("nameInput").select();
 
 }
 
-/* DARTBOARD EVENT */
+/* START NEW GAME */
+
+function newGame(count,cash){
+
+state=fresh(count,cash);
+
+state.message=names[0]+", roll the dice to begin.";
+
+history=[];
+
+resetView();
+
+render();
+
+}
+
+/* =====================================
+FULL-SCREEN SYSTEM
+===================================== */
+
+/*
+Uses native browser full screen where supported.
+
+If native full screen is unavailable or blocked,
+the fitted layout still uses the visible viewport.
+
+Game state, SVG viewBox and dartboard geometry
+are not changed when entering or exiting.
+*/
+
+let fitMode=false;
+
+let nativeWasActive=false;
+
+let fullscreenBusy=false;
+
+const fullscreenRoot=document.documentElement;
+
+/* DETECT NATIVE FULL SCREEN */
+
+function nativeFullscreen(){
+
+return document.fullscreenElement||
+
+document.webkitFullscreenElement||
+
+null;
+
+}
+
+/* APPLY FITTED SCREEN LAYOUT */
+
+function setFitMode(enabled){
+
+fitMode=enabled;
+
+fullscreenRoot.classList.toggle(
+
+"fit-screen",
+
+enabled
+
+);
+
+const button=$("fullscreenButton");
+
+button.textContent=enabled?
+
+"⛶ EXIT FULL SCREEN":
+
+"⛶ FULL SCREEN";
+
+button.setAttribute(
+
+"aria-pressed",
+
+String(enabled)
+
+);
+
+button.title=enabled?
+
+"Return to normal layout":
+
+"Fit the game to your screen";
+
+if(enabled&&typeof window!=="undefined"){
+
+window.scrollTo(0,0);
+
+}
+
+}
+
+/* HANDLE BROWSER FULL-SCREEN CHANGES */
+
+function fullscreenChanged(){
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+setFitMode(true);
+
+}else if(nativeWasActive){
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+}
+
+}
+
+/* ENTER OR EXIT FULL SCREEN */
+
+async function toggleFullscreen(){
+
+if(fullscreenBusy)return;
+
+fullscreenBusy=true;
+
+try{
+
+/* EXIT FULL SCREEN */
+
+if(fitMode||nativeFullscreen()){
+
+if(nativeFullscreen()){
+
+const exit=
+
+document.exitFullscreen||
+
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+
+await exit.call(document);
+
+}catch(error){
+
+return;
+
+}
+
+}
+
+}
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+return;
+
+}
+
+/* ENABLE FITTED LAYOUT */
+
+setFitMode(true);
+
+/* REQUEST NATIVE FULL SCREEN */
+
+const request=
+
+fullscreenRoot.requestFullscreen||
+
+fullscreenRoot.webkitRequestFullscreen;
+
+if(request){
+
+try{
+
+await request.call(fullscreenRoot);
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+}
+
+}catch(error){
+
+/*
+Native full screen is unavailable or blocked.
+Keep the fitted layout active instead.
+*/
+
+}
+
+}
+
+}finally{
+
+fullscreenBusy=false;
+
+}
+
+}
+
+/* FULL-SCREEN BUTTON */
+
+$("fullscreenButton").onclick=toggleFullscreen;
+
+document.addEventListener(
+
+"fullscreenchange",
+
+fullscreenChanged
+
+);
+
+document.addEventListener(
+
+"webkitfullscreenchange",
+
+fullscreenChanged
+
+);
+
+/* =====================================
+GAME EVENT HANDLERS
+===================================== */
 
 svg.addEventListener(
 
@@ -1879,17 +3531,51 @@ pointer,
 
 );
 
-/* MISS BUTTON */
+$("rollOpen").onclick=openDice;
 
-$("miss").onclick=()=>recordDart({
+$("diceRoll").onclick=animateRoll;
+
+$("diceCancel").onclick=()=>{
+
+if(!rolling){
+
+$("diceDialog").close();
+
+}
+
+};
+
+$("diceDialog").addEventListener(
+
+"cancel",
+
+e=>{
+
+if(rolling)e.preventDefault();
+
+}
+
+);
+
+$("dealDialog").addEventListener(
+
+"cancel",
+
+e=>e.preventDefault()
+
+);
+
+$("accept").onclick=()=>resolveDeal(true);
+
+$("decline").onclick=()=>resolveDeal(false);
+
+$("miss").onclick=()=>record({
 
 x:300,
 
 y:32
 
 });
-
-/* CANCEL ZOOM */
 
 $("back").onclick=()=>{
 
@@ -1899,29 +3585,17 @@ render();
 
 };
 
-/* UNDO BUTTON */
+$("undo").onclick=undo;
 
-$("undo").onclick=undoLast;
+$("closeSettlement").onclick=()=>
 
-/* NEW GAME POPUP */
+$("settlementDialog").close();
 
-$("newGame").onclick=()=>
+$("portfolio").onclick=showPortfolio;
 
-$("newDialog").showModal();
+$("closePortfolio").onclick=()=>
 
-$("cancelNew").onclick=()=>
-
-$("newDialog").close();
-
-$("confirmNew").onclick=()=>{
-
-$("newDialog").close();
-
-newGame();
-
-};
-
-/* RULES POPUP */
+$("portfolioDialog").close();
 
 $("rules").onclick=()=>
 
@@ -1931,11 +3605,31 @@ $("closeRules").onclick=()=>
 
 $("rulesDialog").close();
 
-/* NAME EDITOR */
+$("newGame").onclick=()=>{
 
-$("playerBox0").onclick=()=>editName(0);
+$("playerCount").value=state.players.length;
 
-$("playerBox1").onclick=()=>editName(1);
+$("startCash").value=state.startCash;
+
+$("newDialog").showModal();
+
+};
+
+$("cancelNew").onclick=()=>
+
+$("newDialog").close();
+
+$("confirmNew").onclick=()=>{
+
+const count=Number($("playerCount").value);
+
+const cash=Number($("startCash").value);
+
+$("newDialog").close();
+
+newGame(count,cash);
+
+};
 
 $("cancelName").onclick=()=>
 
@@ -1945,19 +3639,17 @@ $("nameForm").onsubmit=e=>{
 
 e.preventDefault();
 
-const name=$("nameInput").value.trim();
+const n=$("nameInput").value.trim();
 
-if(!name)return;
+if(!n)return;
 
-names[editIndex]=name;
+names[editIndex]=n;
 
 $("nameDialog").close();
 
 render();
 
 };
-
-/* ESCAPE KEY CANCELS ZOOM */
 
 document.addEventListener("keydown",e=>{
 
@@ -1979,29 +3671,9 @@ render();
 
 });
 
-/* INITIALISE GAME */
+/* INITIALISE DARTOPOLY */
 
 render();
-
-/* PWA SERVICE WORKER */
-
-if(
-
-"serviceWorker" in navigator&&
-
-/^https?:$/.test(location.protocol)
-
-){
-
-window.addEventListener("load",()=>{
-
-navigator.serviceWorker.register("/sw.js")
-
-.catch(error=>console.log("Service worker error:",error));
-
-});
-
-}
 
 </script>
 
