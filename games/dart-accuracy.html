@@ -1,0 +1,3738 @@
+
+
+Skip to content
+Using Gmail with screen readers
+1 of 568
+(no subject)
+Inbox
+
+martin steel <martinsteel940@gmail.com>
+09:54 (0 minutes ago)
+to me
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="501 accuracy trainer with intelligent checkout coaching and precise dart landing measurements.">
+<title>501 Accuracy | Darts Academy</title>
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+
+<style>
+
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--blue:#2584ee;
+--green:#70e4ad;
+--red:#ff7777
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100dvh;
+background:radial-gradient(ellipse at 15% 0%,#26313b,transparent 45%),var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+-webkit-tap-highlight-color:transparent
+}
+
+button,a{font:inherit;touch-action:manipulation}
+button{cursor:pointer;color:inherit}
+button:disabled{opacity:.4;cursor:not-allowed}
+
+button:focus-visible,a:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:2px
+}
+
+/* HEADER */
+
+header{
+width:100%;
+max-width:1500px;
+margin:auto;
+padding:7px 12px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+border-bottom:1px solid var(--line)
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:8px;
+min-width:0
+}
+
+.brand img{
+width:37px;
+height:37px;
+object-fit:contain;
+flex:none
+}
+
+.brand small{
+display:block;
+font-size:9px;
+letter-spacing:2px;
+font-weight:800;
+color:var(--muted)
+}
+
+h1{
+margin:2px 0 0;
+font-size:clamp(18px,4vw,32px);
+font-weight:900;
+line-height:1
+}
+
+.header-actions{
+display:flex;
+gap:5px;
+flex:none
+}
+
+.home,.fullscreen-button{
+color:var(--text);
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:8px;
+font-weight:900;
+font-size:11px;
+padding:8px;
+text-decoration:none;
+white-space:nowrap
+}
+
+.fullscreen-button[aria-pressed="true"]{
+border-color:var(--accent);
+color:var(--accent)
+}
+
+/* MAIN LAYOUT */
+
+main{
+width:100%;
+max-width:1500px;
+margin:auto;
+padding:6px 8px;
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(310px,400px);
+grid-template-areas:
+"board scores"
+"board aim"
+"board stats"
+"board controls";
+grid-template-rows:auto auto auto 1fr;
+gap:7px;
+align-items:start
+}
+
+.panel{
+min-width:0;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:9px;
+box-shadow:0 8px 24px #0002
+}
+
+.scores-panel{grid-area:scores}
+.aim-panel{grid-area:aim}
+.stats-panel{grid-area:stats}
+.board-panel{grid-area:board}
+.controls-panel{grid-area:controls}
+
+.label{
+font-size:10px;
+font-weight:900;
+color:var(--muted);
+display:flex;
+justify-content:space-between;
+gap:5px;
+margin-bottom:5px
+}
+
+.label b{color:var(--green)}
+
+.scores{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px
+}
+
+.score-card{
+background:var(--card);
+border:1px solid var(--line);
+border-top:3px solid var(--blue);
+border-radius:9px;
+padding:6px 8px;
+min-width:0
+}
+
+.score-card.accuracy-card{
+border-top-color:var(--accent)
+}
+
+.score-card small,.metrics small{
+font-size:9px;
+font-weight:900;
+color:var(--muted);
+display:block
+}
+
+.score-card strong{
+display:block;
+font-size:clamp(30px,4vw,52px);
+font-weight:900;
+color:var(--blue);
+line-height:1.1;
+font-variant-numeric:tabular-nums
+}
+
+.accuracy-card strong{color:var(--accent)}
+
+.score-card span{
+display:block;
+font-size:10px;
+color:var(--muted);
+margin-top:3px
+}
+
+/* INTELLIGENT CHECKOUT COACH */
+
+.aim-title{
+font-size:13px;
+font-weight:900;
+margin:0 0 5px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:5px
+}
+
+.aim-title span{
+color:var(--accent);
+font-size:10px
+}
+
+.aim-box{
+background:var(--card);
+border:1px solid var(--accent);
+border-radius:9px;
+padding:7px;
+display:flex;
+align-items:center;
+gap:9px
+}
+
+.aim-number{
+color:var(--accent);
+font-weight:900;
+font-size:clamp(28px,4vw,48px);
+line-height:1;
+min-width:75px
+}
+
+.aim-detail{
+min-width:0;
+flex:1
+}
+
+.aim-detail b{
+font-size:12px;
+display:block
+}
+
+.aim-detail small{
+font-size:10px;
+color:var(--muted);
+display:block;
+margin-top:3px;
+overflow-wrap:anywhere
+}
+
+.dart-caption{
+font-size:9px;
+font-weight:900;
+color:var(--muted);
+margin:6px 0 3px
+}
+
+.darts{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px
+}
+
+.dart{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:7px;
+padding:4px 2px;
+min-height:42px;
+text-align:center;
+min-width:0;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:2px
+}
+
+.dart.next{border-color:var(--blue)}
+.dart strong{font-size:15px}
+
+.dart small{
+font-size:9px;
+color:var(--muted);
+overflow-wrap:anywhere
+}
+
+.dart b{
+font-size:11px;
+color:var(--green)
+}
+
+.message{
+font-size:12px;
+line-height:1.35;
+margin:6px 0 0;
+color:#c9d4df;
+overflow-wrap:anywhere
+}
+
+/* SESSION ACCURACY */
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px
+}
+
+.metrics div{
+background:var(--card);
+border-radius:7px;
+padding:5px;
+text-align:center;
+min-width:0
+}
+
+.metrics strong{
+font-size:18px;
+color:var(--green);
+display:block;
+margin-top:2px;
+overflow-wrap:anywhere
+}
+
+.stats-note{
+font-size:10px;
+color:var(--muted);
+margin:5px 0 0;
+line-height:1.3
+}
+
+/* DARTBOARD */
+
+.board-panel{
+display:flex;
+flex-direction:column;
+overflow:hidden;
+min-height:0;
+padding:4px
+}
+
+.board-top,.board-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+flex:none
+}
+
+.board-top{
+margin:0 2px 5px;
+font-size:11px;
+font-weight:900
+}
+
+.board-top span{
+font-size:10px;
+color:var(--accent);
+text-align:right
+}
+
+.board-stage{
+width:100%;
+min-width:0;
+min-height:0
+}
+
+.board-wrap{
+position:relative;
+width:100%;
+aspect-ratio:1;
+min-width:0;
+min-height:0;
+overflow:hidden;
+border:1px solid var(--line);
+border-radius:9px;
+background:radial-gradient(circle,#26303a,#0a0d11 75%);
+touch-action:none
+}
+
+.board-wrap.zoomed{
+border-color:var(--blue)
+}
+
+#board{
+width:100%;
+height:100%;
+display:block;
+touch-action:none;
+user-select:none;
+cursor:crosshair
+}
+
+.board-bottom{
+margin-top:4px
+}
+
+.instruction{
+font-size:11px;
+line-height:1.25;
+color:var(--muted);
+flex:1;
+overflow-wrap:anywhere
+}
+
+/* CONTROLS */
+
+.btn{
+background:#222a33;
+border:1px solid var(--line);
+border-radius:8px;
+font-size:11px;
+font-weight:900;
+min-height:40px;
+padding:7px;
+line-height:1.2
+}
+
+.btn:hover:not(:disabled){
+border-color:var(--accent)
+}
+
+.btn.primary{
+background:var(--accent);
+border-color:var(--accent);
+color:#141a13
+}
+
+.btn[hidden]{display:none}
+
+.controls{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:5px
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:10px;
+padding:4px 8px 7px
+}
+
+/* DIALOGS */
+
+dialog{
+width:calc(100% - 24px);
+max-width:460px;
+max-height:85dvh;
+overflow:auto;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+color:var(--text);
+padding:17px;
+box-shadow:0 18px 65px #000a
+}
+
+dialog::backdrop{
+background:#05080cd1;
+backdrop-filter:blur(4px)
+}
+
+dialog h2{
+font-size:21px;
+margin:0 0 10px
+}
+
+dialog p,dialog li{
+font-size:13px;
+line-height:1.5;
+color:#c9d4df
+}
+
+dialog ol{padding-left:20px}
+
+.actions{
+display:flex;
+gap:7px;
+margin-top:13px
+}
+
+.actions .btn{
+flex:1;
+min-height:44px
+}
+
+.stat-row{
+font-size:13px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:8px 0;
+border-bottom:1px solid var(--line)
+}
+
+.stat-row b{color:var(--accent)}
+
+/* DESKTOP */
+
+@media(min-width:850px) and (min-height:560px){
+
+body{
+height:100dvh;
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+main{
+height:100%;
+min-height:0;
+grid-template-rows:auto auto auto minmax(max-content,1fr);
+align-content:stretch
+}
+
+.board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+.board-stage{height:100%}
+
+.board-wrap{
+height:100%;
+aspect-ratio:auto
+}
+
+}
+
+/* MOBILE */
+
+@media(max-width:849px){
+
+header{padding:5px 7px;gap:4px}
+
+.brand img{
+width:29px;
+height:29px
+}
+
+.brand{gap:5px}
+
+.brand small{
+font-size:8px;
+letter-spacing:1px
+}
+
+h1{font-size:clamp(16px,4.5vw,24px)}
+
+.home,.fullscreen-button{
+font-size:9px;
+padding:6px 4px
+}
+
+main{
+max-width:720px;
+padding:3px;
+gap:4px;
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"scores"
+"aim"
+"board"
+"stats"
+"controls";
+grid-template-rows:auto
+}
+
+.panel{
+padding:5px;
+border-radius:9px
+}
+
+.board-panel{padding:2px}
+.board-top{display:none}
+
+.label{
+font-size:9px;
+margin-bottom:3px
+}
+
+.score-card{padding:4px 6px}
+.score-card strong{font-size:31px}
+.score-card span{font-size:9px}
+
+.aim-title{
+font-size:11px;
+margin-bottom:3px
+}
+
+.aim-box{padding:4px 6px}
+
+.aim-number{
+font-size:29px;
+min-width:59px
+}
+
+.aim-detail b{font-size:11px}
+
+.aim-detail small{
+font-size:9px;
+margin-top:2px
+}
+
+.dart-caption{margin:4px 0 2px}
+
+.dart{
+min-height:34px;
+padding:2px;
+gap:1px
+}
+
+.dart strong{font-size:12px}
+.dart small{font-size:8px}
+.dart b{font-size:10px}
+
+.message{
+font-size:10px;
+margin-top:4px
+}
+
+.metrics div{padding:3px}
+.metrics strong{font-size:15px}
+.stats-note{font-size:9px}
+
+.btn{
+font-size:10px;
+min-height:34px;
+padding:5px
+}
+
+.instruction{font-size:10px}
+
+.controls{
+grid-template-columns:repeat(4,minmax(0,1fr))
+}
+
+footer{
+padding-bottom:calc(5px + env(safe-area-inset-bottom))
+}
+
+}
+
+@media(max-width:350px){
+
+.brand img{
+width:23px;
+height:23px
+}
+
+.header-actions{gap:3px}
+
+.home,.fullscreen-button{
+font-size:8px;
+padding:5px 3px
+}
+
+}
+
+/* =====================================
+FULL SCREEN SYSTEM
+===================================== */
+
+html.fit-screen{
+overflow:hidden
+}
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+height:var(--fit-height,100dvh);
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+padding:
+env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+html.fit-screen header{
+max-width:none;
+padding:4px 7px
+}
+
+html.fit-screen footer{display:none}
+
+html.fit-screen main{
+width:100%;
+max-width:none;
+height:100%;
+min-height:0;
+min-width:0;
+margin:0;
+padding:4px;
+gap:4px;
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"scores"
+"aim"
+"board"
+"stats"
+"controls";
+grid-template-rows:
+max-content
+max-content
+minmax(0,1fr)
+max-content
+max-content;
+align-content:stretch;
+overflow:hidden
+}
+
+html.fit-screen .scores-panel,
+html.fit-screen .aim-panel,
+html.fit-screen .stats-panel,
+html.fit-screen .controls-panel{
+align-self:start;
+zoom:var(--fit-panel-scale,1)
+}
+
+html.fit-screen .board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto;
+width:100%;
+height:100%;
+min-height:0;
+max-height:100%;
+contain:size;
+padding:3px;
+overflow:hidden
+}
+
+html.fit-screen .board-stage{
+display:grid;
+place-items:center;
+width:100%;
+height:100%;
+min-width:0;
+min-height:0;
+contain:size
+}
+
+/* PRESERVE CIRCULAR BOARD */
+
+html.fit-screen .board-wrap{
+width:var(--fit-board-size,100%);
+height:var(--fit-board-size,100%);
+max-width:100%;
+max-height:100%;
+aspect-ratio:1
+}
+
+html.fit-screen .board-bottom{
+margin-top:3px
+}
+
+html.fit-screen .board-bottom .btn{
+min-height:31px;
+padding:4px
+}
+
+/* DESKTOP AND LANDSCAPE FULL SCREEN */
+
+@media(min-width:850px),
+(min-width:540px) and (orientation:landscape){
+
+html.fit-screen main{
+grid-template-columns:
+minmax(0,1fr)
+clamp(245px,33vw,420px);
+
+grid-template-areas:
+"board scores"
+"board aim"
+"board stats"
+"board controls"
+"board .";
+
+grid-template-rows:
+max-content
+max-content
+max-content
+max-content
+minmax(0,1fr)
+}
+
+html.fit-screen .controls{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+}
+
+/* MOBILE FULL SCREEN */
+
+@media(max-width:849px){
+
+html.fit-screen .board-panel{
+grid-template-rows:minmax(0,1fr) auto
+}
+
+html.fit-screen .board-top{
+display:none
+}
+
+}
+
+@media(max-width:849px),(max-height:680px){
+
+html.fit-screen .panel{padding:4px}
+html.fit-screen .board-panel{padding:2px}
+html.fit-screen .score-card{padding:3px 5px}
+html.fit-screen .score-card strong{font-size:27px}
+html.fit-screen .aim-box{padding:4px}
+html.fit-screen .aim-number{font-size:27px}
+
+html.fit-screen .dart{
+min-height:30px;
+padding:2px;
+gap:1px
+}
+
+html.fit-screen .dart strong{font-size:12px}
+
+html.fit-screen .message{
+font-size:10px;
+margin-top:3px
+}
+
+html.fit-screen .metrics strong{font-size:15px}
+
+html.fit-screen .controls .btn{
+min-height:32px;
+font-size:10px;
+padding:4px
+}
+
+}
+
+@media(max-height:420px){
+
+html.fit-screen header{padding:3px 5px}
+
+html.fit-screen .brand img{
+width:24px;
+height:24px
+}
+
+html.fit-screen .score-card strong{
+font-size:23px
+}
+
+html.fit-screen .controls .btn{
+min-height:27px
+}
+
+}
+
+@supports not (zoom:1){
+
+html.fit-screen main{overflow:auto}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+
+<img src="/images/darts-logo.webp"
+alt="Darts Academy"
+onerror="this.hidden=true">
+
+<div>
+<small>DARTS ACADEMY</small>
+<h1>501 ACCURACY</h1>
+</div>
+
+</div>
+
+<div class="header-actions">
+
+<button class="fullscreen-button"
+id="fullscreenButton"
+type="button"
+aria-pressed="false">
+⛶ FULL SCREEN
+</button>
+
+<a class="home" href="https://darts-academy.com">
+⌂ HOME
+</a>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- SCOREBOARD -->
+
+<section class="panel scores-panel" aria-label="Score and accuracy">
+
+<div class="label">
+
+<span id="legLabel">LEG 1 · 501 DOUBLE OUT</span>
+
+<b id="dartCount">DART 1 OF 3</b>
+
+</div>
+
+<div class="scores">
+
+<div class="score-card">
+
+<small>REMAINING</small>
+
+<strong id="remaining">501</strong>
+
+<span id="visitLabel">VISIT 0</span>
+
+</div>
+
+<div class="score-card accuracy-card">
+
+<small>SESSION ACCURACY</small>
+
+<strong id="overall">—%</strong>
+
+<span id="countLabel">0 DARTS</span>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- INTELLIGENT CHECKOUT COACH -->
+
+<section class="panel aim-panel" aria-label="Checkout coach">
+
+<h2 class="aim-title">
+
+CHECKOUT COACH
+
+<span id="coachStatus">SCORING</span>
+
+</h2>
+
+<div class="aim-box">
+
+<div class="aim-number" id="aimNumber">T20</div>
+
+<div class="aim-detail">
+
+<b id="aimName">TREBLE 20</b>
+
+<small id="route">Aim for the dead centre.</small>
+
+</div>
+
+</div>
+
+<div class="dart-caption" id="dartCaption">
+
+CURRENT VISIT
+
+</div>
+
+<div class="darts" id="darts"></div>
+
+<p class="message"
+id="message"
+role="status"
+aria-live="polite">
+</p>
+
+</section>
+
+<!-- SESSION ACCURACY STATISTICS -->
+
+<section class="panel stats-panel" aria-label="Accuracy measurements">
+
+<div class="label">
+
+<span>SESSION ACCURACY BY PHASE</span>
+
+<b>ALL LEGS</b>
+
+</div>
+
+<div class="metrics">
+
+<div>
+
+<small>POWER THROW</small>
+
+<strong id="powerAccuracy">—%</strong>
+
+<small id="powerCount">0 DARTS · 171+</small>
+
+</div>
+
+<div>
+
+<small>RUN DOWN</small>
+
+<strong id="runAccuracy">—%</strong>
+
+<small id="runCount">0 DARTS · 170↓</small>
+
+</div>
+
+<div>
+
+<small>DOUBLES</small>
+
+<strong id="doubleAccuracy">—%</strong>
+
+<small id="doubleCount">0 DARTS</small>
+
+</div>
+
+</div>
+
+<p class="stats-note">
+
+Distance accuracy · All legs · Reset by NEW GAME
+
+</p>
+
+</section>
+
+<!-- PRECISION DARTBOARD -->
+
+<section class="panel board-panel" aria-label="Dartboard">
+
+<div class="board-top">
+
+<b>PRECISION DARTBOARD</b>
+
+<span id="boardStatus">AIM T20</span>
+
+</div>
+
+<div class="board-stage" id="boardStage">
+
+<div class="board-wrap" id="boardWrap">
+
+<svg id="board"
+
+viewBox="-20 -20 640 640"
+
+preserveAspectRatio="xMidYMid meet"
+
+aria-label="Interactive precision dartboard">
+
+</svg>
+
+</div>
+
+</div>
+
+<div class="board-bottom">
+
+<div class="instruction" id="instruction">
+
+Tap the approximate landing area.
+
+</div>
+
+<button class="btn" id="back" type="button" hidden>
+
+BACK
+
+</button>
+
+<button class="btn" id="miss" type="button">
+
+MISS
+
+</button>
+
+</div>
+
+</section>
+
+<!-- GAME CONTROLS -->
+
+<section class="panel controls-panel" aria-label="Game controls">
+
+<div class="controls">
+
+<button class="btn" id="undo" type="button">
+
+↶ UNDO
+
+</button>
+
+<button class="btn" id="stats" type="button">
+
+STATISTICS
+
+</button>
+
+<button class="btn" id="rules" type="button">
+
+RULES
+
+</button>
+
+<button class="btn primary" id="newLeg" type="button" disabled>
+
+NEW LEG
+
+</button>
+
+<button class="btn" id="newGame" type="button"
+style="grid-column:1/-1">
+
+NEW GAME
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+501 · Aim · Place · Lock · Measure
+
+</footer>
+
+<!-- GAME RULES -->
+
+<dialog id="rulesDialog">
+
+<h2>How accuracy works</h2>
+
+<ol>
+
+<li>Play 501 double out. Aim at the centre of the scoring bed indicated by the checkout coach. Singles use the centre of the outer single bed; the 25 target is marked at the top centre of its ring.</li>
+
+<li>After throwing a real dart, tap the approximate landing area on the displayed board to magnify it. A crosshair appears at that point.</li>
+
+<li>Drag the crosshair to the exact dart landing point. Releasing after a drag does not record the dart. A separate tap confirms the stored crosshair position without moving it.</li>
+
+<li>The lime circle is 10 cm in diameter on a board with a 340 mm scoring diameter. Accuracy is 100% at the centre, 50% at 2.5 cm, and 0% at 5 cm or further.</li>
+
+<li>The hit's actual scoring bed is used for 501 even if it is not the intended target. Accuracy is always measured against the target that was shown before the dart.</li>
+
+<li>A bust restores your score to the start of the visit, but all thrown darts count towards accuracy. MISS records zero accuracy without inventing a distance.</li>
+
+<li>The coach recalculates scoring, setup and checkout targets after every dart.</li>
+
+<li>Power throws are non-double targets when the remaining score before the dart is above 170.</li>
+
+<li>Run-down throws are non-double targets when the remaining score is 170 or lower.</li>
+
+<li>Intended doubles and inner bull are measured separately regardless of the remaining score.</li>
+
+<li>All percentages measure distance accuracy, not the percentage of targets hit. New legs retain session statistics; NEW GAME resets them.</li>
+
+</ol>
+
+<div class="actions">
+
+<button class="btn primary" id="closeRules" type="button">
+
+CLOSE RULES
+
+</button>
+
+</div>
+
+</dialog>
+
+<!-- SESSION STATISTICS -->
+
+<dialog id="statsDialog">
+
+<h2>Session accuracy</h2>
+
+<div id="statsContent"></div>
+
+<div class="actions">
+
+<button class="btn primary" id="closeStats" type="button">
+
+CLOSE
+
+</button>
+
+</div>
+
+</dialog>
+
+<!-- NEW GAME CONFIRMATION -->
+
+<dialog id="newDialog">
+
+<h2>Start a new game?</h2>
+
+<p>
+
+All scores, accuracy results and completed legs will be reset.
+
+</p>
+
+<div class="actions">
+
+<button class="btn" id="cancelNew" type="button">
+
+CANCEL
+
+</button>
+
+<button class="btn primary" id="confirmNew" type="button">
+
+START GAME
+
+</button>
+
+</div>
+
+</dialog>
+
+<script>
+
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const svg=$("board");
+
+const NS="http://www.w3.org/2000/svg";
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+/* STANDARD DARTBOARD GEOMETRY */
+
+const R={
+outer:250,
+doubleInner:230,
+trebleOuter:157.35,
+trebleInner:135,
+outerBull:23.38,
+bull:9.34
+};
+
+const FULL="-20 -20 640 640";
+
+const VIEW_MIN=-20;
+
+const VIEW_MAX=620;
+
+/* =====================================
+PHYSICAL ACCURACY MEASUREMENTS
+===================================== */
+
+/*
+340 mm scoring diameter
+maps to 500 SVG units.
+
+Accuracy circle:
+10cm diameter
+5cm radius
+*/
+
+const UNITS_PER_CM=R.outer/17;
+
+const RADIUS_CM=5;
+
+const AIM_RADIUS=RADIUS_CM*UNITS_PER_CM;
+
+let state=fresh();
+
+let history=[];
+
+let zoomed=false;
+
+let crosshair=null;
+
+let gesture=null;
+
+let aim=null;
+
+/* INITIAL GAME STATE */
+
+function fresh(){
+
+return {
+
+score:501,
+
+visitStart:501,
+
+leg:1,
+
+completed:0,
+
+darts:[],
+
+records:[],
+
+markers:[],
+
+lastVisit:null,
+
+points:0,
+
+finished:false,
+
+message:"Aim at the centre of treble 20. Record your actual landing point."
+
+};
+
+}
+
+/* SVG DRAWING HELPERS */
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+for(const [k,v] of Object.entries(attrs)){
+
+e.setAttribute(k,v);
+
+}
+
+if(parent)parent.appendChild(e);
+
+return e;
+
+}
+
+function make(tag,cls,t){
+
+const e=document.createElement(tag);
+
+if(cls)e.className=cls;
+
+if(t!==undefined)e.textContent=t;
+
+return e;
+
+}
+
+function polar(r,a){
+
+const t=a*Math.PI/180;
+
+return {
+
+x:300+r*Math.sin(t),
+
+y:300-r*Math.cos(t)
+
+};
+
+}
+
+function ring(r1,r2,a1,a2){
+
+const a=polar(r2,a1);
+
+const b=polar(r2,a2);
+
+const c=polar(r1,a2);
+
+const d=polar(r1,a1);
+
+return "M"+a.x+" "+a.y+
+
+" A"+r2+" "+r2+" 0 0 1 "+b.x+" "+b.y+
+
+" L"+c.x+" "+c.y+
+
+" A"+r1+" "+r1+" 0 0 0 "+d.x+" "+d.y+
+
+" Z";
+
+}
+
+/* CALCULATE ACTUAL DART SCORE */
+
+function scoreAt(x,y){
+
+const r=Math.hypot(x-300,y-300);
+
+if(r>R.outer){
+
+return {
+
+label:"MISS",
+
+value:0,
+
+double:false
+
+};
+
+}
+
+if(r<=R.bull){
+
+return {
+
+label:"BULL",
+
+value:50,
+
+double:true
+
+};
+
+}
+
+if(r<=R.outerBull){
+
+return {
+
+label:"25",
+
+value:25,
+
+double:false
+
+};
+
+}
+
+let a=Math.atan2(x-300,300-y)*180/Math.PI;
+
+if(a<0)a+=360;
+
+const n=ORDER[Math.floor((a+9)/18)%20];
+
+const m=
+
+r>=R.doubleInner?2:
+
+r>=R.trebleInner&&r<=R.trebleOuter?3:
+
+1;
+
+return {
+
+label:(m===2?"D":m===3?"T":"S")+n,
+
+value:n*m,
+
+double:m===2
+
+};
+
+}
+
+/* DEAD CENTRE OF INTENDED TARGET */
+
+function targetPoint(label){
+
+if(label==="BULL"){
+
+return {x:300,y:300};
+
+}
+
+if(label==="25"){
+
+return polar((R.bull+R.outerBull)/2,0);
+
+}
+
+const n=Number(label.slice(1));
+
+const a=ORDER.indexOf(n)*18;
+
+const r=
+
+label[0]==="D"?
+
+(R.doubleInner+R.outer)/2:
+
+label[0]==="T"?
+
+(R.trebleInner+R.trebleOuter)/2:
+
+(R.trebleOuter+R.doubleInner)/2;
+
+return polar(r,a);
+
+}
+
+function targetName(label){
+
+if(label==="BULL")return "INNER BULL — CENTRE";
+
+if(label==="25")return "OUTER BULL — TOP CENTRE";
+
+return (
+
+label[0]==="T"?"TREBLE ":
+
+label[0]==="D"?"DOUBLE ":
+
+"OUTER SINGLE "
+
+)+label.slice(1);
+
+}
+
+/* MEASURE DISTANCE FROM INTENDED TARGET */
+
+function accuracyAt(q,target){
+
+const centre=targetPoint(target);
+
+const cm=Math.hypot(
+
+q.x-centre.x,
+
+q.y-centre.y
+
+)/UNITS_PER_CM;
+
+return {
+
+distance:cm,
+
+accuracy:Math.max(0,100*(1-cm/RADIUS_CM))
+
+};
+
+}
+
+const pct=n=>n.toFixed(1)+"%";
+
+const average=records=>
+
+records.length?
+
+records.reduce((s,d)=>s+d.accuracy,0)/records.length:
+
+0;
+
+const visitTotal=()=>
+
+state.darts.reduce((sum,d)=>sum+d.value,0);
+
+/* =====================================
+INTELLIGENT CHECKOUT COACH
+===================================== */
+
+const throws=[];
+
+for(let n=1;n<=20;n++){
+
+throws.push(
+
+{label:"S"+n,value:n,double:false},
+
+{label:"D"+n,value:2*n,double:true},
+
+{label:"T"+n,value:3*n,double:false}
+
+);
+
+}
+
+throws.push(
+
+{label:"25",value:25,double:false},
+
+{label:"BULL",value:50,double:true}
+
+);
+
+/* PREFERRED FINISHING DOUBLES */
+
+const preferred=[
+
+20,16,18,12,10,8,14,6,4,15,
+
+9,5,2,1,11,13,17,19,7,3
+
+].map(n=>"D"+n).concat("BULL");
+
+const finishes=preferred.map(
+
+label=>throws.find(t=>t.label===label)
+
+);
+
+const sorted=[...throws].sort(
+
+(a,b)=>b.value-a.value
+
+);
+
+const memo=new Map();
+
+const canMemo=new Map();
+
+/* CHECK WHETHER A FINISH IS POSSIBLE */
+
+function canFinish(n,d){
+
+if(n<2||n>170||d<1)return false;
+
+const key=n+":"+d;
+
+if(canMemo.has(key)){
+
+return canMemo.get(key);
+
+}
+
+let ok=finishes.some(t=>t.value===n);
+
+if(!ok&&d>1){
+
+ok=sorted.some(
+
+t=>t.value<n&&canFinish(n-t.value,d-1)
+
+);
+
+}
+
+canMemo.set(key,ok);
+
+return ok;
+
+}
+
+/* COMMON MISSED TARGETS */
+
+function commonMiss(t){
+
+if(t.label==="BULL")return 25;
+
+if(t.label==="25")return 0;
+
+if(
+
+t.label[0]==="T"||
+
+t.label[0]==="D"
+
+){
+
+return Number(t.label.slice(1));
+
+}
+
+return 0;
+
+}
+
+/* CHOOSE PRACTICAL CHECKOUT ROUTES */
+
+function routeScore(route,n,d){
+
+const last=route[route.length-1];
+
+let value=
+
+-route.length*30+
+
+(20-preferred.indexOf(last.label))*2;
+
+if(last.label==="BULL"&&d>1){
+
+value-=50;
+
+}
+
+if(route[0].label==="BULL"&&route.length>1){
+
+value-=15;
+
+}
+
+const miss=commonMiss(route[0]);
+
+/* FAVOUR ROUTES THAT SURVIVE A SINGLE */
+
+if(d>1&&canFinish(n-miss,d-1)){
+
+value+=26;
+
+}
+
+if(route[0].label[0]==="S"){
+
+value+=6;
+
+}
+
+return value;
+
+}
+
+/* FIND VALID DOUBLE-OUT CHECKOUTS */
+
+function checkout(n,d){
+
+if(!canFinish(n,d))return null;
+
+const key=n+":"+d;
+
+if(memo.has(key)){
+
+return memo.get(key);
+
+}
+
+let routes=finishes
+
+.filter(t=>t.value===n)
+
+.map(t=>[t]);
+
+if(d>1){
+
+for(const t of sorted){
+
+if(t.value>=n)continue;
+
+const rest=checkout(n-t.value,d-1);
+
+if(rest){
+
+routes.push([t,...rest]);
+
+}
+
+}
+
+}
+
+routes.sort(
+
+(a,b)=>routeScore(b,n,d)-routeScore(a,n,d)
+
+);
+
+const result=routes[0]||null;
+
+memo.set(key,result);
+
+return result;
+
+}
+
+/* QUALITY OF THE SCORE LEFT */
+
+function leaveQuality(n){
+
+if(n<2)return -10000;
+
+if(n===40)return 180;
+
+if(n===32)return 165;
+
+if(
+
+n===36||
+
+n===24||
+
+n===20||
+
+n===16
+
+)return 145;
+
+if(finishes.some(t=>t.value===n)){
+
+return 125;
+
+}
+
+if(canFinish(n,2)){
+
+return 70+(170-n)*.16;
+
+}
+
+if(canFinish(n,3)){
+
+return 43+(170-n)*.16;
+
+}
+
+return n<=170?-60:0;
+
+}
+
+/* SELECT THE NEXT INTENDED TARGET */
+
+function coach(){
+
+if(state.finished)return null;
+
+const n=state.score;
+
+const d=3-state.darts.length;
+
+const route=checkout(n,d);
+
+if(route){
+
+return {
+
+label:route[0].label,
+
+mode:"CHECKOUT",
+
+route:route.map(t=>t.label).join(" → ")
+
+};
+
+}
+
+/* POWER SCORING */
+
+if(n>230){
+
+return {
+
+label:"T20",
+
+mode:"SCORING",
+
+route:"Build your score towards a finish."
+
+};
+
+}
+
+/* INTELLIGENT SETUP AND RUN DOWN */
+
+const options=sorted.filter(
+
+t=>n-t.value>=2
+
+);
+
+const quality=t=>{
+
+const r=n-t.value;
+
+const m=n-commonMiss(t);
+
+return t.value+
+
+leaveQuality(r)+
+
+(d>1&&canFinish(r,d-1)?100:0)+
+
+.22*leaveQuality(m);
+
+};
+
+options.sort(
+
+(a,b)=>quality(b)-quality(a)
+
+);
+
+const best=options[0]||
+
+throws.find(t=>t.label==="S1");
+
+return {
+
+label:best.label,
+
+mode:"SETUP",
+
+route:"Aim to leave "+
+
+(n-best.value)+
+
+" for the next dart or visit."
+
+};
+
+}
+
+/* =====================================
+DRAW PRECISION DARTBOARD
+===================================== */
+
+function drawBoard(){
+
+svg.replaceChildren();
+
+node("circle",{
+
+cx:300,
+
+cy:300,
+
+r:293,
+
+fill:"#101417",
+
+stroke:"#444c54",
+
+"stroke-width":1.5
+
+},svg);
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18;
+
+const single=i%2?"#e9e7dd":"#171717";
+
+const multi=i%2?"#218b50":"#c72c32";
+
+const rings=[
+
+[R.doubleInner,R.outer,multi],
+
+[R.trebleOuter,R.doubleInner,single],
+
+[R.trebleInner,R.trebleOuter,multi],
+
+[R.outerBull,R.trebleInner,single]
+
+];
+
+for(const [r1,r2,fill] of rings){
+
+node("path",{
+
+d:ring(r1,r2,a-9,a+9),
+
+fill,
+
+stroke:"#aaa",
+
+"stroke-width":1
+
+},svg);
+
+}
+
+/* DARTBOARD NUMBERS */
+
+const p=polar(273,a);
+
+node("text",{
+
+x:p.x,
+
+y:p.y+7,
+
+"text-anchor":"middle",
+
+"font-size":24,
+
+"font-weight":900,
+
+fill:"#fff"
+
+},svg).textContent=n;
+
+});
+
+/* OUTER BULL */
+
+node("circle",{
+
+cx:300,
+
+cy:300,
+
+r:R.outerBull,
+
+fill:"#c72c32",
+
+stroke:"#ddd"
+
+},svg);
+
+/* INNER BULL */
+
+node("circle",{
+
+cx:300,
+
+cy:300,
+
+r:R.bull,
+
+fill:"#218b50",
+
+stroke:"#ddd"
+
+},svg);
+
+/* 10CM ACCURACY CIRCLE */
+
+if(aim&&!state.finished){
+
+const p=targetPoint(aim.label);
+
+node("circle",{
+
+cx:p.x,
+
+cy:p.y,
+
+r:AIM_RADIUS,
+
+fill:"#d9ff74",
+
+"fill-opacity":.06,
+
+stroke:"#d9ff74",
+
+"stroke-width":2,
+
+"stroke-dasharray":"5 4",
+
+"pointer-events":"none"
+
+},svg);
+
+/* DEAD CENTRE AIMING POINT */
+
+node("circle",{
+
+cx:p.x,
+
+cy:p.y,
+
+r:5,
+
+fill:"#d9ff74",
+
+stroke:"#111",
+
+"stroke-width":1.5,
+
+"pointer-events":"none"
+
+},svg);
+
+}
+
+/* RECORDED DART POSITIONS */
+
+for(const m of state.markers){
+
+node("circle",{
+
+cx:m.x,
+
+cy:m.y,
+
+r:5,
+
+fill:"#2584ee",
+
+stroke:"#fff",
+
+"stroke-width":1.2,
+
+"pointer-events":"none"
+
+},svg);
+
+node("text",{
+
+x:m.x+7,
+
+y:m.y-7,
+
+fill:"#fff",
+
+"font-size":11,
+
+"font-weight":900,
+
+stroke:"#111",
+
+"stroke-width":2,
+
+"paint-order":"stroke",
+
+"pointer-events":"none"
+
+},svg).textContent=m.index;
+
+}
+
+/* MOVABLE PRECISION CROSSHAIR */
+
+if(zoomed&&crosshair){
+
+const g=node("g",{
+
+id:"crosshair",
+
+"pointer-events":"none",
+
+transform:"translate("+crosshair.x+" "+crosshair.y+")"
+
+},svg);
+
+const d=
+
+"M-12 0 H-3 M3 0 H12 M0 -12 V-3 M0 3 V12";
+
+node("path",{
+
+d,
+
+fill:"none",
+
+stroke:"#111",
+
+"stroke-width":3.2,
+
+"stroke-linecap":"round"
+
+},g);
+
+node("path",{
+
+d,
+
+fill:"none",
+
+stroke:"#fff",
+
+"stroke-width":1.3,
+
+"stroke-linecap":"round"
+
+},g);
+
+node("circle",{
+
+cx:0,
+
+cy:0,
+
+r:1.2,
+
+fill:"#48a9ff",
+
+stroke:"#111",
+
+"stroke-width":.4
+
+},g);
+
+}
+
+}
+
+/* MOVE CROSSHAIR WITHOUT REDRAWING BOARD */
+
+function updateCrosshair(){
+
+const g=$("crosshair");
+
+if(g&&crosshair){
+
+g.setAttribute(
+
+"transform",
+
+"translate("+crosshair.x+" "+crosshair.y+")"
+
+);
+
+}
+
+}
+
+/* RESET MAGNIFIED VIEW */
+
+function resetView(){
+
+zoomed=false;
+
+crosshair=null;
+
+gesture=null;
+
+svg.setAttribute("viewBox",FULL);
+
+}
+
+/* =====================================
+501 GAME LOGIC
+===================================== */
+
+function finishVisit(bust,win){
+
+const raw=visitTotal();
+
+const scored=bust?0:raw;
+
+state.points+=scored;
+
+state.lastVisit={
+
+darts:[...state.darts],
+
+total:scored,
+
+raw,
+
+bust
+
+};
+
+state.darts=[];
+
+if(bust){
+
+state.score=state.visitStart;
+
+state.message=
+
+"BUST! Score restored to "+
+
+state.score+
+
+". Accuracy retained. New visit.";
+
+}else if(win){
+
+state.finished=true;
+
+state.completed++;
+
+state.message=
+
+"LEG COMPLETE! "+
+
+state.records.length+
+
+" session darts recorded.";
+
+}else{
+
+state.message=
+
+"Visit total: "+scored+
+
+". Aim at the next recommended target.";
+
+}
+
+state.visitStart=state.score;
+
+}
+
+/* =====================================
+SESSION ACCURACY CATEGORIES
+===================================== */
+
+/*
+Categories are based on intended target
+and remaining score BEFORE throwing.
+
+POWER THROW:
+171 or more, non-double targets.
+
+RUN DOWN:
+170 or below, non-double targets.
+
+DOUBLES:
+All intended doubles and inner bull.
+
+Each dart belongs to one category.
+*/
+
+function accuracyPhase(target,remaining){
+
+if(
+
+target==="BULL"||
+
+target.startsWith("D")
+
+){
+
+return "double";
+
+}
+
+return remaining>170?"power":"run";
+
+}
+
+function phaseRecords(phase){
+
+return state.records.filter(
+
+d=>d.phase===phase
+
+);
+
+}
+
+function renderPhaseAccuracy(
+
+phase,
+
+accuracyId,
+
+countId,
+
+suffix=""
+
+){
+
+const records=phaseRecords(phase);
+
+$(accuracyId).textContent=
+
+records.length?
+
+pct(average(records)):
+
+"—%";
+
+$(countId).textContent=
+
+records.length+" DARTS"+suffix;
+
+}
+
+/* RECORD EXACT DART POSITION */
+
+function record(q){
+
+if(state.finished||!aim)return;
+
+/* SAVE STATE FOR UNDO */
+
+history.push(JSON.stringify(state));
+
+if(state.darts.length===0){
+
+state.markers=[];
+
+}
+
+const hit=q?
+
+scoreAt(q.x,q.y):
+
+{
+
+label:"MISS",
+
+value:0,
+
+double:false
+
+};
+
+const measure=q?
+
+accuracyAt(q,aim.label):
+
+{
+
+distance:null,
+
+accuracy:0
+
+};
+
+/* STORE INTENDED TARGET AND SESSION PHASE */
+
+const d={
+
+...hit,
+
+...measure,
+
+target:aim.label,
+
+leg:state.leg,
+
+scoreBefore:state.score,
+
+phase:accuracyPhase(aim.label,state.score)
+
+};
+
+state.darts.push(d);
+
+/* PERMANENT SESSION RECORD UNTIL NEW GAME */
+
+state.records.push(d);
+
+if(q){
+
+state.markers.push({
+
+x:q.x,
+
+y:q.y,
+
+index:state.darts.length
+
+});
+
+}
+
+const remaining=
+
+state.visitStart-visitTotal();
+
+/* IMMEDIATE BUST DETECTION */
+
+const bust=
+
+remaining<0||
+
+remaining===1||
+
+(remaining===0&&!hit.double);
+
+resetView();
+
+if(bust){
+
+finishVisit(true,false);
+
+}else{
+
+state.score=remaining;
+
+if(!remaining){
+
+finishVisit(false,true);
+
+}else if(state.darts.length===3){
+
+finishVisit(false,false);
+
+}else{
+
+state.message=
+
+hit.label+" · "+
+
+pct(d.accuracy)+
+
+" accuracy. Aim at the new target.";
+
+}
+
+}
+
+render();
+
+}
+
+/* UNDO LAST DART */
+
+function undo(){
+
+if(zoomed){
+
+resetView();
+
+render();
+
+return;
+
+}
+
+if(!history.length)return;
+
+state=JSON.parse(history.pop());
+
+resetView();
+
+state.message=
+
+"Last dart undone. Aim at the recommended target.";
+
+render();
+
+}
+
+/* NEW LEG - KEEP SESSION STATISTICS */
+
+function newLeg(){
+
+if(!state.finished)return;
+
+state={
+
+...state,
+
+score:501,
+
+visitStart:501,
+
+leg:state.leg+1,
+
+darts:[],
+
+markers:[],
+
+lastVisit:null,
+
+finished:false,
+
+message:"New leg. Aim at the recommended target."
+
+};
+
+history=[];
+
+resetView();
+
+render();
+
+}
+
+/* NEW GAME - RESET ALL STATISTICS */
+
+function newSession(){
+
+state=fresh();
+
+history=[];
+
+resetView();
+
+render();
+
+}
+
+/* =====================================
+PRECISION TAP - DRAG - TAP
+===================================== */
+
+function eventPoint(e){
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return null;
+
+const p=svg.createSVGPoint();
+
+p.x=e.clientX;
+
+p.y=e.clientY;
+
+return p.matrixTransform(matrix.inverse());
+
+}
+
+/* IGNORE LETTERBOX AREAS */
+
+function inView(q){
+
+const v=svg.viewBox.baseVal;
+
+return q&&
+
+q.x>=v.x&&
+
+q.y>=v.y&&
+
+q.x<=v.x+v.width&&
+
+q.y<=v.y+v.height;
+
+}
+
+/* FIRST TAP MAGNIFIES AND PLACES CROSSHAIR */
+
+function startZoom(q){
+
+zoomed=true;
+
+crosshair={
+
+x:q.x,
+
+y:q.y
+
+};
+
+const size=190;
+
+const x=Math.max(
+
+VIEW_MIN,
+
+Math.min(VIEW_MAX-size,q.x-size/2)
+
+);
+
+const y=Math.max(
+
+VIEW_MIN,
+
+Math.min(VIEW_MAX-size,q.y-size/2)
+
+);
+
+svg.setAttribute(
+
+"viewBox",
+
+x+" "+y+" "+size+" "+size
+
+);
+
+render();
+
+}
+
+/* TOUCH START */
+
+function pointerDown(e){
+
+if(
+
+state.finished||
+
+gesture||
+
+!e.isPrimary||
+
+e.button!==0
+
+)return;
+
+const q=eventPoint(e);
+
+if(!inView(q))return;
+
+e.preventDefault();
+
+/* SAVE THE EXISTING CROSSHAIR POSITION */
+
+gesture={
+
+id:e.pointerId,
+
+sx:e.clientX,
+
+sy:e.clientY,
+
+start:{x:q.x,y:q.y},
+
+position:crosshair?{...crosshair}:null,
+
+wasZoomed:zoomed,
+
+moved:false
+
+};
+
+try{
+
+svg.setPointerCapture(e.pointerId);
+
+}catch(err){}
+
+}
+
+/* SLIDE CROSSHAIR TO EXACT LANDING POINT */
+
+function pointerMove(e){
+
+if(
+
+!gesture||
+
+e.pointerId!==gesture.id
+
+)return;
+
+e.preventDefault();
+
+/* DISTINGUISH A DRAG FROM A TAP */
+
+if(
+
+Math.hypot(
+
+e.clientX-gesture.sx,
+
+e.clientY-gesture.sy
+
+)>5
+
+){
+
+gesture.moved=true;
+
+}
+
+if(
+
+!gesture.wasZoomed||
+
+!gesture.moved||
+
+!gesture.position
+
+)return;
+
+const q=eventPoint(e);
+
+if(!q)return;
+
+const v=svg.viewBox.baseVal;
+
+crosshair={
+
+x:Math.max(
+
+v.x,
+
+Math.min(
+
+v.x+v.width,
+
+gesture.position.x+q.x-gesture.start.x
+
+)
+
+),
+
+y:Math.max(
+
+v.y,
+
+Math.min(
+
+v.y+v.height,
+
+gesture.position.y+q.y-gesture.start.y
+
+)
+
+)
+
+};
+
+updateCrosshair();
+
+}
+
+/* RELEASE OR CONFIRM */
+
+function pointerUp(e){
+
+if(
+
+!gesture||
+
+e.pointerId!==gesture.id
+
+)return;
+
+e.preventDefault();
+
+if(
+
+Math.hypot(
+
+e.clientX-gesture.sx,
+
+e.clientY-gesture.sy
+
+)>5
+
+){
+
+pointerMove(e);
+
+}
+
+const g=gesture;
+
+gesture=null;
+
+/* RELEASING AFTER SLIDING NEVER SCORES */
+
+if(g.moved)return;
+
+/* FIRST TAP */
+
+if(!g.wasZoomed){
+
+const q=eventPoint(e);
+
+if(inView(q)){
+
+startZoom(q);
+
+}
+
+}
+
+/* FINAL TAP LOCKS THE EXISTING POSITION */
+
+else if(zoomed&&crosshair){
+
+/*
+IMPORTANT:
+
+The final tap position is ignored.
+
+Only the saved crosshair coordinates
+are used for scoring and accuracy.
+*/
+
+record({...crosshair});
+
+}
+
+}
+
+function pointerCancel(e){
+
+if(gesture?.id===e.pointerId){
+
+gesture=null;
+
+}
+
+}
+
+/* =====================================
+UPDATE USER INTERFACE
+===================================== */
+
+function render(){
+
+aim=coach();
+
+/* SCOREBOARD */
+
+$("legLabel").textContent=
+
+"LEG "+state.leg+" · 501 DOUBLE OUT";
+
+$("dartCount").textContent=
+
+state.finished?
+
+"LEG COMPLETE":
+
+"DART "+(state.darts.length+1)+" OF 3";
+
+$("remaining").textContent=state.score;
+
+/* SESSION THREE DART AVERAGE */
+
+$("visitLabel").textContent=
+
+"VISIT "+
+
+(state.finished?state.lastVisit.total:visitTotal())+
+
+" · "+
+
+(
+
+state.records.length?
+
+3*(state.points+visitTotal())/state.records.length:
+
+0
+
+).toFixed(2)+
+
+" AVG";
+
+/* OVERALL SESSION ACCURACY */
+
+$("overall").textContent=
+
+state.records.length?
+
+pct(average(state.records)):
+
+"—%";
+
+$("countLabel").textContent=
+
+state.records.length+" DARTS";
+
+/* INTELLIGENT AIMING TARGET */
+
+$("coachStatus").textContent=
+
+aim?aim.mode:"COMPLETE";
+
+$("aimNumber").textContent=
+
+aim?aim.label:"✓";
+
+$("aimName").textContent=
+
+aim?targetName(aim.label):"LEG COMPLETE";
+
+$("route").textContent=
+
+aim?aim.route:"Start another leg to continue.";
+
+/* CURRENT OR PREVIOUS VISIT */
+
+const prev=
+
+state.darts.length===0&&state.lastVisit;
+
+const shown=
+
+prev?prev.darts:state.darts;
+
+$("dartCaption").textContent=
+
+prev?
+
+"LAST VISIT · "+
+
+(prev.bust?"BUST ("+prev.raw+")":prev.total):
+
+"CURRENT VISIT";
+
+$("darts").replaceChildren();
+
+for(let i=0;i<3;i++){
+
+const d=shown[i];
+
+const slot=make(
+
+"div",
+
+"dart"+
+
+(!d&&!prev&&!state.finished&&i===shown.length?
+
+" next":"")
+);
+
+slot.append(
+
+make("strong","",d?d.label:"—"),
+
+make("small","",d?"AIM "+d.target:"DART "+(i+1)),
+
+make("b","",d?pct(d.accuracy):"")
+
+);
+
+$("darts").append(slot);
+
+}
+
+/* =====================================
+LIVE SESSION ACCURACY PERCENTAGES
+===================================== */
+
+renderPhaseAccuracy(
+
+"power",
+
+"powerAccuracy",
+
+"powerCount",
+
+" · 171+"
+
+);
+
+renderPhaseAccuracy(
+
+"run",
+
+"runAccuracy",
+
+"runCount",
+
+" · 170↓"
+
+);
+
+renderPhaseAccuracy(
+
+"double",
+
+"doubleAccuracy",
+
+"doubleCount"
+
+);
+
+/* MESSAGES AND BOARD STATUS */
+
+$("message").textContent=state.message;
+
+$("boardWrap").classList.toggle(
+
+"zoomed",
+
+zoomed
+
+);
+
+$("boardStatus").textContent=
+
+state.finished?
+
+"LEG COMPLETE":
+
+zoomed?
+
+"DRAG · TAP TO LOCK":
+
+"AIM "+aim.label;
+
+$("instruction").textContent=
+
+state.finished?
+
+"Start a new leg or undo.":
+
+zoomed?
+
+"Drag crosshair to landing point. Release, then tap to lock.":
+
+"Tap the approximate landing area.";
+
+$("back").hidden=!zoomed;
+
+$("miss").disabled=state.finished;
+
+$("undo").disabled=
+
+!history.length&&!zoomed;
+
+$("newLeg").disabled=!state.finished;
+
+drawBoard();
+
+scheduleFullscreenFit();
+
+}
+
+/* =====================================
+COMPLETE SESSION STATISTICS
+===================================== */
+
+function showStats(){
+
+const box=$("statsContent");
+
+box.replaceChildren();
+
+const groups=[
+
+["All darts",()=>true],
+
+["Power throws (171+)",d=>d.phase==="power"],
+
+["Run down (170 or below)",d=>d.phase==="run"],
+
+["Doubles (including bull)",d=>d.phase==="double"],
+
+["Singles",d=>d.target.startsWith("S")],
+
+["Doubles",d=>d.target.startsWith("D")],
+
+["Trebles",d=>d.target.startsWith("T")],
+
+["Outer bull",d=>d.target==="25"],
+
+["Inner bull",d=>d.target==="BULL"]
+
+];
+
+for(const [title,filter] of groups){
+
+const list=state.records.filter(filter);
+
+const row=make("div","stat-row");
+
+row.append(
+
+make(
+
+"span",
+
+"",
+
+title+" · "+list.length+" darts"
+
+),
+
+make(
+
+"b",
+
+"",
+
+list.length?pct(average(list)):"—"
+
+)
+
+);
+
+box.append(row);
+
+}
+
+/* ACTUAL DOUBLE HIT PERCENTAGE */
+
+const doubles=phaseRecords("double");
+
+const hitRate=make("div","stat-row");
+
+hitRate.append(
+
+make("span","","Intended double hit rate"),
+
+make(
+
+"b",
+
+"",
+
+doubles.length?
+
+pct(
+
+100*doubles.filter(
+
+d=>d.label===d.target
+
+).length/doubles.length
+
+):
+
+"—"
+
+)
+
+);
+
+box.append(hitRate);
+
+/* COMPLETED LEGS */
+
+const row=make("div","stat-row");
+
+row.append(
+
+make("span","","Completed legs"),
+
+make("b","",state.completed)
+
+);
+
+box.append(row);
+
+$("statsDialog").showModal();
+
+}
+
+/* =====================================
+FULL SCREEN AND AUTOMATIC SCREEN FIT
+===================================== */
+
+let fitMode=false;
+
+let nativeWasActive=false;
+
+let fullscreenBusy=false;
+
+let fitFrame=0;
+
+const root=document.documentElement;
+
+const main=document.querySelector("main");
+
+const panels=[
+
+...main.querySelectorAll(
+
+".scores-panel,.aim-panel,.stats-panel,.controls-panel"
+
+)
+
+];
+
+const stage=$("boardStage");
+
+/* FIT EVERYTHING WITHOUT DISTORTING BOARD */
+
+function scheduleFullscreenFit(){
+
+if(!fitMode||fitFrame)return;
+
+fitFrame=requestAnimationFrame(()=>{
+
+fitFrame=0;
+
+if(!fitMode)return;
+
+const vv=window.visualViewport;
+
+root.style.setProperty(
+
+"--fit-height",
+
+Math.max(
+
+1,
+
+Math.floor(
+
+vv?
+
+Math.min(window.innerHeight,vv.height):
+
+window.innerHeight
+
+)
+
+)+"px"
+
+);
+
+root.style.removeProperty("--fit-panel-scale");
+
+const s=getComputedStyle(main);
+
+const usable=Math.max(
+
+1,
+
+main.clientHeight-
+
+(parseFloat(s.paddingTop)||0)-
+
+(parseFloat(s.paddingBottom)||0)-
+
+(parseFloat(s.rowGap)||0)*4-2
+
+);
+
+const landscape=matchMedia(
+
+"(min-width:850px),(min-width:540px) and (orientation:landscape)"
+
+).matches;
+
+const available=Math.max(
+
+1,
+
+usable-
+
+(landscape?0:Math.min(360,usable*.55))
+
+);
+
+let scale=1;
+
+for(let i=0;i<5;i++){
+
+const required=panels.reduce(
+
+(a,p)=>a+p.getBoundingClientRect().height,
+
+0
+
+);
+
+if(required<=available+.5)break;
+
+scale*=available/required*.99;
+
+root.style.setProperty(
+
+"--fit-panel-scale",
+
+String(scale)
+
+);
+
+}
+
+/* KEEP BOARD PERFECTLY CIRCULAR */
+
+root.style.setProperty(
+
+"--fit-board-size",
+
+Math.max(
+
+1,
+
+Math.floor(
+
+Math.min(
+
+stage.clientWidth,
+
+stage.clientHeight
+
+)
+
+)
+
+)+"px"
+
+);
+
+});
+
+}
+
+/* DETECT BROWSER FULL SCREEN */
+
+function nativeFullscreen(){
+
+return document.fullscreenElement||
+
+document.webkitFullscreenElement||
+
+null;
+
+}
+
+/* ENABLE OR DISABLE FITTED LAYOUT */
+
+function setFitMode(enabled){
+
+fitMode=enabled;
+
+root.classList.toggle(
+
+"fit-screen",
+
+enabled
+
+);
+
+$("fullscreenButton").textContent=
+
+enabled?
+
+"⛶ EXIT FULL SCREEN":
+
+"⛶ FULL SCREEN";
+
+$("fullscreenButton").setAttribute(
+
+"aria-pressed",
+
+String(enabled)
+
+);
+
+if(enabled){
+
+window.scrollTo(0,0);
+
+scheduleFullscreenFit();
+
+}else{
+
+if(fitFrame){
+
+cancelAnimationFrame(fitFrame);
+
+}
+
+fitFrame=0;
+
+for(const k of [
+
+"--fit-height",
+
+"--fit-panel-scale",
+
+"--fit-board-size"
+
+]){
+
+root.style.removeProperty(k);
+
+}
+
+}
+
+}
+
+/* NATIVE FULL SCREEN CHANGES */
+
+function fullscreenChanged(){
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+setFitMode(true);
+
+}else if(nativeWasActive){
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+}
+
+}
+
+/* FULL SCREEN BUTTON */
+
+async function toggleFullscreen(){
+
+if(fullscreenBusy)return;
+
+fullscreenBusy=true;
+
+try{
+
+/* EXIT FULL SCREEN */
+
+if(fitMode||nativeFullscreen()){
+
+if(nativeFullscreen()){
+
+const exit=
+
+document.exitFullscreen||
+
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+
+await exit.call(document);
+
+}catch(e){
+
+return;
+
+}
+
+}
+
+}
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+return;
+
+}
+
+/* ENABLE SCREEN FIT */
+
+setFitMode(true);
+
+/* REQUEST NATIVE FULL SCREEN */
+
+const request=
+
+root.requestFullscreen||
+
+root.webkitRequestFullscreen;
+
+if(request){
+
+try{
+
+await request.call(root);
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+}
+
+}catch(e){
+
+/*
+If native fullscreen is unavailable,
+keep the screen-fitting layout active.
+*/
+
+}
+
+}
+
+}finally{
+
+fullscreenBusy=false;
+
+}
+
+}
+
+$("fullscreenButton").onclick=toggleFullscreen;
+
+document.addEventListener(
+
+"fullscreenchange",
+
+fullscreenChanged
+
+);
+
+document.addEventListener(
+
+"webkitfullscreenchange",
+
+fullscreenChanged
+
+);
+
+window.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+if(window.visualViewport){
+
+window.visualViewport.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+}
+
+/* =====================================
+GAME EVENT LISTENERS
+===================================== */
+
+svg.addEventListener(
+
+"pointerdown",
+
+pointerDown,
+
+{passive:false}
+
+);
+
+svg.addEventListener(
+
+"pointermove",
+
+pointerMove,
+
+{passive:false}
+
+);
+
+svg.addEventListener(
+
+"pointerup",
+
+pointerUp,
+
+{passive:false}
+
+);
+
+svg.addEventListener(
+
+"pointercancel",
+
+pointerCancel
+
+);
+
+svg.addEventListener(
+
+"lostpointercapture",
+
+pointerCancel
+
+);
+
+/* RETURN TO FULL BOARD */
+
+$("back").onclick=()=>{
+
+resetView();
+
+render();
+
+};
+
+/* MISS COUNTS AS ZERO ACCURACY */
+
+$("miss").onclick=()=>record(null);
+
+/* UNDO */
+
+$("undo").onclick=undo;
+
+/* NEW LEG */
+
+$("newLeg").onclick=newLeg;
+
+/* SESSION STATISTICS */
+
+$("stats").onclick=showStats;
+
+$("closeStats").onclick=()=>
+
+$("statsDialog").close();
+
+/* RULES */
+
+$("rules").onclick=()=>
+
+$("rulesDialog").showModal();
+
+$("closeRules").onclick=()=>
+
+$("rulesDialog").close();
+
+/* NEW GAME CONFIRMATION */
+
+$("newGame").onclick=()=>
+
+$("newDialog").showModal();
+
+$("cancelNew").onclick=()=>
+
+$("newDialog").close();
+
+$("confirmNew").onclick=()=>{
+
+$("newDialog").close();
+
+newSession();
+
+};
+
+/* ESCAPE CANCELS CROSSHAIR SELECTION */
+
+document.addEventListener("keydown",e=>{
+
+if(
+
+e.key==="Escape"&&
+
+zoomed&&
+
+!document.querySelector("dialog[open]")
+
+){
+
+resetView();
+
+render();
+
+}
+
+});
+
+/* INITIALISE GAME */
+
+render();
+
+</script>
+
+</body>
+</html>
+
