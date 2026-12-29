@@ -1,633 +1,459 @@
+None selected
+
+Skip to content
+Using Gmail with screen readers
+1 of 555
+(no subject)
+Inbox
+
+martin steel <martinsteel940@gmail.com>
+06:57 (0 minutes ago)
+to me
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080808">
-<title>Darts Academy</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="Darts Academy — play, practise and improve.">
+
+<title>DARTS ACADEMY</title>
+
+<link rel="canonical" href="https://darts-academy.com/">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
 
 :root{
---gold:#f5c400;
---black:#050505;
---white:#fff;
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74
+}
+
+*{
+box-sizing:border-box
+}
+
+[hidden]{
+display:none!important
 }
 
 body{
-background:#080808;
-color:white;
+margin:0;
+min-height:100dvh;
+background:var(--bg);
+color:var(--text);
 font-family:Arial,Helvetica,sans-serif;
-min-height:100vh;
-}
-
-header{
-position:relative;
-overflow:hidden;
-text-align:center;
-padding:30px 15px 22px;
-background:
-radial-gradient(ellipse at 50% 40%,#393939 0%,#171717 45%,#050505 100%);
-border-bottom:4px solid var(--gold);
-}
-
-/* HEADER WITH TWO TRANSPARENT LOGOS */
-
-.academy-header{
-width:100%;
-max-width:1400px;
-margin:auto;
-display:flex;
-align-items:center;
-justify-content:space-between;
-gap:15px;
-}
-
-.header-logo{
-display:block;
-width:clamp(75px,15vw,190px);
-height:auto;
-max-height:190px;
-object-fit:contain;
-background:transparent;
-flex-shrink:0;
-filter:drop-shadow(0 0 12px rgba(245,196,0,.35));
-}
-
-.brand{
-position:relative;
-z-index:2;
-flex:1;
-text-align:center;
-}
-
-.brand h1{
-font-size:clamp(43px,8vw,91px);
-font-weight:1000;
-font-style:italic;
-line-height:.95;
-letter-spacing:2px;
-color:#fff;
--webkit-text-stroke:1px #aaa;
-text-shadow:
-3px 4px 0 #333,
-0 0 12px #f5c400,
-0 0 30px #b78b00;
-}
-
-.brand h1 span{
-color:#f5c400;
-display:block;
-font-size:.72em;
-letter-spacing:8px;
-margin-top:7px;
--webkit-text-stroke:0;
-}
-
-.brand p{
-margin-top:15px;
-font-size:clamp(12px,2vw,19px);
-font-weight:bold;
-font-style:italic;
-letter-spacing:4px;
-}
-
-.gold-line{
-height:2px;
-background:linear-gradient(90deg,transparent,#f5c400,transparent);
-margin-top:20px;
-}
-
-.hero-strip{
-background:linear-gradient(90deg,#050505,#242424,#050505);
-border-bottom:2px solid #b98f00;
-border-top:1px solid #554300;
-text-align:center;
-padding:15px 8px;
-font-size:clamp(15px,2.5vw,27px);
-font-weight:1000;
-font-style:italic;
-letter-spacing:1px;
-}
-
-.hero-strip span{
-color:var(--gold);
+-webkit-tap-highlight-color:transparent;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
 }
 
 main{
-max-width:1600px;
-margin:auto;
-padding:22px 15px 30px;
+width:min(100%,850px);
+margin:0 auto;
+padding:24px 18px 18px
 }
 
-.search-area{
-display:flex;
-justify-content:center;
-margin:0 auto 22px;
-}
+/* DARTS ACADEMY TITLE */
 
-.search-area input{
-width:100%;
-max-width:520px;
-padding:14px 22px;
-border-radius:30px;
-border:2px solid #8d7200;
-background:#171717;
-color:white;
-font-size:16px;
-outline:none;
-box-shadow:0 0 12px #000;
-}
-
-.search-area input:focus{
-border-color:#ffdb29;
-box-shadow:0 0 13px #c69b00;
-}
-
-.section-title{
+header{
 text-align:center;
-font-size:clamp(20px,3vw,29px);
-font-weight:1000;
-letter-spacing:3px;
-margin-bottom:20px;
+margin-bottom:20px
 }
 
-.section-title span{color:var(--gold)}
+h1{
+margin:0;
+color:var(--accent);
+font-size:clamp(30px,6vw,48px);
+font-weight:900;
+letter-spacing:.5px;
+line-height:1.1
+}
 
-.categories{
+/* MAIN IMAGE CARD */
+
+.hero{
+background:var(--panel);
+border-radius:16px;
+overflow:hidden
+}
+
+.hero-image{
+position:relative;
+width:100%;
+aspect-ratio:16/9;
+background:#101820;
 display:grid;
-grid-template-columns:repeat(5,minmax(0,1fr));
-gap:15px;
+place-items:center;
+overflow:hidden
 }
 
-.category{
---accent:#168cff;
---shade:#063c79;
-border:2px solid var(--accent);
-border-radius:17px;
-overflow:hidden;
-background:#080808;
-box-shadow:0 5px 18px #000,0 0 8px color-mix(in srgb,var(--accent),transparent 65%);
-transition:.2s;
+/* IMAGE PLACEHOLDER */
+
+.image-placeholder{
+color:var(--muted);
+font-size:13px;
+font-weight:700;
+text-align:center;
+padding:12px
 }
 
-.category:hover{
-transform:translateY(-5px);
-box-shadow:0 0 22px color-mix(in srgb,var(--accent),transparent 30%);
+.hero-image img{
+position:absolute;
+inset:0;
+display:block;
+width:100%;
+height:100%;
+object-fit:cover;
+object-position:center
 }
 
-.category-top{
-min-height:330px;
+/* HOMEPAGE SLOGAN */
+
+.hero h2{
+font-size:clamp(17px,3.6vw,26px);
+font-weight:900;
+line-height:1.2;
+margin:0;
+padding:16px 15px;
+letter-spacing:.2px
+}
+
+/* TWO COLUMN GAME GRID */
+
+.games{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:12px;
+margin-top:14px
+}
+
+/* GAME CARDS */
+
+.game{
 display:flex;
 flex-direction:column;
-text-align:center;
-background:
-radial-gradient(ellipse at 50% 58%,var(--shade),#080808 75%);
-}
-
-.category-heading{
-min-height:70px;
-display:flex;
-align-items:center;
+align-items:flex-start;
 justify-content:center;
-padding:12px 7px;
-background:linear-gradient(180deg,var(--accent),var(--shade));
-border-bottom:2px solid var(--accent);
-font-size:clamp(15px,1.7vw,23px);
-font-weight:1000;
-text-transform:uppercase;
-text-shadow:2px 2px 3px #000;
-}
-
-.category-art{
-flex:1;
-min-height:145px;
-display:flex;
-justify-content:center;
-align-items:center;
-padding:12px 5px;
-position:relative;
-}
-
-.art-symbol{
-font-size:clamp(65px,8vw,112px);
-line-height:1;
-filter:drop-shadow(0 8px 8px #000);
-}
-
-.category-description{
-padding:0 10px 12px;
-min-height:65px;
-display:flex;
-justify-content:center;
-align-items:center;
-text-align:center;
-font-size:clamp(12px,1.3vw,16px);
-line-height:1.35;
-font-weight:bold;
-}
-
-.category-action{
-width:100%;
-border:2px solid var(--accent);
-border-radius:0;
-padding:14px 5px;
-background:linear-gradient(180deg,var(--accent),var(--shade));
-color:white;
-font-size:clamp(13px,1.4vw,19px);
-font-weight:1000;
-cursor:pointer;
-text-shadow:1px 2px 3px #000;
-}
-
-.category-action:hover{
-filter:brightness(1.25);
-}
-
-.game-list{
-display:none;
-padding:12px;
-background:#101010;
-border-top:1px solid var(--accent);
-}
-
-.category.open .game-list{display:block}
-
-.game-link{
-display:block;
-padding:13px 10px;
-margin-bottom:9px;
-border-radius:7px;
-border-left:4px solid var(--accent);
-background:#252525;
-color:white;
 text-decoration:none;
-font-size:14px;
-font-weight:bold;
+color:var(--text);
+background:var(--panel);
+border:1px solid transparent;
+border-radius:14px;
+min-width:0;
+min-height:136px;
+padding:17px;
+gap:9px;
+transition:border-color .18s,
+background .18s,
+transform .18s;
+touch-action:manipulation
 }
 
-.game-link:last-child{margin-bottom:0}
-
-.game-link small{
-display:block;
-margin-top:5px;
-color:#ccc;
-font-size:11px;
-font-weight:normal;
+.game:hover{
+border-color:var(--accent);
+background:#242c32;
+transform:translateY(-2px)
 }
 
-.game-link:hover{background:#383838}
-
-.placeholder{
-border-left-style:dashed;
-color:#ddd;
+.game:active{
+transform:scale(.98)
 }
 
-.placeholder small{color:#f5c400}
-
-.no-results{
-display:none;
-text-align:center;
-color:#ddd;
-padding:25px;
+.game:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:3px
 }
 
-.total-panel{
-margin-top:28px;
-display:grid;
-grid-template-columns:1fr 2fr 1fr;
-align-items:center;
-border:2px solid var(--gold);
-border-radius:20px;
-padding:15px;
-background:linear-gradient(110deg,#080808,#242424,#080808);
-box-shadow:0 0 12px #000;
-text-align:center;
+/* LIME GREEN ICONS */
+
+.icon{
+width:36px;
+height:36px;
+color:var(--accent);
+fill:none;
+stroke:currentColor;
+stroke-width:1.8;
+stroke-linecap:round;
+stroke-linejoin:round;
+flex:none
 }
 
-.total-side{
-padding:8px;
+/* GAME TITLES */
+
+.game strong{
+font-size:clamp(13px,2.8vw,19px);
+line-height:1.15;
+font-weight:900;
+overflow-wrap:anywhere
 }
 
-.total-side strong{
-display:block;
-color:var(--gold);
-font-size:clamp(22px,4vw,39px);
+/* GAME DESCRIPTIONS */
+
+.game span{
+font-size:clamp(11px,2.5vw,14px);
+color:var(--muted);
+line-height:1.28
 }
 
-.total-side small{
-display:block;
-margin-top:5px;
-font-weight:bold;
-letter-spacing:2px;
-}
-
-.total-message{
-padding:12px;
-border-left:2px solid var(--gold);
-border-right:2px solid var(--gold);
-font-size:clamp(14px,2vw,23px);
-font-weight:bold;
-font-style:italic;
-line-height:1.4;
-}
-
-.total-message span{color:var(--gold)}
+/* FOOTER */
 
 footer{
+color:var(--muted);
 text-align:center;
-padding:24px 10px;
-background:#000;
-border-top:3px solid #9d7900;
-}
-
-.footer-brand{
-color:var(--gold);
-font-size:22px;
-font-weight:1000;
-letter-spacing:3px;
-}
-
-.footer-links{
-display:flex;
-justify-content:center;
-flex-wrap:wrap;
-gap:10px;
-margin:17px 0;
-}
-
-.footer-links a{
-color:#ddd;
-text-decoration:none;
-font-size:12px;
-font-weight:bold;
-padding:5px 10px;
-}
-
-.footer-links a:hover{color:var(--gold)}
-
-footer p{
-color:#777;
 font-size:11px;
-margin-top:12px;
+margin-top:18px;
+padding-bottom:8px
 }
 
-@media(max-width:1050px){
-.categories{grid-template-columns:repeat(3,minmax(0,1fr))}
-.category-top{min-height:290px}
+/* DESKTOP LAYOUT */
+
+@media(min-width:700px){
+
+main{
+padding:20px 24px 12px
 }
 
-@media(max-width:650px){
-header{padding:20px 5px 15px}
-
-.academy-header{
-gap:3px;
+.hero-image{
+aspect-ratio:21/8
 }
 
-.header-logo{
-width:clamp(48px,15vw,85px);
-max-height:95px;
+.hero-image img{
+object-position:center 46%
 }
 
-.brand h1{
-font-size:clamp(23px,6.5vw,47px);
-letter-spacing:1px;
+.game{
+min-height:122px;
+padding:17px 20px
 }
 
-.brand h1 span{
-font-size:.7em;
-letter-spacing:3px;
 }
 
-.brand p{
-letter-spacing:1px;
-font-size:9px;
-margin-top:10px;
+/* MOBILE LAYOUT */
+
+@media(max-width:480px){
+
+main{
+padding:18px 12px 12px
 }
 
-.gold-line{margin-top:15px}
-
-.hero-strip{font-size:14px;line-height:1.5;padding:12px 5px}
-main{padding:17px 9px 24px}
-.categories{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.category-top{min-height:245px}
-.category-heading{font-size:14px;min-height:58px}
-.category-art{min-height:115px}
-.art-symbol{font-size:66px}
-.category-description{font-size:12px;min-height:58px}
-.category-action{font-size:13px;padding:12px 3px}
-.total-panel{grid-template-columns:1fr 1.5fr 1fr;padding:9px 3px}
-.total-message{font-size:12px;padding:8px}
-.total-side strong{font-size:24px}
-.total-side small{font-size:9px;letter-spacing:1px}
-.footer-links{gap:3px}
+header{
+margin-bottom:14px
 }
 
-@media(max-width:360px){
-.header-logo{width:44px}
-.brand h1{font-size:21px}
-.brand h1 span{letter-spacing:2px}
-.brand p{font-size:8px}
-.category-heading{font-size:12px}
-.category-top{min-height:225px}
-.art-symbol{font-size:55px}
+.games{
+gap:8px;
+margin-top:10px
 }
+
+.game{
+min-height:115px;
+padding:13px;
+gap:7px;
+border-radius:12px
+}
+
+.icon{
+width:29px;
+height:29px
+}
+
+.hero{
+border-radius:13px
+}
+
+.hero h2{
+padding:13px 12px
+}
+
+footer{
+margin-top:14px
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+.game{
+transition:none
+}
+
+}
+
 </style>
+
 </head>
 
 <body>
 
-<header>
-<div class="academy-header">
-
-<img
-src="images/darts-logo.webp"
-class="header-logo"
-alt="Darts Academy logo">
-
-<div class="brand">
-<h1>DARTS <span>ACADEMY</span></h1>
-<p>PLAY &nbsp; • &nbsp; PRACTISE &nbsp; • &nbsp; IMPROVE</p>
-</div>
-
-<img
-src="images/darts-logo.webp"
-class="header-logo"
-alt="Darts Academy logo">
-
-</div>
-
-<div class="gold-line"></div>
-</header>
-
-<div class="hero-strip">
-<span>101</span> DARTS GAMES
-&nbsp; <span>●</span> &nbsp;
-FIVE GREAT CATEGORIES
-&nbsp; <span>●</span> &nbsp;
-ENDLESS FUN
-</div>
-
 <main>
 
-<div class="search-area">
-<input id="search" type="search"
-placeholder="🔍 Search games and categories..."
-oninput="searchGames()">
+<header>
+
+<h1>DARTS ACADEMY</h1>
+
+</header>
+
+<!-- =================================
+ADD YOUR OWN IMAGE HERE
+================================= -->
+
+<section class="hero"
+aria-label="Play, practise and improve">
+
+<div class="hero-image">
+
+<div class="image-placeholder" aria-hidden="true">
+ADD YOUR DARTBOARD IMAGE
 </div>
 
-<h2 class="section-title">CHOOSE YOUR <span>CHALLENGE</span></h2>
+<img src="images/darts-hero.webp"
+alt="Dartboard"
+onerror="this.hidden=true">
 
-<div class="categories" id="categories">
-
-<section class="category" style="--accent:#168cff;--shade:#063c79">
-<div class="category-top">
-<div class="category-heading">DART GAMES</div>
-<div class="category-art"><div class="art-symbol">🎯</div></div>
-<div class="category-description">Classic and modern dart games</div>
 </div>
-<button class="category-action" onclick="toggleCategory(this)">EXPLORE GAMES &nbsp; ▶</button>
-<div class="game-list">
-<a class="game-link placeholder" href="#" data-placeholder>
-Your Dart Game 2 <small>Add your game link here</small>
+
+<h2>PLAY · PRACTISE · IMPROVE</h2>
+
+</section>
+
+<!-- =================================
+CHANGE HREF TO YOUR GAME LINKS
+================================= -->
+
+<nav class="games"
+aria-label="Darts Academy games">
+
+<!-- MATCHPLAY -->
+
+<a class="game" href="matchplay.html">
+
+<svg class="icon"
+viewBox="0 0 24 24"
+aria-hidden="true">
+
+<circle cx="12" cy="12" r="10"/>
+<circle cx="12" cy="12" r="6"/>
+<circle cx="12" cy="12" r="2"/>
+
+</svg>
+
+<strong>MATCHPLAY</strong>
+
+<span>Standard darts games</span>
+
 </a>
-</div>
-</section>
 
-<section class="category" style="--accent:#13c34d;--shade:#075321">
-<div class="category-top">
-<div class="category-heading">COMPUTER OPPONENTS</div>
-<div class="category-art"><div class="art-symbol">🤖</div></div>
-<div class="category-description">Take on computer-controlled opponents</div>
-</div>
-<button class="category-action" onclick="toggleCategory(this)">PLAY COMPUTER &nbsp; ▶</button>
-<div class="game-list">
-<p style="text-align:center;color:#aaa;padding:10px;font-size:13px">Computer opponents coming soon.</p>
-</div>
-</section>
+<!-- DARTOPOLY -->
 
-<section class="category" style="--accent:#ed2929;--shade:#671010">
-<div class="category-top">
-<div class="category-heading">HUMAN OPPONENTS</div>
-<div class="category-art"><div class="art-symbol">👥</div></div>
-<div class="category-description">Challenge friends and other players</div>
-</div>
-<button class="category-action" onclick="toggleCategory(this)">PLAY AGAINST PEOPLE &nbsp; ▶</button>
-<div class="game-list">
-<a class="game-link" href="https://darts-academy.com/2app.html">
-Two Player Bingo Darts <small>PLAY GAME →</small>
+<a class="game" href="dartopoly.html">
+
+<svg class="icon"
+viewBox="0 0 24 24"
+aria-hidden="true">
+
+<path d="M3 22h18M6 18h12M3 10h18L12 3 3 10ZM6 10v8M10 10v8M14 10v8M18 10v8"/>
+
+</svg>
+
+<strong>DARTOPOLY</strong>
+
+<span>Claim and build</span>
+
 </a>
-<a class="game-link placeholder" href="#" data-placeholder>
-Your Dart Game 3 <small>Add your game link here</small>
+
+<!-- DARTS HEIST -->
+
+<a class="game" href="darts-heist.html">
+
+<svg class="icon"
+viewBox="0 0 24 24"
+aria-hidden="true">
+
+<path d="M6 3h12l4 6-10 13L2 9l4-6ZM2 9h20M6 3l6 19 6-19"/>
+
+</svg>
+
+<strong>DARTS HEIST</strong>
+
+<span>Crack the vaults</span>
+
 </a>
-</div>
-</section>
 
-<section class="category" style="--accent:#bd42f5;--shade:#4a1269">
-<div class="category-top">
-<div class="category-heading">TRADING</div>
-<div class="category-art"><div class="art-symbol">🔄</div></div>
-<div class="category-description">Trading games and checkout challenges</div>
-</div>
-<button class="category-action" onclick="toggleCategory(this)">EXPLORE TRADING &nbsp; ▶</button>
-<div class="game-list">
-<p style="text-align:center;color:#aaa;padding:10px;font-size:13px">Trading features coming soon.</p>
-</div>
-</section>
+<!-- TRAINING -->
 
-<section class="category" style="--accent:#00c9c9;--shade:#075454">
-<div class="category-top">
-<div class="category-heading">DART TRACKING</div>
-<div class="category-art"><div class="art-symbol">📊</div></div>
-<div class="category-description">Analyse scores and track your progress</div>
-</div>
-<button class="category-action" onclick="toggleCategory(this)">VIEW TRACKING &nbsp; ▶</button>
-<div class="game-list">
-<a class="game-link placeholder" href="#" data-placeholder>
-Your Dart Game 4 <small>Add your game link here</small>
+<a class="game" href="darts-training-academy.html">
+
+<svg class="icon"
+viewBox="0 0 24 24"
+aria-hidden="true">
+
+<circle cx="12" cy="12" r="8"/>
+
+<path d="M12 2v5M12 17v5M2 12h5M17 12h5"/>
+
+</svg>
+
+<strong>TRAINING</strong>
+
+<span>Improve accuracy</span>
+
 </a>
-</div>
-</section>
 
-</div>
+<!-- CHALLENGES -->
 
-<div class="no-results" id="noResults">
-No matching categories found.
-</div>
+<a class="game" href="challenges.html">
 
-<section class="total-panel">
-<div class="total-side">
-<strong>🏆 101</strong>
-<small>TOTAL GAMES</small>
-</div>
+<svg class="icon"
+viewBox="0 0 24 24"
+aria-hidden="true">
 
-<div class="total-message">
-Sharpen your skills, challenge your friends<br>
-and enjoy the <span>ultimate darts experience!</span>
-</div>
+<path d="M8 21h8M12 17v4M7 3h10v8a5 5 0 0 1-10 0V3ZM7 5H3v3a4 4 0 0 0 4 4M17 5h4v3a4 4 0 0 1-4 4"/>
 
-<div class="total-side">
-<strong>🎯</strong>
-<small>DARTS ACADEMY</small>
-</div>
-</section>
+</svg>
+
+<strong>CHALLENGES</strong>
+
+<span>Test your skills</span>
+
+</a>
+
+<!-- STATISTICS -->
+
+<a class="game" href="statistics.html">
+
+<svg class="icon"
+viewBox="0 0 24 24"
+aria-hidden="true">
+
+<path d="M3 3v18h18M7 17v-5M12 17V6M17 17v-8"/>
+
+</svg>
+
+<strong>STATISTICS</strong>
+
+<span>Track your progress</span>
+
+</a>
+
+</nav>
+
+<footer>
+
+© Darts Academy
+
+</footer>
 
 </main>
 
-<footer>
-<div class="footer-brand">DARTS ACADEMY</div>
-
-<div class="footer-links">
-<a href="index.html">HOME</a>
-<a href="#categories">GAME CATEGORIES</a>
-<a href="#categories">HOW TO PLAY</a>
-<a href="#categories">ABOUT</a>
-<a href="mailto:contact@darts-academy.com">CONTACT</a>
-</div>
-
-<p>PLAY • PRACTISE • IMPROVE</p>
-<p>© Darts Academy</p>
-</footer>
-
-<script>
-function toggleCategory(button){
-const category=button.closest(".category");
-category.classList.toggle("open");
-}
-
-function searchGames(){
-const query=document.getElementById("search").value.toLowerCase().trim();
-const categories=document.querySelectorAll(".category");
-let visible=0;
-
-categories.forEach(category=>{
-const matches=category.innerText.toLowerCase().includes(query);
-category.style.display=matches?"":"none";
-
-if(matches){
-visible++;
-if(query) category.classList.add("open");
-}else{
-category.classList.remove("open");
-}
-});
-
-document.getElementById("noResults").style.display=
-visible===0?"block":"none";
-}
-
-document.querySelectorAll("[data-placeholder]").forEach(link=>{
-link.addEventListener("click",function(event){
-event.preventDefault();
-alert("This game link will be added when the game is ready.");
-});
-});
-</script>
-
 </body>
 </html>
-
-
-
-
+Displaying 9A71BBF2-414F-4D7F-B27A-65F65461A60C.JPEG.
