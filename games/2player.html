@@ -2,19 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#111111">
 <title>Two Player Darts</title>
 <link rel="canonical" href="https://darts-academy.com/2player.html">
 
 <style>
-*{box-sizing:border-box;margin:0;padding:0}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0
+}
 
 body{
 font-family:Arial,sans-serif;
 background:#f1f1f1;
 color:#222;
-overflow-x:hidden;
+overflow-x:hidden
 }
 
 header{
@@ -22,7 +27,15 @@ background:#111;
 color:white;
 text-align:center;
 padding:7px 8px;
-position:relative;
+display:grid;
+grid-template-columns:1fr auto 1fr;
+align-items:center;
+gap:8px
+}
+
+.header-copy{
+grid-column:2;
+min-width:0
 }
 
 header h1{font-size:20px}
@@ -30,28 +43,43 @@ header h1{font-size:20px}
 header p{
 font-size:11px;
 color:#ccc;
-margin-top:2px;
+margin-top:2px
 }
 
-.home-link{
-position:absolute;
-right:8px;
-top:50%;
-transform:translateY(-50%);
+.header-actions{
+grid-column:3;
+justify-self:end;
+display:flex;
+align-items:center;
+gap:5px
+}
+
+.home-link,
+.fullscreen-button{
 color:white;
 text-decoration:none;
+font-family:inherit;
 font-size:10px;
 font-weight:bold;
-padding:3px 6px;
+padding:6px;
 border:1px solid #777;
 border-radius:5px;
+background:#111;
+white-space:nowrap;
+line-height:1.25;
+min-height:0
+}
+
+.fullscreen-button[aria-pressed="true"]{
+color:#f5c455;
+border-color:#f5c455
 }
 
 main{
 width:100%;
 max-width:650px;
 margin:auto;
-padding:4px;
+padding:4px
 }
 
 .panel{
@@ -60,12 +88,13 @@ border-radius:10px;
 padding:7px;
 margin-bottom:5px;
 box-shadow:0 2px 6px #0001;
+min-width:0
 }
 
 .scores{
 display:grid;
 grid-template-columns:1fr 1fr;
-gap:6px;
+gap:6px
 }
 
 .player{
@@ -73,11 +102,12 @@ border:2px solid #ddd;
 border-radius:8px;
 padding:4px 3px;
 text-align:center;
+min-width:0
 }
 
 .player.active{
 border-color:#d49b29;
-background:#fff9e9;
+background:#fff9e9
 }
 
 .player-name{
@@ -86,26 +116,27 @@ font-weight:bold;
 cursor:pointer;
 padding:2px;
 border-radius:5px;
+overflow-wrap:anywhere
 }
 
 .player-name:active{
-background:#eee;
+background:#eee
 }
 
 .remaining{
 font-size:30px;
 font-weight:bold;
 margin:0;
-font-variant-numeric:tabular-nums;
+font-variant-numeric:tabular-nums
 }
 
 .player.active .remaining{
-color:#a36a00;
+color:#a36a00
 }
 
 .visit{
 font-size:10px;
-color:#666;
+color:#666
 }
 
 .turn-heading{
@@ -113,12 +144,13 @@ text-align:center;
 font-weight:bold;
 font-size:14px;
 margin-bottom:5px;
+overflow-wrap:anywhere
 }
 
 .dart-slots{
 display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:5px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px
 }
 
 .dart-slot{
@@ -127,16 +159,18 @@ border-radius:7px;
 padding:5px 3px;
 text-align:center;
 min-height:43px;
+min-width:0
 }
 
 .dart-slot strong{
 display:block;
 font-size:18px;
+overflow-wrap:anywhere
 }
 
 .dart-slot span{
 font-size:10px;
-color:#777;
+color:#777
 }
 
 .game-message{
@@ -145,15 +179,22 @@ font-size:12px;
 color:#555;
 margin-top:0;
 min-height:0;
+overflow-wrap:anywhere
 }
 
 .board-panel{
 padding:5px;
-overflow:hidden;
+overflow:hidden
 }
 
-.board-title{
-display:none;
+.board-title,.zoom-label{
+display:none
+}
+
+.board-stage{
+min-width:0;
+min-height:0;
+width:100%
 }
 
 .board-wrap{
@@ -164,6 +205,8 @@ border-radius:9px;
 overflow:hidden;
 touch-action:none;
 position:relative;
+min-width:0;
+min-height:0
 }
 
 #board{
@@ -171,6 +214,7 @@ display:block;
 width:100%;
 height:100%;
 touch-action:none;
+user-select:none
 }
 
 .darts-logo{
@@ -181,7 +225,7 @@ width:55px;
 height:55px;
 object-fit:contain;
 z-index:2;
-pointer-events:none;
+pointer-events:none
 }
 
 .board-instruction{
@@ -189,16 +233,13 @@ text-align:center;
 font-size:11px;
 color:#666;
 padding:5px 4px 2px;
-}
-
-.zoom-label{
-display:none;
+overflow-wrap:anywhere
 }
 
 .controls{
 display:grid;
-grid-template-columns:repeat(3,1fr);
-gap:6px;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:6px
 }
 
 button{
@@ -208,26 +249,26 @@ padding:9px 8px;
 font-size:13px;
 font-weight:bold;
 cursor:pointer;
-touch-action:manipulation;
+touch-action:manipulation
 }
 
 .primary{
 background:#111;
-color:white;
+color:white
 }
 
 .secondary{
 background:#e8e8e8;
-color:#222;
+color:#222
 }
 
 button:disabled{
 opacity:.4;
-cursor:not-allowed;
+cursor:not-allowed
 }
 
 .hidden{
-display:none!important;
+display:none!important
 }
 
 .checkout{
@@ -235,33 +276,57 @@ text-align:center;
 font-weight:bold;
 color:#a36a00;
 margin-top:4px;
+overflow-wrap:anywhere
 }
 
 footer{
 text-align:center;
 color:#777;
 font-size:10px;
-padding:5px;
+padding:5px
 }
 
 @media(min-width:600px){
 
-main{
-padding:8px;
+main{padding:8px}
+
+.board-panel{padding:8px}
+
 }
 
-.board-panel{
-padding:8px;
+/* MOBILE HEADER */
+
+@media(max-width:700px){
+
+header{
+grid-template-columns:minmax(0,1fr) auto;
+text-align:left;
+gap:5px
+}
+
+.header-copy{grid-column:1}
+
+.header-actions{grid-column:2}
+
+header h1{
+font-size:clamp(13px,3.8vw,20px)
+}
+
+header p{font-size:9px}
+
+.home-link,
+.fullscreen-button{
+padding:5px 4px;
+font-size:9px
 }
 
 }
 
 /* ========================================
 LAPTOP AND DESKTOP DARTS ARENA
-MOBILE DESIGN REMAINS UNCHANGED
 ======================================== */
 
-@media (min-width:1024px) and (hover:hover) and (pointer:fine){
+@media(min-width:1024px) and (hover:hover) and (pointer:fine){
 
 body{
 background:radial-gradient(
@@ -270,47 +335,45 @@ ellipse at top,
 #12151a 65%
 );
 color:#f3f4f6;
-min-height:100vh;
+min-height:100vh
 }
 
 header{
 background:#101216;
 border-bottom:2px solid #d49b29;
-padding:14px 24px;
+padding:14px 24px
 }
 
 header h1{
 font-size:26px;
-letter-spacing:2px;
+letter-spacing:2px
 }
 
 header p{
 font-size:12px;
 letter-spacing:1px;
 color:#b8bcc5;
-margin-top:4px;
+margin-top:4px
 }
 
-.home-link{
-right:24px;
+.home-link,
+.fullscreen-button{
 padding:8px 14px;
 font-size:12px;
 border-color:#565c65;
-border-radius:7px;
+border-radius:7px
 }
 
-.home-link:hover{
+.home-link:hover,
+.fullscreen-button:hover{
 background:#2a2e35;
-border-color:#d49b29;
+border-color:#d49b29
 }
-
-/* DESKTOP TWO-COLUMN LAYOUT */
 
 main{
 max-width:1320px;
 padding:20px 24px;
 display:grid;
-
 grid-template-columns:
 minmax(
 0,
@@ -321,12 +384,10 @@ max(400px,calc(100vh - 180px)),
 )
 )
 minmax(330px,430px);
-
 grid-template-rows:auto auto 1fr;
-
 gap:14px 20px;
 justify-content:center;
-align-items:start;
+align-items:start
 }
 
 .panel{
@@ -336,247 +397,500 @@ border-radius:14px;
 padding:14px;
 margin:0;
 box-shadow:0 10px 30px #0003;
-min-width:0;
+min-width:0
 }
 
-/* SCOREBOARD POSITION */
-
-main>.panel:nth-child(1){
+main>.score-panel{
 grid-column:2;
-grid-row:1;
+grid-row:1
 }
 
-/* DART SCORES AND CHECKOUT POSITION */
-
-main>.panel:nth-child(2){
+main>.turn-panel{
 grid-column:2;
-grid-row:2;
+grid-row:2
 }
-
-/* LARGE LEFT-HAND DARTBOARD */
 
 main>.board-panel{
 grid-column:1;
 grid-row:1 / 4;
 padding:10px;
 background:#101216;
-align-self:start;
+align-self:start
 }
 
-/* CONTROL BUTTON POSITION */
-
-main>.panel:last-child{
+main>.control-panel{
 grid-column:2;
-grid-row:3;
+grid-row:3
 }
 
-.scores{
-gap:10px;
-}
+.scores{gap:10px}
 
 .player{
 background:#171a20;
 border:2px solid #414752;
 border-radius:12px;
 padding:14px 6px;
-min-width:0;
+min-width:0
 }
 
 .player.active{
 border-color:#e4ac42;
-
 background:linear-gradient(
 150deg,
 #3b3120,
 #211f1a
 );
-
-box-shadow:inset 0 0 25px #d49b2912;
+box-shadow:inset 0 0 25px #d49b2912
 }
 
 .player-name{
 font-size:13px;
-letter-spacing:.3px;
-overflow-wrap:anywhere;
+letter-spacing:.3px
 }
 
 .player-name:hover{
-color:#f1c260;
+color:#f1c260
 }
 
 .player-name:active{
-background:#4b4431;
+background:#4b4431
 }
-
-/* LARGE DIGITAL SCORES */
 
 .remaining{
 font-size:clamp(44px,5vw,76px);
 line-height:1.18;
-color:#f1f3f6;
+color:#f1f3f6
 }
 
 .player.active .remaining{
-color:#f5c455;
+color:#f5c455
 }
-
-/* WINNER DISPLAY */
 
 main:has(#newLegButton:not(:disabled))
 .player.active .remaining{
-
 font-size:clamp(25px,2.8vw,38px);
-min-height:1.18em;
-
+min-height:1.18em
 }
 
 .visit{
 font-size:12px;
-color:#adb4bf;
+color:#adb4bf
 }
 
 .player.active .visit{
-color:#e7bf70;
+color:#e7bf70
 }
-
-/* CURRENT PLAYER HEADING */
 
 .turn-heading{
 font-size:17px;
 letter-spacing:.4px;
 color:#f1c260;
-margin-bottom:14px;
-overflow-wrap:anywhere;
+margin-bottom:14px
 }
 
-/* INDIVIDUAL DART DISPLAY */
-
-.dart-slots{
-gap:8px;
-}
+.dart-slots{gap:8px}
 
 .dart-slot{
 background:#14171c;
 border:1px solid #3e4651;
 border-radius:9px;
 padding:12px 3px 10px;
-min-height:67px;
+min-height:67px
 }
 
 .dart-slot strong{
 font-size:clamp(16px,1.65vw,23px);
 color:#fff;
-white-space:nowrap;
+white-space:nowrap
 }
 
 .dart-slot span{
 display:block;
 font-size:12px;
 color:#f0be56;
-margin-top:5px;
+margin-top:5px
 }
-
-/* GAME MESSAGES */
 
 .game-message{
 font-size:13px;
 line-height:1.5;
 color:#ced2da;
-margin-top:12px;
-overflow-wrap:anywhere;
+margin-top:12px
 }
 
-.game-message:empty{
-margin-top:0;
-}
-
-/* CHECKOUT INFORMATION */
+.game-message:empty{margin-top:0}
 
 .checkout{
 font-size:14px;
 line-height:1.5;
 color:#f5c455;
-margin-top:8px;
+margin-top:8px
 }
 
-.checkout:empty{
-margin-top:0;
-}
-
-/* DARTBOARD AND MOUSE CROSSHAIR */
+.checkout:empty{margin-top:0}
 
 .board-wrap{
 border-radius:10px;
 background:#171717;
-cursor:crosshair;
+cursor:crosshair
 }
 
 .darts-logo{
 width:65px;
 height:65px;
 top:12px;
-right:12px;
+right:12px
 }
 
 .board-instruction{
 font-size:12px;
 color:#b8bec8;
-padding:10px 4px 3px;
+padding:10px 4px 3px
 }
 
-/* DESKTOP CONTROL BUTTONS */
-
-.controls{
-gap:8px;
-}
+.controls{gap:8px}
 
 button{
 min-height:48px;
 padding:10px 6px;
 font-size:12px;
-border-radius:8px;
+border-radius:8px
 }
 
 .secondary{
 background:#333943;
 color:#f5f6f8;
-border:1px solid #4b535f;
+border:1px solid #4b535f
 }
 
 .secondary:hover:not(:disabled){
 background:#414a56;
-border-color:#d49b29;
+border-color:#d49b29
 }
 
 .secondary:focus-visible,
-.home-link:focus-visible{
+.home-link:focus-visible,
+.fullscreen-button:focus-visible{
 outline:2px solid #f5c455;
-outline-offset:3px;
+outline-offset:3px
 }
-
-/* GOLD NEW LEG BUTTON WHEN AVAILABLE */
 
 #newLegButton:not(:disabled){
 background:#d49b29;
 color:#141414;
-border-color:#edb84b;
+border-color:#edb84b
 }
 
 #newLegButton:not(:disabled):hover{
-background:#f5c455;
+background:#f5c455
 }
-
-/* DESKTOP FOOTER */
 
 footer{
 font-size:11px;
 color:#a1a8b2;
-padding:4px 10px 12px;
+padding:4px 10px 12px
 }
 
 }
 
-/* END OF DESKTOP ARENA STYLING */
+/* ========================================
+FULL SCREEN SYSTEM
+
+AUTOMATIC VIEWPORT FITTING
+
+DARTBOARD GEOMETRY REMAINS UNCHANGED
+======================================== */
+
+html.fit-screen{
+overflow:hidden
+}
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+height:var(--fit-height,100dvh);
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+padding:
+env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+html.fit-screen header{
+padding:5px 8px;
+min-height:0
+}
+
+html.fit-screen footer{
+display:none
+}
+
+html.fit-screen main{
+width:100%;
+max-width:none;
+height:100%;
+min-height:0;
+min-width:0;
+margin:0;
+padding:4px;
+display:grid;
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"scores"
+"turn"
+"board"
+"controls";
+grid-template-rows:
+max-content
+max-content
+minmax(0,1fr)
+max-content;
+align-items:start;
+align-content:stretch;
+gap:5px;
+overflow:hidden
+}
+
+html.fit-screen main>.score-panel{
+grid-area:scores
+}
+
+html.fit-screen main>.turn-panel{
+grid-area:turn
+}
+
+html.fit-screen main>.control-panel{
+grid-area:controls
+}
+
+html.fit-screen .panel{
+margin:0
+}
+
+/* AUTOMATICALLY FIT SCOREBOARD AND CONTROLS */
+
+html.fit-screen main>.score-panel,
+html.fit-screen main>.turn-panel,
+html.fit-screen main>.control-panel{
+min-width:0;
+align-self:start;
+zoom:var(--fit-panel-scale,1)
+}
+
+/* MAXIMUM AVAILABLE DARTBOARD SPACE */
+
+html.fit-screen main>.board-panel{
+grid-area:board;
+align-self:stretch;
+display:grid;
+grid-template-rows:minmax(0,1fr) auto;
+width:100%;
+height:100%;
+min-width:0;
+min-height:0;
+max-height:100%;
+contain:size;
+padding:3px;
+overflow:hidden
+}
+
+html.fit-screen .board-stage{
+display:grid;
+place-items:center;
+width:100%;
+height:100%;
+min-width:0;
+min-height:0;
+contain:size
+}
+
+/* KEEP THE DARTBOARD PERFECTLY SQUARE */
+
+html.fit-screen .board-wrap{
+width:var(--fit-board-size,100%);
+height:var(--fit-board-size,100%);
+max-width:100%;
+max-height:100%;
+aspect-ratio:1/1;
+min-width:0;
+min-height:0
+}
+
+html.fit-screen .board-instruction{
+padding:3px;
+font-size:11px
+}
+
+html.fit-screen .darts-logo{
+width:clamp(22px,9%,65px);
+height:auto;
+aspect-ratio:1;
+top:5px;
+right:5px
+}
+
+html.fit-screen .dart-slot strong{
+white-space:normal;
+overflow-wrap:anywhere
+}
+
+/* DESKTOP AND LANDSCAPE FULL SCREEN */
+
+@media(min-width:850px),
+(min-width:540px) and (orientation:landscape){
+
+html.fit-screen main{
+grid-template-columns:
+minmax(0,1fr)
+clamp(260px,32vw,430px);
+
+grid-template-areas:
+"board scores"
+"board turn"
+"board controls"
+"board .";
+
+grid-template-rows:
+max-content
+max-content
+max-content
+minmax(0,1fr)
+}
+
+}
+
+/* COMPACT MOBILE AND SHORT DESKTOP SCREENS */
+
+@media(max-width:849px), (max-height:650px){
+
+html.fit-screen .panel{
+padding:5px
+}
+
+html.fit-screen main>.board-panel{
+padding:3px
+}
+
+html.fit-screen .player{
+padding:3px 4px
+}
+
+html.fit-screen .player-name{
+font-size:11px
+}
+
+html.fit-screen .remaining{
+font-size:clamp(26px,5vw,44px);
+line-height:1.05
+}
+
+html.fit-screen
+main:has(#newLegButton:not(:disabled))
+.player.active .remaining{
+font-size:clamp(20px,4vw,30px)
+}
+
+html.fit-screen .visit{
+font-size:10px
+}
+
+html.fit-screen .turn-heading{
+font-size:12px;
+margin-bottom:4px
+}
+
+html.fit-screen .dart-slots{
+gap:4px
+}
+
+html.fit-screen .dart-slot{
+min-height:30px;
+padding:3px 2px
+}
+
+html.fit-screen .dart-slot strong{
+font-size:14px
+}
+
+html.fit-screen .dart-slot span{
+font-size:9px;
+margin-top:2px
+}
+
+html.fit-screen .game-message{
+font-size:10px;
+line-height:1.3;
+margin-top:4px
+}
+
+html.fit-screen .checkout{
+font-size:11px;
+line-height:1.3;
+margin-top:3px
+}
+
+html.fit-screen .controls{
+gap:4px
+}
+
+html.fit-screen .controls button{
+font-size:10px;
+padding:5px 3px;
+min-height:33px
+}
+
+}
+
+/* EXTRA COMPACT LANDSCAPE MODE */
+
+@media(max-height:420px){
+
+html.fit-screen header{
+padding:3px 6px
+}
+
+html.fit-screen header h1{
+font-size:15px
+}
+
+html.fit-screen header p{
+font-size:9px;
+margin-top:1px
+}
+
+html.fit-screen .home-link,
+html.fit-screen .fullscreen-button{
+font-size:9px;
+padding:4px
+}
+
+html.fit-screen .remaining{
+font-size:25px
+}
+
+html.fit-screen .panel{
+padding:4px
+}
+
+html.fit-screen .controls button{
+min-height:28px
+}
+
+}
+
+/* OLDER BROWSER FALLBACK */
+
+@supports not (zoom:1){
+
+html.fit-screen main{
+overflow:auto
+}
+
+}
 
 </style>
 </head>
@@ -585,71 +899,126 @@ padding:4px 10px 12px;
 
 <header>
 
-<a class="home-link" href="https://darts-academy.com">
-⌂ HOME
-</a>
+<div class="header-copy">
 
-<h1> TWO PLAYER DARTS </h1>
+<h1>TWO PLAYER DARTS</h1>
 
 <p>Touch · Zoom · Score · Play</p>
+
+</div>
+
+<div class="header-actions">
+
+<button
+class="fullscreen-button"
+id="fullscreenButton"
+type="button"
+aria-pressed="false"
+title="Fit the game to your screen">
+
+⛶ FULL SCREEN
+
+</button>
+
+<a class="home-link"
+href="https://darts-academy.com">
+
+⌂ HOME
+
+</a>
+
+</div>
 
 </header>
 
 <main>
 
-<div class="panel">
+<!-- SCOREBOARD -->
+
+<div class="panel score-panel">
 
 <div class="scores">
 
 <div class="player active" id="playerBox0">
 
-<div class="player-name" id="playerName0" onclick="editPlayerName(0)">
+<div
+class="player-name"
+id="playerName0"
+onclick="editPlayerName(0)">
+
 PLAYER 1
+
 </div>
 
-<div class="remaining" id="score0">501</div>
+<div class="remaining" id="score0">
+501
+</div>
 
-<div class="visit" id="visit0">At the oche</div>
+<div class="visit" id="visit0">
+At the oche
+</div>
 
 </div>
 
 <div class="player" id="playerBox1">
 
-<div class="player-name" id="playerName1" onclick="editPlayerName(1)">
+<div
+class="player-name"
+id="playerName1"
+onclick="editPlayerName(1)">
+
 PLAYER 2
-</div>
-
-<div class="remaining" id="score1">501</div>
-
-<div class="visit" id="visit1">Waiting</div>
 
 </div>
 
+<div class="remaining" id="score1">
+501
+</div>
+
+<div class="visit" id="visit1">
+Waiting
 </div>
 
 </div>
 
-<div class="panel">
+</div>
+
+</div>
+
+<!-- CURRENT TURN -->
+
+<div class="panel turn-panel">
 
 <div class="turn-heading" id="turnHeading">
+
 PLAYER 1 — YOUR TURN
+
 </div>
 
 <div class="dart-slots">
 
 <div class="dart-slot">
+
 <strong id="dart1">—</strong>
+
 <span>DART 1</span>
+
 </div>
 
 <div class="dart-slot">
+
 <strong id="dart2">—</strong>
+
 <span>DART 2</span>
+
 </div>
 
 <div class="dart-slot">
+
 <strong id="dart3">—</strong>
+
 <span>DART 3</span>
+
 </div>
 
 </div>
@@ -660,15 +1029,20 @@ PLAYER 1 — YOUR TURN
 
 </div>
 
+<!-- DARTBOARD -->
+
 <div class="panel board-panel">
 
 <div class="board-title" id="boardTitle"></div>
 
 <div class="zoom-label" id="zoomLabel"></div>
 
+<div class="board-stage" id="boardStage">
+
 <div class="board-wrap">
 
-<svg id="board"
+<svg
+id="board"
 viewBox="0 0 600 600"
 preserveAspectRatio="xMidYMid meet">
 </svg>
@@ -680,31 +1054,47 @@ alt="Darts Logo">
 
 </div>
 
+</div>
+
 <div class="board-instruction" id="boardInstruction">
+
 Touch the board to magnify that area.
-</div>
 
 </div>
 
-<div class="panel">
+</div>
+
+<!-- GAME CONTROLS -->
+
+<div class="panel control-panel">
 
 <div class="controls">
 
-<button class="secondary" onclick="undoLast()">
+<button
+class="secondary"
+onclick="undoLast()">
+
 UNDO LAST DART
+
 </button>
 
-<button class="secondary"
+<button
+class="secondary"
 id="newLegButton"
 onclick="startNextLeg()"
 disabled>
+
 NEW LEG
+
 </button>
 
-<button class="secondary"
+<button
+class="secondary"
 id="newGameButton"
 onclick="newGame()">
+
 NEW GAME
+
 </button>
 
 </div>
@@ -714,7 +1104,9 @@ NEW GAME
 </main>
 
 <footer>
+
 Darts · Two Player · 501 Double Out
+
 </footer>
 
 <script>
@@ -726,15 +1118,15 @@ const ORDER=[
 3,19,7,16,8,11,14,9,12,5
 ];
 
-const R={
+/* ORIGINAL DARTBOARD DIMENSIONS */
 
+const R={
 outer:250,
 doubleInner:230,
 trebleOuter:157.35,
 trebleInner:135,
 outerBull:23.38,
 bull:9.34
-
 };
 
 const FULL_VIEW="0 0 600 600";
@@ -763,63 +1155,51 @@ let visitStartScore=501;
 
 let totalDartsThrown=[0,0];
 
-/* MATCH AND LEG TRACKING */
-
 let legWins=[0,0];
 
 let startingPlayer=0;
 
 const svg=document.getElementById("board");
 
-/* IMPROVED CHECKOUT CALCULATOR */
+/* ========================================
+CHECKOUT CALCULATOR
+======================================== */
 
 const checkoutThrows=[];
 
 for(let n=1;n<=20;n++){
 
 checkoutThrows.push({
-
 score:n,
 label:"S"+n,
 double:false
-
 });
 
 checkoutThrows.push({
-
 score:n*2,
 label:"D"+n,
 double:true
-
 });
 
 checkoutThrows.push({
-
 score:n*3,
 label:"T"+n,
 double:false
-
 });
 
 }
 
 checkoutThrows.push({
-
 score:25,
 label:"25",
 double:false
-
 });
 
 checkoutThrows.push({
-
 score:50,
 label:"BULL",
 double:true
-
 });
-
-/* PREFER NORMAL SETUP DARTS */
 
 function setupRank(t){
 
@@ -839,28 +1219,18 @@ checkoutThrows.sort((a,b)=>
 b.score-a.score||setupRank(a)-setupRank(b)
 );
 
-/* PREFERRED FINISHING DOUBLES */
-
 const finishOrder=[
-
 20,16,18,12,10,8,14,6,4,15,
 9,5,2,1,11,13,17,19,7,3
-
 ].map(n=>"D"+n).concat("BULL");
 
 const checkoutFinishes=finishOrder.map(label=>
-
 checkoutThrows.find(t=>t.label===label)
-
 );
 
 const setupThrows=checkoutThrows.filter(t=>
-
 !t.double||t.label==="BULL"
-
 );
-
-/* CONVENTIONAL CHECKOUT ROUTES */
 
 const preferredRoutes={
 
@@ -908,9 +1278,13 @@ const preferredRoutes={
 
 function findCheckout(target,maxDarts=3){
 
-if(target<2||target>170||maxDarts<1)return null;
+if(target<2||target>170||maxDarts<1){
 
-/* ONE-DART CHECKOUT */
+return null;
+
+}
+
+/* ONE DART */
 
 for(const finish of checkoutFinishes){
 
@@ -922,7 +1296,7 @@ return [finish.label];
 
 }
 
-/* TWO-DART CHECKOUT */
+/* TWO DARTS */
 
 if(maxDarts>=2){
 
@@ -937,18 +1311,14 @@ for(const pool of [setupThrows,checkoutThrows]){
 for(const finish of checkoutFinishes){
 
 const first=pool.find(t=>
-
 t.score===target-finish.score
-
 );
 
 if(first){
 
 return [
-
 first.label,
 finish.label
-
 ];
 
 }
@@ -959,7 +1329,7 @@ finish.label
 
 }
 
-/* THREE-DART CHECKOUT */
+/* THREE DARTS */
 
 if(maxDarts>=3){
 
@@ -970,19 +1340,15 @@ for(const finish of checkoutFinishes){
 for(const first of pool){
 
 const second=pool.find(t=>
-
 t.score===target-first.score-finish.score
-
 );
 
 if(second){
 
 return [
-
 first.label,
 second.label,
 finish.label
-
 ];
 
 }
@@ -1019,15 +1385,17 @@ const dartsThrown=darts.length;
 
 const dartsLeft=3-dartsThrown;
 
-/* CLEAR OLD CHECKOUT SUGGESTIONS */
-
 for(let i=0;i<3;i++){
 
 labels[i].textContent="DART "+(i+1);
 
 }
 
-if(gameOver||dartsLeft<=0||remaining>170)return;
+if(gameOver||dartsLeft<=0||remaining>170){
+
+return;
+
+}
 
 const route=findCheckout(remaining,dartsLeft);
 
@@ -1055,7 +1423,9 @@ labels[i].textContent="—";
 
 }
 
-/* PLAYER NAMES */
+/* ========================================
+PLAYER NAMES
+======================================== */
 
 function editPlayerName(index){
 
@@ -1095,23 +1465,19 @@ document.getElementById("playerName1").textContent=
 
 playerNames[1]+" · "+legWins[1]+" LEGS";
 
-if(!gameOver){
-
 document.getElementById("turnHeading").textContent=
+
+gameOver?
+
+playerNames[player]+" WINS!":
 
 playerNames[player]+" — YOUR TURN";
 
-}else{
-
-document.getElementById("turnHeading").textContent=
-
-playerNames[player]+" WINS!";
-
 }
 
-}
-
-/* SVG DARTBOARD */
+/* ========================================
+ORIGINAL SVG DARTBOARD
+======================================== */
 
 function el(name,attrs,parent){
 
@@ -1204,7 +1570,9 @@ const dy=y-300;
 
 const radius=Math.sqrt(dx*dx+dy*dy);
 
-if(radius>R.outer)return{
+if(radius>R.outer){
+
+return{
 
 score:0,
 
@@ -1215,6 +1583,8 @@ multiplier:0,
 number:0
 
 };
+
+}
 
 if(radius<=R.bull){
 
@@ -1276,11 +1646,9 @@ ring="T";
 
 }
 
-const value=sector.number*multiplier;
-
 return{
 
-score:value,
+score:sector.number*multiplier,
 
 label:ring+sector.number,
 
@@ -1293,6 +1661,8 @@ double:multiplier===2
 };
 
 }
+
+/* DRAW THE DARTBOARD */
 
 function drawBoard(){
 
@@ -1329,43 +1699,27 @@ const angle=i*18;
 const rings=[
 
 {
-
 name:"double",
-
 inner:R.doubleInner,
-
 outer:R.outer
-
 },
 
 {
-
 name:"outerSingle",
-
 inner:R.trebleOuter,
-
 outer:R.doubleInner
-
 },
 
 {
-
 name:"treble",
-
 inner:R.trebleInner,
-
 outer:R.trebleOuter
-
 },
 
 {
-
 name:"innerSingle",
-
 inner:R.outerBull,
-
 outer:R.trebleInner
-
 }
 
 ];
@@ -1398,7 +1752,7 @@ stroke:"#aaa",
 
 const p=polar(273,angle);
 
-const t=el("text",{
+el("text",{
 
 x:p.x,
 
@@ -1412,11 +1766,11 @@ y:p.y+8,
 
 fill:"white"
 
-},svg);
-
-t.textContent=num;
+},svg).textContent=num;
 
 });
+
+/* OUTER BULL */
 
 el("circle",{
 
@@ -1433,6 +1787,8 @@ stroke:"#ddd",
 "stroke-width":"1"
 
 },svg);
+
+/* INNER BULL */
 
 el("circle",{
 
@@ -1494,7 +1850,11 @@ stroke:"#111",
 
 }
 
-/* TOUCH AND MOUSE ZOOM */
+/* ========================================
+TWO-TAP DARTBOARD MAGNIFICATION
+
+PRESERVES ACCURACY IN FULL SCREEN
+======================================== */
 
 function setView(view){
 
@@ -1520,6 +1880,26 @@ matrix.inverse()
 
 );
 
+const v=svg.viewBox.baseVal;
+
+/* PREVENT SCORING OUTSIDE THE SVG */
+
+if(
+
+converted.x<v.x||
+
+converted.y<v.y||
+
+converted.x>v.x+v.width||
+
+converted.y>v.y+v.height
+
+){
+
+return null;
+
+}
+
 return{
 
 x:converted.x,
@@ -1535,6 +1915,8 @@ function startZoom(point){
 firstTouch=point;
 
 phase="select";
+
+/* ORIGINAL MAGNIFICATION SIZE */
 
 const size=190;
 
@@ -1592,7 +1974,15 @@ function handleBoardTouch(event){
 
 event.preventDefault();
 
-if(gameOver)return;
+if(
+
+gameOver||
+
+event.button!==0||
+
+event.isPrimary===false
+
+)return;
 
 const point=screenToBoard(event);
 
@@ -1624,7 +2014,9 @@ recordDart(point);
 
 }
 
-/* WINNER DISPLAY AND ACCURACY */
+/* ========================================
+WINNER DISPLAY
+======================================== */
 
 function showWinner(winningPlayer,finishingDouble){
 
@@ -1635,8 +2027,6 @@ const accuracy=Math.round(
 );
 
 gameOver=true;
-
-/* AWARD EXACTLY ONE LEG */
 
 legWins[winningPlayer]++;
 
@@ -1694,15 +2084,15 @@ gameOver:gameOver
 
 }
 
-/* RECORD DART WITH IMMEDIATE BUST DETECTION */
+/* ========================================
+RECORD DART
+======================================== */
 
 function recordDart(point){
 
 if(gameOver||darts.length>=3)return;
 
 const result=scoreAt(point.x,point.y);
-
-/* SAVE PREVIOUS STATE FOR RELIABLE UNDO */
 
 saveSnapshot();
 
@@ -1754,7 +2144,7 @@ scores[player]=remaining;
 
 returnToNormal();
 
-/* WINNING DOUBLE ON ANY DART */
+/* WINNING DOUBLE */
 
 if(remaining===0&&result.double){
 
@@ -1782,11 +2172,7 @@ const bustedPlayer=playerNames[player];
 
 const dartsInVisit=darts.length;
 
-/* RESTORE SCORE FROM BEFORE THE VISIT */
-
 scores[player]=visitStartScore;
-
-/* REMOVE BUSTED VISIT */
 
 darts=[];
 
@@ -1797,8 +2183,6 @@ markers.splice(
 dartsInVisit
 
 );
-
-/* PASS TURN IMMEDIATELY */
 
 player=1-player;
 
@@ -1812,15 +2196,15 @@ document.getElementById("message").textContent=
 
 "BUST! "+bustedPlayer+"'s score returns to "+
 
-scores[1-player]+". "+playerNames[player]+" to throw.";
+scores[1-player]+". "+
+
+playerNames[player]+" to throw.";
 
 return;
 
 }
 
 updateVisit();
-
-/* NORMAL COMPLETION OF THREE DARTS */
 
 if(darts.length===3){
 
@@ -1830,7 +2214,9 @@ finishVisit();
 
 document.getElementById("message").textContent=
 
-"Dart "+darts.length+" recorded. Touch the board for dart "+
+"Dart "+darts.length+
+
+" recorded. Touch the board for dart "+
 
 (darts.length+1)+".";
 
@@ -1852,9 +2238,9 @@ const slot=document.getElementById(
 
 slot.textContent=darts[i]?
 
-darts[i].label+" ("+darts[i].score+")"
+darts[i].label+" ("+darts[i].score+")":
 
-:"—";
+"—";
 
 }
 
@@ -1902,7 +2288,7 @@ player===1?"At the oche":"Waiting";
 
 }
 
-/* COMPLETE A NORMAL VISIT */
+/* COMPLETE NORMAL VISIT */
 
 function finishVisit(){
 
@@ -1928,9 +2314,9 @@ document.getElementById("message").textContent=
 
 "Visit total: "+total+". "+
 
-playerNames[throwingPlayer]+" scored "+total+". "+
+playerNames[throwingPlayer]+" scored "+
 
-playerNames[player]+" to throw.";
+total+". "+playerNames[player]+" to throw.";
 
 document.getElementById("turnHeading").textContent=
 
@@ -1938,11 +2324,13 @@ playerNames[player]+" — YOUR TURN";
 
 }
 
-/* FULLY CORRECTED UNDO LAST DART */
+/* ========================================
+UNDO LAST DART
+======================================== */
 
 function undoLast(){
 
-/* CANCEL ZOOM WITHOUT REMOVING A RECORDED DART */
+/* CANCEL MAGNIFICATION FIRST */
 
 if(phase==="select"){
 
@@ -1957,8 +2345,6 @@ return;
 }
 
 if(snapshots.length===0)return;
-
-/* RESTORE EVERYTHING TO BEFORE THE LAST DART */
 
 const previous=snapshots.pop();
 
@@ -1996,13 +2382,13 @@ document.getElementById("message").textContent=
 
 }
 
-/* START NEXT LEG */
+/* ========================================
+START NEXT LEG
+======================================== */
 
 function startNextLeg(){
 
 if(!gameOver)return;
-
-/* ALTERNATE STARTING PLAYER */
 
 startingPlayer=1-startingPlayer;
 
@@ -2024,13 +2410,9 @@ gameOver=false;
 
 visitStartScore=501;
 
-/* RESET DART COUNTS AND UNDO HISTORY */
-
 totalDartsThrown=[0,0];
 
 snapshots=[];
-
-/* KEEP PLAYER NAMES AND LEG WINS */
 
 setView(FULL_VIEW);
 
@@ -2054,7 +2436,9 @@ drawBoard();
 
 }
 
-/* NEW GAME RESETS THE WHOLE MATCH */
+/* ========================================
+NEW GAME
+======================================== */
 
 function newGame(){
 
@@ -2106,13 +2490,509 @@ drawBoard();
 
 }
 
-/* INITIALISE GAME */
+/* ========================================
+FULL SCREEN SYSTEM
 
-svg.addEventListener("pointerdown",handleBoardTouch,{
+DESKTOP
 
-passive:false
+LAPTOP
+
+TABLET
+
+MOBILE
+
+AUTOMATIC SCREEN FITTING
+======================================== */
+
+let fitMode=false;
+
+let nativeWasActive=false;
+
+let fullscreenBusy=false;
+
+let fitFrame=0;
+
+const fullscreenRoot=document.documentElement;
+
+const gameMain=document.querySelector("main");
+
+const fitPanels=[
+
+...gameMain.querySelectorAll(
+
+".score-panel,.turn-panel,.control-panel"
+
+)
+
+];
+
+const boardStage=document.getElementById("boardStage");
+
+/* ========================================
+CALCULATE EXACT AVAILABLE SCREEN SPACE
+======================================== */
+
+function scheduleFullscreenFit(){
+
+if(!fitMode||fitFrame)return;
+
+fitFrame=requestAnimationFrame(()=>{
+
+fitFrame=0;
+
+if(!fitMode)return;
+
+/* DETECT ACTUAL VISIBLE VIEWPORT */
+
+const vv=window.visualViewport;
+
+const height=Math.floor(
+
+vv?
+
+Math.min(window.innerHeight,vv.height):
+
+window.innerHeight
+
+);
+
+fullscreenRoot.style.setProperty(
+
+"--fit-height",
+
+Math.max(1,height)+"px"
+
+);
+
+/* RESET CONTROL SCALE BEFORE MEASURING */
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
+
+const style=getComputedStyle(gameMain);
+
+const padding=
+
+(parseFloat(style.paddingTop)||0)+
+
+(parseFloat(style.paddingBottom)||0);
+
+const gaps=
+
+(parseFloat(style.rowGap)||0)*3;
+
+const usable=Math.max(
+
+1,
+
+gameMain.clientHeight-padding-gaps-2
+
+);
+
+/* DETECT DESKTOP OR LANDSCAPE LAYOUT */
+
+const landscape=matchMedia(
+
+"(min-width:850px), (min-width:540px) and (orientation:landscape)"
+
+).matches;
+
+/* RESERVE DARTBOARD SPACE ON MOBILE */
+
+const reserve=landscape?
+
+0:
+
+Math.min(180,usable*.43);
+
+const available=Math.max(
+
+1,
+
+usable-reserve
+
+);
+
+let scale=1;
+
+/* RESIZE CONTROLS ONLY WHEN NECESSARY */
+
+for(let i=0;i<4;i++){
+
+const required=fitPanels.reduce(
+
+(sum,p)=>sum+p.getBoundingClientRect().height,
+
+0
+
+);
+
+if(required<=available+.5)break;
+
+scale*=available/required*.99;
+
+fullscreenRoot.style.setProperty(
+
+"--fit-panel-scale",
+
+String(scale)
+
+);
+
+}
+
+/* KEEP THE DARTBOARD PERFECTLY SQUARE */
+
+/* NEVER CHANGE THE ORIGINAL SVG VIEWBOX */
+
+const size=Math.max(
+
+1,
+
+Math.floor(
+
+Math.min(
+
+boardStage.clientWidth,
+
+boardStage.clientHeight
+
+)
+
+)
+
+);
+
+fullscreenRoot.style.setProperty(
+
+"--fit-board-size",
+
+size+"px"
+
+);
 
 });
+
+}
+
+/* DETECT NATIVE BROWSER FULL SCREEN */
+
+function nativeFullscreen(){
+
+return document.fullscreenElement||
+
+document.webkitFullscreenElement||
+
+null;
+
+}
+
+/* ENABLE OR DISABLE FITTED LAYOUT */
+
+function setFitMode(enabled){
+
+fitMode=enabled;
+
+fullscreenRoot.classList.toggle(
+
+"fit-screen",
+
+enabled
+
+);
+
+const button=document.getElementById(
+
+"fullscreenButton"
+
+);
+
+button.textContent=enabled?
+
+"⛶ EXIT FULL SCREEN":
+
+"⛶ FULL SCREEN";
+
+button.setAttribute(
+
+"aria-pressed",
+
+String(enabled)
+
+);
+
+button.title=enabled?
+
+"Return to normal layout":
+
+"Fit the game to your screen";
+
+if(enabled){
+
+window.scrollTo(0,0);
+
+scheduleFullscreenFit();
+
+}else{
+
+if(fitFrame){
+
+cancelAnimationFrame(fitFrame);
+
+}
+
+fitFrame=0;
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-height"
+
+);
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-board-size"
+
+);
+
+}
+
+}
+
+/* HANDLE ESCAPE KEY OR BROWSER EXIT */
+
+function fullscreenChanged(){
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+setFitMode(true);
+
+}else if(nativeWasActive){
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+}
+
+}
+
+/* FULL SCREEN BUTTON */
+
+async function toggleFullscreen(){
+
+if(fullscreenBusy)return;
+
+fullscreenBusy=true;
+
+try{
+
+/* EXIT FULL SCREEN */
+
+if(fitMode||nativeFullscreen()){
+
+if(nativeFullscreen()){
+
+const exit=
+
+document.exitFullscreen||
+
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+
+await exit.call(document);
+
+}catch(error){
+
+return;
+
+}
+
+}
+
+}
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+return;
+
+}
+
+/* ENABLE FITTED LAYOUT IMMEDIATELY */
+
+setFitMode(true);
+
+/* REQUEST NATIVE FULL SCREEN */
+
+const request=
+
+fullscreenRoot.requestFullscreen||
+
+fullscreenRoot.webkitRequestFullscreen;
+
+if(request){
+
+try{
+
+await request.call(fullscreenRoot);
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+}
+
+}catch(error){
+
+/*
+
+IF NATIVE FULL SCREEN IS UNAVAILABLE,
+
+KEEP THE AUTOMATIC FITTED LAYOUT.
+
+THIS ALLOWS THE BUTTON TO WORK ON
+
+BROWSERS THAT RESTRICT FULL SCREEN.
+
+*/
+
+}
+
+}
+
+}finally{
+
+fullscreenBusy=false;
+
+}
+
+}
+
+/* ========================================
+FULL SCREEN EVENT HANDLERS
+======================================== */
+
+document.getElementById(
+
+"fullscreenButton"
+
+).onclick=toggleFullscreen;
+
+document.addEventListener(
+
+"fullscreenchange",
+
+fullscreenChanged
+
+);
+
+document.addEventListener(
+
+"webkitfullscreenchange",
+
+fullscreenChanged
+
+);
+
+/* RECALCULATE AFTER WINDOW RESIZING */
+
+window.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+/* RECALCULATE WHEN MOBILE VIEWPORT CHANGES */
+
+if(window.visualViewport){
+
+window.visualViewport.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+}
+
+/* AUTOMATICALLY REFIT WHEN SCORES CHANGE */
+
+if(typeof MutationObserver!=="undefined"){
+
+const observer=new MutationObserver(
+
+scheduleFullscreenFit
+
+);
+
+for(const panel of fitPanels){
+
+observer.observe(panel,{
+
+subtree:true,
+
+childList:true,
+
+characterData:true,
+
+attributes:true,
+
+attributeFilter:["disabled"]
+
+});
+
+}
+
+observer.observe(
+
+document.getElementById("boardInstruction"),
+
+{
+
+childList:true,
+
+characterData:true,
+
+subtree:true
+
+}
+
+);
+
+}
+
+/* ========================================
+INITIALISE GAME
+======================================== */
+
+svg.addEventListener(
+
+"pointerdown",
+
+handleBoardTouch,
+
+{passive:false}
+
+);
 
 drawBoard();
 
