@@ -1,3 +1,15 @@
+
+
+Skip to content
+Using Gmail with screen readers
+1 of 553
+(no subject)
+Inbox
+
+martin steel <martinsteel940@gmail.com>
+06:36 (0 minutes ago)
+to me
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -10,6 +22,7 @@
 <link rel="icon" href="/app-icon.svg" type="image/svg+xml">
 
 <style>
+
 :root{
 color-scheme:dark;
 --bg:#101419;
@@ -39,7 +52,8 @@ button,select,input{font:inherit;color:inherit}
 button{cursor:pointer}
 button:disabled{opacity:.4;cursor:not-allowed}
 
-button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{
+button:focus-visible,a:focus-visible,
+select:focus-visible,input:focus-visible{
 outline:3px solid var(--accent);
 outline-offset:2px
 }
@@ -105,7 +119,10 @@ margin:auto;
 padding:10px 18px;
 display:grid;
 grid-template-columns:minmax(0,1fr) minmax(300px,370px);
-grid-template-areas:"board players" "board turn" "board controls";
+grid-template-areas:
+"board players"
+"board turn"
+"board controls";
 grid-template-rows:auto auto 1fr;
 gap:9px;
 align-items:start
@@ -272,8 +289,16 @@ gap:3px
 }
 
 .dart.next{border-color:var(--active)}
-.dart strong{font-size:15px;overflow-wrap:anywhere}
-.dart small{font-size:9px;color:var(--muted)}
+
+.dart strong{
+font-size:15px;
+overflow-wrap:anywhere
+}
+
+.dart small{
+font-size:9px;
+color:var(--muted)
+}
 
 .message{
 font-size:12px;
@@ -335,7 +360,9 @@ overflow:hidden;
 touch-action:none
 }
 
-.board-wrap.zoomed{border-color:var(--active)}
+.board-wrap.zoomed{
+border-color:var(--active)
+}
 
 #board{
 display:block;
@@ -366,7 +393,9 @@ padding:7px;
 line-height:1.2
 }
 
-.btn:hover:not(:disabled){border-color:var(--accent)}
+.btn:hover:not(:disabled){
+border-color:var(--accent)
+}
 
 .btn.primary{
 background:var(--accent);
@@ -409,8 +438,15 @@ background:#05080cd1;
 backdrop-filter:blur(4px)
 }
 
-dialog h2{margin:0 0 10px;font-size:21px}
-dialog h3{font-size:13px;margin:14px 0 6px}
+dialog h2{
+margin:0 0 10px;
+font-size:21px
+}
+
+dialog h3{
+font-size:13px;
+margin:14px 0 6px
+}
 
 dialog p,dialog li{
 font-size:13px;
@@ -418,7 +454,11 @@ line-height:1.45;
 color:#c9d4df
 }
 
-dialog ol{padding-left:19px;margin:0}
+dialog ol{
+padding-left:19px;
+margin:0
+}
+
 dialog li{margin-bottom:6px}
 
 .actions{
@@ -594,7 +634,11 @@ max-width:620px;
 padding:6px 8px;
 gap:6px;
 grid-template-columns:minmax(0,1fr);
-grid-template-areas:"players" "turn" "board" "controls";
+grid-template-areas:
+"players"
+"turn"
+"board"
+"controls";
 grid-template-rows:auto
 }
 
@@ -730,7 +774,7 @@ main{height:auto;grid-template-rows:auto}
 }
 
 /* =====================================
-FULL-SCREEN BUTTON AND FITTED LAYOUT
+FULL-SCREEN BUTTON
 ===================================== */
 
 .header-actions{
@@ -766,6 +810,7 @@ background:var(--bg)
 html.fit-screen body{
 height:100vh;
 height:100dvh;
+height:var(--fit-height,100dvh);
 min-height:0;
 display:grid;
 grid-template-rows:auto minmax(0,1fr);
@@ -802,8 +847,6 @@ min-height:0;
 padding:3px
 }
 
-/* KEEP THE DARTBOARD PROPORTIONS INTACT */
-
 html.fit-screen .board-wrap{
 height:100%;
 min-height:0;
@@ -822,12 +865,156 @@ html.fit-screen .panel{
 margin:0
 }
 
-/* DESKTOP FULL SCREEN */
+/* =====================================
+CORRECTED DESKTOP FULL SCREEN
+===================================== */
+
+@media(min-width:850px){
+
+html.fit-screen header{
+max-width:none;
+margin:0
+}
+
+html.fit-screen main{
+max-width:none;
+width:100%;
+height:100%;
+margin:0;
+min-width:0;
+min-height:0;
+align-self:stretch;
+
+grid-template-columns:
+minmax(0,1fr)
+clamp(300px,30vw,420px);
+
+grid-template-areas:
+"board players"
+"board turn"
+"board controls"
+"board .";
+
+grid-template-rows:
+max-content
+max-content
+max-content
+minmax(0,1fr);
+
+gap:5px;
+overflow:hidden
+}
+
+html.fit-screen .board-panel{
+height:100%;
+width:100%;
+min-height:0;
+max-height:100%;
+contain:size;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+html.fit-screen .board-wrap{
+height:100%;
+min-height:0;
+min-width:0;
+aspect-ratio:auto
+}
+
+/* SCALE ONLY THE SIDE PANELS */
+
+html.fit-screen .players-panel,
+html.fit-screen .turn-panel,
+html.fit-screen .controls-panel{
+align-self:start;
+min-width:0;
+zoom:var(--fit-panel-scale,1)
+}
+
+html.fit-screen .cash-balance{
+overflow-wrap:anywhere
+}
+
+html.fit-screen .player-meta{
+overflow-wrap:anywhere
+}
+
+}
+
+/* COMPACT DESKTOP SCREENS */
+
+@media(min-width:850px) and (max-height:600px){
+
+html.fit-screen .players-panel,
+html.fit-screen .turn-panel,
+html.fit-screen .controls-panel{
+padding:5px
+}
+
+html.fit-screen .player{
+padding:3px 6px
+}
+
+html.fit-screen .cash-balance{
+font-size:26px
+}
+
+html.fit-screen .player-meta{
+font-size:9px;
+gap:2px;
+margin-top:2px
+}
+
+html.fit-screen .turn-title{
+font-size:13px;
+margin-bottom:4px
+}
+
+html.fit-screen .info-card{
+padding:4px
+}
+
+html.fit-screen .info-card strong{
+font-size:16px
+}
+
+html.fit-screen .darts{
+margin-top:4px
+}
+
+html.fit-screen .dart{
+min-height:32px;
+padding:3px 2px
+}
+
+html.fit-screen .message{
+font-size:11px;
+margin-top:4px
+}
+
+html.fit-screen .roll{
+min-height:34px;
+margin-top:4px
+}
+
+html.fit-screen .controls .btn{
+min-height:34px;
+padding:4px;
+font-size:10px
+}
+
+}
+
+/* FALLBACK FOR OLDER BROWSERS */
+
+@supports not (zoom:1){
 
 @media(min-width:850px){
 
 html.fit-screen main{
-grid-template-rows:auto auto minmax(max-content,1fr)
+overflow:auto
+}
+
 }
 
 }
@@ -847,7 +1034,10 @@ font-size:clamp(18px,4.8vw,26px)
 
 html.fit-screen main{
 max-width:none;
-grid-template-rows:auto auto minmax(0,1fr) auto;
+
+grid-template-rows:
+auto auto minmax(0,1fr) auto;
+
 grid-template-areas:
 "players"
 "turn"
@@ -900,10 +1090,12 @@ min-height:32px
 
 html.fit-screen main{
 grid-template-columns:minmax(0,1fr) minmax(235px,42%);
+
 grid-template-areas:
 "board players"
 "board turn"
 "board controls";
+
 grid-template-rows:auto auto minmax(max-content,1fr)
 }
 
@@ -917,7 +1109,7 @@ font-size:21px
 
 }
 
-/* EXTRA COMPACT ON SHORT SCREENS */
+/* EXTRA COMPACT SHORT SCREENS */
 
 @media(max-height:460px){
 
@@ -1025,11 +1217,16 @@ grid-template-rows:minmax(0,1fr) auto
 
 <div class="brand">
 
-<img src="images/darts-logo.webp" alt="Darts Academy" onerror="this.hidden=true">
+<img src="images/darts-logo.webp"
+alt="Darts Academy"
+onerror="this.hidden=true">
 
 <div>
+
 <small>DARTS ACADEMY</small>
+
 <h1>DARTOPOLY</h1>
+
 </div>
 
 </div>
@@ -1044,7 +1241,9 @@ title="Fit the game to your screen">
 ⛶ FULL SCREEN
 </button>
 
-<a class="home" href="https://darts-academy.com">⌂ HOME</a>
+<a class="home" href="https://darts-academy.com">
+⌂ HOME
+</a>
 
 </div>
 
@@ -1052,15 +1251,19 @@ title="Fit the game to your screen">
 
 <main>
 
-<!-- PLAYER CASH CARDS -->
+<!-- PLAYER CASH BALANCES -->
 
-<section class="panel players-panel" aria-label="Player cash balances">
+<section class="panel players-panel"
+aria-label="Player cash balances">
 
 <div class="panel-label">
 
 <span id="round">TURN 1 · BANK £0</span>
 
-<span>PLAYERS REMAINING <b id="remaining">2 / 2</b></span>
+<span>
+PLAYERS REMAINING
+<b id="remaining">2 / 2</b>
+</span>
 
 </div>
 
@@ -1070,7 +1273,8 @@ title="Fit the game to your screen">
 
 <!-- CURRENT TURN -->
 
-<section class="panel turn-panel" aria-label="Current turn">
+<section class="panel turn-panel"
+aria-label="Current turn">
 
 <h2 class="turn-title" id="turnTitle"></h2>
 
@@ -1100,15 +1304,23 @@ title="Fit the game to your screen">
 
 <div class="darts" id="darts"></div>
 
-<p class="message" id="message" role="status" aria-live="polite"></p>
+<p class="message"
+id="message"
+role="status"
+aria-live="polite"></p>
 
-<button class="roll" id="rollOpen" type="button">⚄ ROLL TWO DICE</button>
+<button class="roll"
+id="rollOpen"
+type="button">
+⚄ ROLL TWO DICE
+</button>
 
 </section>
 
-<!-- DARTBOARD -->
+<!-- ORIGINAL DARTBOARD -->
 
-<section class="panel board-panel" aria-label="Dartboard">
+<section class="panel board-panel"
+aria-label="Dartboard">
 
 <div class="board-top">
 
@@ -1132,9 +1344,14 @@ aria-label="Interactive dartboard with ownership track">
 
 <div class="instruction" id="instruction"></div>
 
-<button class="btn" id="back" type="button" hidden>BACK</button>
+<button class="btn"
+id="back"
+type="button"
+hidden>BACK</button>
 
-<button class="btn" id="miss" type="button">MISS</button>
+<button class="btn"
+id="miss"
+type="button">MISS</button>
 
 </div>
 
@@ -1142,17 +1359,26 @@ aria-label="Interactive dartboard with ownership track">
 
 <!-- GAME CONTROLS -->
 
-<section class="panel controls-panel" aria-label="Game controls">
+<section class="panel controls-panel"
+aria-label="Game controls">
 
 <div class="controls">
 
-<button class="btn" id="undo" type="button">↶ UNDO</button>
+<button class="btn" id="undo" type="button">
+↶ UNDO
+</button>
 
-<button class="btn" id="portfolio" type="button">PORTFOLIOS</button>
+<button class="btn" id="portfolio" type="button">
+PORTFOLIOS
+</button>
 
-<button class="btn" id="rules" type="button">RULES</button>
+<button class="btn" id="rules" type="button">
+RULES
+</button>
 
-<button class="btn primary" id="newGame" type="button">NEW GAME</button>
+<button class="btn primary" id="newGame" type="button">
+NEW GAME
+</button>
 
 </div>
 
@@ -1162,7 +1388,7 @@ aria-label="Interactive dartboard with ownership track">
 
 <footer>Roll · Throw · Claim · Survive</footer>
 
-<!-- DICE MODAL -->
+<!-- DICE WINDOW -->
 
 <dialog id="diceDialog">
 
@@ -1184,9 +1410,13 @@ Roll two dice to move clockwise around the territory route.
 
 <div class="actions">
 
-<button class="btn" id="diceCancel" type="button">CANCEL</button>
+<button class="btn" id="diceCancel" type="button">
+CANCEL
+</button>
 
-<button class="btn primary" id="diceRoll" type="button">ROLL DICE</button>
+<button class="btn primary" id="diceRoll" type="button">
+ROLL DICE
+</button>
 
 </div>
 
@@ -1204,9 +1434,13 @@ Roll two dice to move clockwise around the territory route.
 
 <div class="actions">
 
-<button class="btn" id="decline" type="button">DECLINE</button>
+<button class="btn" id="decline" type="button">
+DECLINE
+</button>
 
-<button class="btn primary" id="accept" type="button">CONFIRM</button>
+<button class="btn primary" id="accept" type="button">
+CONFIRM
+</button>
 
 </div>
 
@@ -1222,7 +1456,11 @@ Roll two dice to move clockwise around the territory route.
 
 <div class="actions">
 
-<button class="btn primary" id="closeSettlement" type="button">CONTINUE</button>
+<button class="btn primary"
+id="closeSettlement"
+type="button">
+CONTINUE
+</button>
 
 </div>
 
@@ -1242,7 +1480,11 @@ Roll two dice to move clockwise around the territory route.
 
 <div class="actions">
 
-<button class="btn primary" id="closePortfolio" type="button">CLOSE</button>
+<button class="btn primary"
+id="closePortfolio"
+type="button">
+CLOSE
+</button>
 
 </div>
 
@@ -1256,61 +1498,119 @@ Roll two dice to move clockwise around the territory route.
 
 <ol>
 
-<li>Choose 2–4 players. Everyone starts at territory 20 with the selected virtual cash.</li>
+<li>
+Choose 2–4 players. Everyone starts at territory
+20 with the selected virtual cash.
+</li>
 
-<li>Use FULL SCREEN for a compact, screen-fitting layout. Where the browser supports it, this also hides browser chrome.</li>
+<li>
+Use FULL SCREEN for a compact, screen-fitting
+layout. Where the browser supports it, this also
+hides browser chrome.
+</li>
 
-<li>The coloured inner singles show current player positions. Shared territories divide the inner single into individual coloured sections.</li>
+<li>
+The coloured inner singles show the current player
+positions. Shared territories divide the inner
+single into coloured sections.
+</li>
 
-<li>Roll two dice once per turn and move clockwise by their total. Rolling doubles earns £25, but no extra turn.</li>
+<li>
+Roll two dice once per turn and move clockwise
+by their total. Rolling doubles earns £25,
+but no extra turn.
+</li>
 
-<li>Throw three darts. Hits on unclaimed or your own territories earn their normal score in pounds.</li>
+<li>
+Throw three darts. Hits on unclaimed or your own
+territories earn their normal score in pounds.
+</li>
 
-<li>Hit a double on the territory you are visiting to purchase it if unclaimed. The price is the territory number multiplied by £10.</li>
+<li>
+Hit a double on the territory you are visiting
+to purchase it if unclaimed.
+Price = territory number × £10.
+</li>
 
-<li>Hit the treble of ANY territory you own to unlock a house purchase, regardless of where the dice placed you. Build up to three houses. Each house costs the territory number multiplied by £5.</li>
+<li>
+Hit the treble of ANY territory you own to unlock
+a house purchase on that particular territory,
+regardless of where the dice placed you.
+Build up to three houses.
+Price = territory number × £5 per house.
+</li>
 
-<li>Visiting an opponent's territory creates a challenge bill:
+<li>
+Visiting an opponent's territory creates a
+challenge bill:
+
 <ul>
 <li>Land only: number × £3.</li>
 <li>One house: number × £5.</li>
 <li>Two houses: number × £7.</li>
 <li>Three houses: number × £9.</li>
 </ul>
+
+Hits on that exact number reduce it instead of
+earning cash. For example, territory 20 with
+two houses costs £140; T20, T20, S20 clears the bill.
 </li>
 
-<li>Hits on the exact territory number reduce the challenge bill instead of earning cash.</li>
-
-<li>Example: territory 20 with two houses costs £140. T20, T20 and S20 clears the entire bill.</li>
-
-<li>Hitting another rival territory adds a debt equal to the dart score multiplied by (one plus the number of houses). A shield blocks one such debt.</li>
-
-<li>Inner bull earns £50 and one shield (maximum two). Outer bull earns £25. Misses earn nothing.</li>
+<li>
+Hitting any other rival territory adds a debt equal
+to the dart score multiplied by one plus the
+number of houses. A shield blocks one such debt.
+</li>
 
 <li>
+Inner bull earns £50 and one shield (maximum two).
+Outer bull earns £25. Misses earn nothing.
+</li>
+
+<li>
+
 <strong>PROGRESSIVE BANK CHARGES</strong>
+
 <ul>
 <li>Turns 1–30: FREE.</li>
 <li>Turns 31–60: £50.</li>
 <li>Turns 61–90: £100.</li>
 <li>Turn 91 onwards: £200.</li>
 </ul>
-Turn numbers count all players' turns combined. Bank charges are reserved when rolling and paid after three darts, before other bills. Bank charges cannot be defended or shielded and remove money from the game.
+
+Turn numbers count all players' turns combined.
+The bank charge is reserved when rolling and paid
+after three darts, before other bills. It cannot
+be defended or shielded and removes cash from the game.
+
 </li>
 
-<li>All debts are settled after three darts. You cannot spend money reserved for outstanding debts.</li>
+<li>
+All debts are settled after three darts. You cannot
+spend money reserved for outstanding debts.
+If cash is insufficient, owned territories are sold
+to the bank at half their original investment,
+cheapest first.
+</li>
 
-<li>If cash is insufficient, owned territories are sold to the bank at half their original investment, cheapest first.</li>
+<li>
+If a player still cannot pay, their available cash
+goes to the bank and/or players they owe, they are
+bankrupt and leave the game. Their territory is released.
+A zero balance alone is not bankruptcy.
+</li>
 
-<li>If a player still cannot pay, they are bankrupt and leave the game. Their territory is released. A zero balance alone is not bankruptcy.</li>
-
-<li>The last solvent player wins. All money is virtual.</li>
+<li>
+The last solvent player wins. There is no cash target.
+</li>
 
 </ol>
 
 <div class="actions">
 
-<button class="btn primary" id="closeRules" type="button">CLOSE</button>
+<button class="btn primary" id="closeRules" type="button">
+CLOSE
+</button>
 
 </div>
 
@@ -1329,9 +1629,11 @@ Turn numbers count all players' turns combined. Bank charges are reserved when r
 Players
 
 <select id="playerCount">
+
 <option value="2">2 players</option>
 <option value="3">3 players</option>
 <option value="4">4 players</option>
+
 </select>
 
 </label>
@@ -1341,9 +1643,11 @@ Players
 Starting cash
 
 <select id="startCash">
+
 <option value="500">£500</option>
 <option value="1000" selected>£1,000</option>
 <option value="1500">£1,500</option>
+
 </select>
 
 </label>
@@ -1352,9 +1656,13 @@ Starting cash
 
 <div class="actions">
 
-<button class="btn" id="cancelNew" type="button">CANCEL</button>
+<button class="btn" id="cancelNew" type="button">
+CANCEL
+</button>
 
-<button class="btn primary" id="confirmNew" type="button">START GAME</button>
+<button class="btn primary" id="confirmNew" type="button">
+START GAME
+</button>
 
 </div>
 
@@ -1377,9 +1685,13 @@ autocomplete="off">
 
 <div class="actions">
 
-<button class="btn" id="cancelName" type="button">CANCEL</button>
+<button class="btn" id="cancelName" type="button">
+CANCEL
+</button>
 
-<button class="btn primary" type="submit">SAVE NAME</button>
+<button class="btn primary" type="submit">
+SAVE NAME
+</button>
 
 </div>
 
@@ -1388,6 +1700,7 @@ autocomplete="off">
 </dialog>
 
 <script>
+
 "use strict";
 
 const $=id=>document.getElementById(id);
@@ -1442,10 +1755,12 @@ function fresh(count,cash){
 return {
 
 players:Array.from({length:count},()=>({
+
 cash,
 pos:0,
 shields:0,
 bankrupt:false
+
 })),
 
 startCash:cash,
@@ -1486,9 +1801,10 @@ const upgradePrice=n=>5*n;
 
 const rent=(n,level)=>n*(3+2*level);
 
-/* PROGRESSIVE BANK CHARGES */
+/* PROGRESSIVE BANK CHARGE */
 
 const bankCharge=turn=>
+
 turn<=30?0:
 turn<=60?50:
 turn<=90?100:
@@ -1528,6 +1844,7 @@ return Object.entries(state.properties)
 function amountOwed(){
 
 return state.debts.reduce((a,d)=>a+d.amount,0)
+
 +(state.visit?state.visit.amount:0);
 
 }
@@ -1605,7 +1922,7 @@ return "M"+a.x+" "+a.y+
 
 }
 
-/* DART SCORING */
+/* ORIGINAL DART SCORING */
 
 function scoreAt(x,y){
 
@@ -1636,18 +1953,21 @@ if(a<0)a+=360;
 const n=ORDER[Math.floor((a+9)/18)%20];
 
 const m=r>=R.doubleInner?2:
+
 r>=R.trebleInner&&r<=R.trebleOuter?3:1;
 
 return {
+
 n,
 m,
 value:n*m,
 label:(m===2?"D":m===3?"T":"S")+n
+
 };
 
 }
 
-/* PLAYER LOCATION HIGHLIGHTS */
+/* PLAYER POSITION HIGHLIGHTS */
 
 function drawPositions(a,here){
 
@@ -1670,12 +1990,14 @@ const inner=R.outerBull+k*span;
 const outer=inner+span;
 
 const active=z.j===(
-state.winner!==null?
-state.winner:
-state.turn
-);
 
-/* COLOUR THE INNER SINGLE */
+state.winner!==null?
+
+state.winner:
+
+state.turn
+
+);
 
 const path=node("path",{
 
@@ -1694,8 +2016,6 @@ stroke:active?"#fff":"#14191e",
 node("title",{},path).textContent=
 
 names[z.j]+" · "+ORDER[z.pl.pos];
-
-/* DETERMINE LABEL SIZE */
 
 const single=here.length===1;
 
@@ -1722,8 +2042,6 @@ const end=outer-(single?7:4);
 const q=polar((start+end)/2,a);
 
 const angle=a<=180?a-90:a-270;
-
-/* STRETCH THE NAME ALONG THE SEGMENT */
 
 node("text",{
 
@@ -1757,7 +2075,7 @@ fill:"#101419",
 
 }
 
-/* DRAW DARTBOARD */
+/* DRAW ORIGINAL DARTBOARD */
 
 function draw(){
 
@@ -1862,7 +2180,7 @@ fill:COLORS[p.owner]
 
 },svg);
 
-/* COLOUR-CODED HOUSES */
+/* COLOUR CODED HOUSES */
 
 for(let k=0;k<p.level;k++){
 
@@ -2233,6 +2551,10 @@ canBuild()?"Hit a highlighted, owned treble to build. Tap to zoom.":
 "Tap the board to magnify a scoring area.";
 
 draw();
+
+/* AUTOMATICALLY REFIT AFTER EVERY ACTION */
+
+scheduleFullscreenFit();
 
 }
 
@@ -2684,7 +3006,7 @@ afterDart();
 
 }
 
-/* PURCHASE DIALOG */
+/* PROPERTY PURCHASE DIALOG */
 
 function openDeal(){
 
@@ -3066,7 +3388,9 @@ render();
 
 }
 
-/* DARTBOARD TOUCH AND MOUSE INPUT */
+/* =====================================
+ORIGINAL DARTBOARD MAGNIFICATION
+===================================== */
 
 function pointer(e){
 
@@ -3094,8 +3418,7 @@ pt.x=e.clientX;
 
 pt.y=e.clientY;
 
-/* PRESERVES ACCURATE TOUCH LOCATIONS
-IN NORMAL AND FULL-SCREEN MODES */
+/* ACCURATE SCORING IN ALL SCREEN SIZES */
 
 const q=pt.matrixTransform(matrix.inverse());
 
@@ -3112,6 +3435,8 @@ q.x>v.x+v.width||
 q.y>v.y+v.height
 
 )return;
+
+/* FIRST TAP: MAGNIFY */
 
 if(!zoomed){
 
@@ -3145,7 +3470,11 @@ x+" "+y+" "+size+" "+size
 
 render();
 
-}else{
+}
+
+/* SECOND TAP: RECORD EXACT DART */
+
+else{
 
 record(q);
 
@@ -3300,18 +3629,8 @@ render();
 }
 
 /* =====================================
-FULL-SCREEN SYSTEM
+CORRECTED FULL-SCREEN SYSTEM
 ===================================== */
-
-/*
-Uses native browser full screen where supported.
-
-If native full screen is unavailable or blocked,
-the fitted layout still uses the visible viewport.
-
-Game state, SVG viewBox and dartboard geometry
-are not changed when entering or exiting.
-*/
 
 let fitMode=false;
 
@@ -3319,7 +3638,127 @@ let nativeWasActive=false;
 
 let fullscreenBusy=false;
 
+let fitFrame=0;
+
 const fullscreenRoot=document.documentElement;
+
+/*
+Automatically measure the visible screen.
+
+The desktop side panels are reduced only when
+they would otherwise exceed the available height.
+
+The original dartboard geometry and magnification
+are never modified by this full-screen function.
+*/
+
+function scheduleFullscreenFit(){
+
+if(!fitMode||fitFrame)return;
+
+fitFrame=requestAnimationFrame(()=>{
+
+fitFrame=0;
+
+if(!fitMode)return;
+
+/* GET REAL AVAILABLE VIEWPORT HEIGHT */
+
+const viewport=window.visualViewport;
+
+const height=Math.floor(
+
+viewport?
+
+Math.min(window.innerHeight,viewport.height):
+
+window.innerHeight
+
+);
+
+fullscreenRoot.style.setProperty(
+
+"--fit-height",
+
+Math.max(1,height)+"px"
+
+);
+
+/* RESET SIDE PANEL SCALE BEFORE MEASURING */
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
+
+/* DESKTOP ONLY */
+
+if(!matchMedia("(min-width:850px)").matches)return;
+
+const main=document.querySelector("main");
+
+const panels=[
+
+...main.querySelectorAll(
+
+".players-panel,.turn-panel,.controls-panel"
+
+)
+
+];
+
+const style=getComputedStyle(main);
+
+const padding=
+
+parseFloat(style.paddingTop)+
+
+parseFloat(style.paddingBottom);
+
+const gaps=(parseFloat(style.rowGap)||0)*3;
+
+const available=Math.max(
+
+1,
+
+main.clientHeight-padding-gaps-2
+
+);
+
+const totalHeight=()=>panels.reduce(
+
+(sum,panel)=>sum+panel.getBoundingClientRect().height,
+
+0
+
+);
+
+let scale=1;
+
+/* REDUCE SIDE PANEL SIZE IF NECESSARY */
+
+for(let i=0;i<4;i++){
+
+const required=totalHeight();
+
+if(required<=available+0.5)break;
+
+scale*=available/required*0.99;
+
+fullscreenRoot.style.setProperty(
+
+"--fit-panel-scale",
+
+String(scale)
+
+);
+
+}
+
+});
+
+}
 
 /* DETECT NATIVE FULL SCREEN */
 
@@ -3369,9 +3808,33 @@ button.title=enabled?
 
 "Fit the game to your screen";
 
-if(enabled&&typeof window!=="undefined"){
+if(enabled){
 
 window.scrollTo(0,0);
+
+scheduleFullscreenFit();
+
+}else{
+
+if(fitFrame){
+
+cancelAnimationFrame(fitFrame);
+
+}
+
+fitFrame=0;
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-height"
+
+);
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
 
 }
 
@@ -3503,6 +3966,24 @@ document.addEventListener(
 "webkitfullscreenchange",
 
 fullscreenChanged
+
+);
+
+/* AUTOMATIC RESIZING */
+
+window.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+window.visualViewport?.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
 
 );
 
