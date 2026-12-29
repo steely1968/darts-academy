@@ -1,0 +1,3543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="Play 501 darts against an adjustable computer opponent.">
+<title>Computer Darts | Darts Academy</title>
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+
+<style>
+
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--blue:#2584ee;
+--gold:#ffd400;
+--active:var(--blue);
+--green:#70e4ad
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+min-height:100dvh;
+background:radial-gradient(ellipse at 15% 0%,#26313b,transparent 45%),var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+-webkit-tap-highlight-color:transparent
+}
+
+button,a,input{
+font:inherit;
+touch-action:manipulation
+}
+
+button{
+cursor:pointer;
+color:inherit
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:2px
+}
+
+header{
+max-width:1500px;
+width:100%;
+margin:auto;
+padding:7px 12px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+border-bottom:1px solid var(--line)
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:8px;
+min-width:0
+}
+
+.brand img{
+width:39px;
+height:39px;
+object-fit:contain;
+flex:none
+}
+
+.brand small{
+display:block;
+font-size:9px;
+letter-spacing:2px;
+font-weight:800;
+color:var(--muted)
+}
+
+h1{
+margin:2px 0 0;
+font-size:clamp(18px,3.5vw,32px);
+line-height:1;
+font-weight:900
+}
+
+.header-actions{
+display:flex;
+gap:5px;
+flex:none
+}
+
+.home,
+.fullscreen-button{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:8px;
+color:var(--text);
+text-decoration:none;
+font-size:11px;
+font-weight:900;
+padding:8px;
+white-space:nowrap
+}
+
+.fullscreen-button[aria-pressed="true"]{
+color:var(--accent);
+border-color:var(--accent)
+}
+
+main{
+width:100%;
+max-width:1500px;
+margin:auto;
+padding:6px 8px;
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(310px,400px);
+grid-template-areas:
+"board scores"
+"board turn"
+"board difficulty"
+"board controls";
+grid-template-rows:auto auto auto 1fr;
+gap:7px;
+align-items:start
+}
+
+.panel{
+min-width:0;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:9px;
+box-shadow:0 8px 24px #0002
+}
+
+.scores-panel{grid-area:scores}
+.turn-panel{grid-area:turn}
+.difficulty-panel{grid-area:difficulty}
+.controls-panel{grid-area:controls}
+.board-panel{grid-area:board}
+
+.panel-label{
+font-size:10px;
+font-weight:900;
+color:var(--muted);
+display:flex;
+justify-content:space-between;
+gap:5px;
+margin-bottom:6px
+}
+
+.scores{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:6px
+}
+
+.player{
+--pc:var(--blue);
+background:var(--card);
+border:1px solid var(--line);
+border-top:3px solid var(--pc);
+border-radius:9px;
+min-width:0;
+padding:7px 9px
+}
+
+.player.two{
+--pc:var(--gold)
+}
+
+.player.active,
+.player.winner{
+border-color:var(--pc);
+background:color-mix(in srgb,var(--pc) 13%,var(--card))
+}
+
+.name{
+padding:0;
+background:none;
+border:0;
+color:var(--text);
+font-weight:900;
+font-size:12px;
+max-width:100%;
+overflow-wrap:anywhere;
+text-align:left
+}
+
+.remaining{
+display:block;
+font-size:clamp(36px,4vw,58px);
+line-height:1.05;
+font-weight:900;
+color:var(--pc);
+font-variant-numeric:tabular-nums
+}
+
+.meta{
+font-size:10px;
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:3px;
+margin-top:4px;
+color:var(--muted)
+}
+
+.turn-title{
+margin:0 0 6px;
+font-size:15px;
+display:flex;
+align-items:center;
+gap:7px;
+overflow-wrap:anywhere
+}
+
+.turn-title:before{
+content:"";
+width:8px;
+height:8px;
+border-radius:50%;
+background:var(--active);
+box-shadow:0 0 10px var(--active);
+flex:none
+}
+
+.info{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:5px
+}
+
+.info-card{
+background:var(--card);
+border-radius:8px;
+padding:6px;
+min-width:0
+}
+
+.info-card small{
+font-size:9px;
+font-weight:900;
+color:var(--muted);
+display:block
+}
+
+.info-card strong{
+font-size:18px;
+display:block;
+color:var(--accent);
+margin-top:3px;
+overflow-wrap:anywhere
+}
+
+.info-card span{
+font-size:10px;
+color:var(--muted);
+display:block;
+margin-top:3px
+}
+
+.dart-caption{
+font-size:10px;
+color:var(--muted);
+font-weight:900;
+margin:7px 0 4px;
+overflow-wrap:anywhere
+}
+
+.darts{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px
+}
+
+.dart{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+text-align:center;
+padding:5px 2px;
+min-width:0;
+min-height:43px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+gap:3px
+}
+
+.dart.next{
+border-color:var(--active)
+}
+
+.dart strong{
+font-size:15px;
+overflow-wrap:anywhere
+}
+
+.dart small{
+font-size:9px;
+color:var(--muted);
+overflow-wrap:anywhere
+}
+
+.message{
+font-size:12px;
+line-height:1.35;
+color:#d2dbe3;
+margin:7px 0 0;
+overflow-wrap:anywhere
+}
+
+/* COMPUTER DIFFICULTY */
+
+.accuracy{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:5px
+}
+
+.accuracy div{
+background:var(--card);
+border-radius:7px;
+padding:5px;
+text-align:center
+}
+
+.accuracy small{
+display:block;
+font-size:9px;
+color:var(--muted);
+font-weight:800
+}
+
+.accuracy b{
+display:block;
+font-size:20px;
+color:var(--gold);
+margin-top:2px
+}
+
+.difficulty-note{
+margin:5px 0 0;
+font-size:10px;
+color:var(--muted)
+}
+
+/* DARTBOARD */
+
+.board-panel{
+display:flex;
+flex-direction:column;
+min-height:0;
+padding:4px;
+overflow:hidden
+}
+
+.board-top,
+.board-bottom{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+flex:none
+}
+
+.board-top{
+margin:0 2px 5px;
+font-size:11px;
+font-weight:900
+}
+
+.board-top span{
+color:var(--accent);
+font-size:10px;
+text-align:right
+}
+
+.board-stage{
+width:100%;
+min-width:0;
+min-height:0
+}
+
+.board-wrap{
+width:100%;
+min-width:0;
+min-height:0;
+aspect-ratio:1;
+position:relative;
+overflow:hidden;
+background:radial-gradient(circle,#26303a,#0a0d11 75%);
+border:1px solid var(--line);
+border-radius:9px;
+touch-action:none
+}
+
+.board-wrap.zoomed{
+border-color:var(--active)
+}
+
+#board{
+display:block;
+width:100%;
+height:100%;
+touch-action:none;
+user-select:none;
+cursor:crosshair
+}
+
+.board-bottom{
+margin-top:4px
+}
+
+.instruction{
+flex:1;
+font-size:11px;
+color:var(--muted);
+line-height:1.25;
+overflow-wrap:anywhere
+}
+
+/* BUTTONS */
+
+.btn{
+background:#222a33;
+border:1px solid var(--line);
+border-radius:8px;
+font-size:11px;
+font-weight:900;
+min-height:40px;
+padding:7px;
+line-height:1.2
+}
+
+.btn:hover:not(:disabled){
+border-color:var(--accent)
+}
+
+.btn.primary{
+background:var(--accent);
+border-color:var(--accent);
+color:#141a13
+}
+
+.btn[hidden]{
+display:none
+}
+
+.controls{
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:5px
+}
+
+footer{
+text-align:center;
+font-size:10px;
+padding:4px 8px 7px;
+color:var(--muted)
+}
+
+/* MODALS */
+
+dialog{
+width:calc(100% - 24px);
+max-width:440px;
+max-height:85dvh;
+overflow:auto;
+background:var(--panel);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:16px;
+padding:17px;
+box-shadow:0 18px 65px #000a
+}
+
+dialog::backdrop{
+background:#05080cd1;
+backdrop-filter:blur(4px)
+}
+
+dialog h2{
+margin:0 0 10px;
+font-size:21px
+}
+
+dialog p,
+dialog li{
+font-size:13px;
+line-height:1.5;
+color:#c9d4df
+}
+
+dialog ol{
+padding-left:20px
+}
+
+.field{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+font-size:13px;
+font-weight:900;
+margin:9px 0
+}
+
+.field input{
+width:85px;
+color:var(--text);
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+padding:9px
+}
+
+.actions{
+display:flex;
+gap:7px;
+margin-top:13px
+}
+
+.actions .btn{
+flex:1;
+min-height:44px
+}
+
+.name-input{
+width:100%;
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:8px;
+padding:10px
+}
+
+/* ========================================
+DESKTOP LAYOUT
+======================================== */
+
+@media(min-width:850px) and (min-height:560px){
+
+body{
+height:100dvh;
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+main{
+height:100%;
+min-height:0;
+grid-template-rows:auto auto auto minmax(max-content,1fr);
+align-content:stretch
+}
+
+.board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto
+}
+
+.board-stage{
+height:100%
+}
+
+.board-wrap{
+height:100%;
+aspect-ratio:auto
+}
+
+}
+
+/* ========================================
+MOBILE LAYOUT
+======================================== */
+
+@media(max-width:849px){
+
+header{padding:5px 7px;gap:4px}
+.brand img{width:29px;height:29px}
+.brand{gap:5px}
+.brand small{font-size:8px;letter-spacing:1px}
+h1{font-size:clamp(15px,4.3vw,24px)}
+.home,.fullscreen-button{font-size:9px;padding:6px 4px}
+
+main{
+max-width:720px;
+padding:3px;
+gap:4px;
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"scores"
+"turn"
+"board"
+"difficulty"
+"controls";
+grid-template-rows:auto
+}
+
+.panel{padding:5px;border-radius:9px}
+.board-panel{padding:2px}
+.board-top{display:none}
+.player{padding:4px 6px}
+.remaining{font-size:32px}
+.name{font-size:11px}
+.meta,.panel-label{font-size:9px}
+.panel-label{margin-bottom:3px}
+.turn-title{font-size:12px;margin-bottom:4px}
+.info-card{padding:4px}
+.info-card strong{font-size:15px;margin-top:1px}
+.info-card small,.info-card span{font-size:9px}
+.dart-caption{font-size:9px;margin:4px 0 2px}
+.dart{min-height:32px;padding:3px 2px;gap:1px}
+.dart strong{font-size:12px}
+.dart small{font-size:8px}
+.message{font-size:10px;margin-top:4px}
+.accuracy div{padding:3px}
+.accuracy b{font-size:16px}
+.accuracy small{font-size:8px}
+.difficulty-note{font-size:9px;margin-top:3px}
+.btn{font-size:10px;min-height:35px;padding:5px}
+.instruction{font-size:10px}
+
+.controls{
+grid-template-columns:repeat(4,minmax(0,1fr))
+}
+
+footer{
+padding-bottom:calc(5px + env(safe-area-inset-bottom))
+}
+
+}
+
+@media(max-width:350px){
+
+.brand img{width:22px;height:22px}
+.header-actions{gap:3px}
+.home,.fullscreen-button{font-size:8px;padding:5px 3px}
+
+}
+
+/* ========================================
+FULL SCREEN SYSTEM
+
+AUTOMATIC VIEWPORT FITTING
+
+ORIGINAL DARTBOARD GEOMETRY PRESERVED
+======================================== */
+
+html.fit-screen{
+overflow:hidden
+}
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+height:var(--fit-height,100dvh);
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+padding:
+env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+html.fit-screen header{
+max-width:none;
+padding:4px 7px
+}
+
+html.fit-screen footer{
+display:none
+}
+
+html.fit-screen main{
+max-width:none;
+width:100%;
+height:100%;
+min-height:0;
+min-width:0;
+margin:0;
+padding:4px;
+gap:4px;
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"scores"
+"turn"
+"board"
+"difficulty"
+"controls";
+grid-template-rows:
+max-content
+max-content
+minmax(0,1fr)
+max-content
+max-content;
+align-content:stretch;
+overflow:hidden
+}
+
+html.fit-screen .scores-panel,
+html.fit-screen .turn-panel,
+html.fit-screen .difficulty-panel,
+html.fit-screen .controls-panel{
+
+align-self:start;
+
+zoom:var(--fit-panel-scale,1)
+
+}
+
+/* MAXIMUM BOARD SPACE */
+
+html.fit-screen .board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:auto minmax(0,1fr) auto;
+width:100%;
+height:100%;
+min-height:0;
+max-height:100%;
+contain:size;
+padding:3px;
+overflow:hidden
+}
+
+html.fit-screen .board-stage{
+display:grid;
+place-items:center;
+width:100%;
+height:100%;
+min-width:0;
+min-height:0;
+contain:size
+}
+
+html.fit-screen .board-wrap{
+width:var(--fit-board-size,100%);
+height:var(--fit-board-size,100%);
+max-width:100%;
+max-height:100%;
+aspect-ratio:1
+}
+
+html.fit-screen .board-bottom{
+margin-top:3px
+}
+
+html.fit-screen .board-bottom .btn{
+min-height:30px;
+padding:4px
+}
+
+/* DESKTOP AND LANDSCAPE FULL SCREEN */
+
+@media(min-width:850px),
+(min-width:540px) and (orientation:landscape){
+
+html.fit-screen main{
+
+grid-template-columns:
+minmax(0,1fr)
+clamp(245px,33vw,420px);
+
+grid-template-areas:
+"board scores"
+"board turn"
+"board difficulty"
+"board controls"
+"board .";
+
+grid-template-rows:
+max-content
+max-content
+max-content
+max-content
+minmax(0,1fr)
+
+}
+
+html.fit-screen .controls{
+grid-template-columns:repeat(2,minmax(0,1fr))
+}
+
+}
+
+/* MOBILE FULL SCREEN */
+
+@media(max-width:849px){
+
+html.fit-screen .board-panel{
+grid-template-rows:minmax(0,1fr) auto
+}
+
+html.fit-screen .board-top{
+display:none
+}
+
+}
+
+/* COMPACT SCREEN FITTING */
+
+@media(max-width:849px),
+(max-height:680px){
+
+html.fit-screen .panel{padding:4px}
+html.fit-screen .board-panel{padding:2px}
+html.fit-screen .remaining{font-size:29px}
+html.fit-screen .player{padding:3px 5px}
+html.fit-screen .turn-title{font-size:12px;margin-bottom:3px}
+html.fit-screen .info-card{padding:3px 4px}
+html.fit-screen .info-card strong{font-size:14px}
+html.fit-screen .dart{min-height:28px;padding:2px;gap:1px}
+html.fit-screen .dart strong{font-size:12px}
+html.fit-screen .message{font-size:10px;margin-top:3px}
+html.fit-screen .accuracy b{font-size:16px}
+
+html.fit-screen .controls .btn{
+min-height:32px;
+font-size:10px;
+padding:4px
+}
+
+}
+
+@media(max-height:420px){
+
+html.fit-screen header{padding:3px 5px}
+html.fit-screen .brand img{width:24px;height:24px}
+html.fit-screen .remaining{font-size:23px}
+html.fit-screen .controls .btn{min-height:26px}
+
+}
+
+@supports not (zoom:1){
+
+html.fit-screen main{
+overflow:auto
+}
+
+}
+
+@media(prefers-reduced-motion:reduce){
+
+*{transition:none!important}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<div class="brand">
+
+<img
+src="/images/darts-logo.webp"
+alt="Darts Academy"
+onerror="this.hidden=true">
+
+<div>
+
+<small>DARTS ACADEMY</small>
+
+<h1>COMPUTER DARTS</h1>
+
+</div>
+
+</div>
+
+<div class="header-actions">
+
+<button
+class="fullscreen-button"
+id="fullscreenButton"
+type="button"
+aria-pressed="false">
+
+⛶ FULL SCREEN
+
+</button>
+
+<a class="home" href="https://darts-academy.com">
+
+⌂ HOME
+
+</a>
+
+</div>
+
+</header>
+
+<main>
+
+<!-- SCOREBOARD -->
+
+<section class="panel scores-panel" aria-label="Scores">
+
+<div class="panel-label">
+
+<span id="legLabel">LEG 1</span>
+
+<span>501 · DOUBLE OUT</span>
+
+</div>
+
+<div class="scores">
+
+<div class="player" id="player0">
+
+<button class="name" id="nameButton" type="button">
+
+PLAYER ✎
+
+</button>
+
+<strong class="remaining" id="score0">501</strong>
+
+<div class="meta">
+
+<span id="legs0">0 LEGS</span>
+
+<span id="avg0">0.00 AVG</span>
+
+</div>
+
+</div>
+
+<div class="player two" id="player1">
+
+<span class="name">COMPUTER</span>
+
+<strong class="remaining" id="score1">501</strong>
+
+<div class="meta">
+
+<span id="legs1">0 LEGS</span>
+
+<span id="avg1">0.00 AVG</span>
+
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- CURRENT TURN -->
+
+<section class="panel turn-panel" aria-label="Current turn">
+
+<h2 class="turn-title" id="turnTitle"></h2>
+
+<div class="info">
+
+<div class="info-card">
+
+<small>VISIT TOTAL</small>
+
+<strong id="visitTotal">0</strong>
+
+<span id="dartCount"></span>
+
+</div>
+
+<div class="info-card">
+
+<small id="routeLabel">CHECKOUT</small>
+
+<strong id="route">—</strong>
+
+<span id="routeNote"></span>
+
+</div>
+
+</div>
+
+<div class="dart-caption" id="dartCaption">
+
+CURRENT VISIT
+
+</div>
+
+<div class="darts" id="darts"></div>
+
+<p
+class="message"
+id="message"
+role="status"
+aria-live="polite">
+</p>
+
+</section>
+
+<!-- COMPUTER ACCURACY -->
+
+<section class="panel difficulty-panel" aria-label="Computer difficulty">
+
+<div class="panel-label">
+
+<span>COMPUTER ACCURACY</span>
+
+<span>ADJUST IN SETTINGS</span>
+
+</div>
+
+<div class="accuracy">
+
+<div>
+
+<small>SINGLE</small>
+
+<b id="singleDisplay">80%</b>
+
+</div>
+
+<div>
+
+<small>DOUBLE / 25</small>
+
+<b id="doubleDisplay">35%</b>
+
+</div>
+
+<div>
+
+<small>TREBLE / BULL</small>
+
+<b id="trebleDisplay">30%</b>
+
+</div>
+
+</div>
+
+<p class="difficulty-note">
+
+Chance of hitting the intended scoring bed.
+
+</p>
+
+</section>
+
+<!-- INTERACTIVE DARTBOARD -->
+
+<section class="panel board-panel" aria-label="Dartboard">
+
+<div class="board-top">
+
+<b>THE BOARD</b>
+
+<span id="boardStatus"></span>
+
+</div>
+
+<div class="board-stage" id="boardStage">
+
+<div class="board-wrap" id="boardWrap">
+
+<svg
+id="board"
+viewBox="0 0 600 600"
+preserveAspectRatio="xMidYMid meet"
+aria-label="Interactive dartboard">
+
+</svg>
+
+</div>
+
+</div>
+
+<div class="board-bottom">
+
+<div class="instruction" id="instruction"></div>
+
+<button class="btn" id="back" type="button" hidden>
+
+BACK
+
+</button>
+
+<button class="btn" id="miss" type="button">
+
+MISS
+
+</button>
+
+</div>
+
+</section>
+
+<!-- GAME CONTROLS -->
+
+<section class="panel controls-panel" aria-label="Game controls">
+
+<div class="controls">
+
+<button class="btn" id="undo" type="button">
+
+↶ UNDO
+
+</button>
+
+<button class="btn" id="settings" type="button">
+
+DIFFICULTY
+
+</button>
+
+<button class="btn" id="rules" type="button">
+
+RULES
+
+</button>
+
+<button class="btn primary" id="newLeg" type="button" disabled>
+
+NEW LEG
+
+</button>
+
+<button
+class="btn"
+id="newGame"
+type="button"
+style="grid-column:1/-1">
+
+NEW GAME
+
+</button>
+
+</div>
+
+</section>
+
+</main>
+
+<footer>
+
+501 · Double out · Play against the computer
+
+</footer>
+
+<!-- DIFFICULTY SETTINGS -->
+
+<dialog id="settingsDialog">
+
+<form id="settingsForm">
+
+<h2>Computer difficulty</h2>
+
+<p>
+
+Enter the percentage chance the computer hits its intended target.
+A failed attempt may hit another scoring bed or miss.
+
+</p>
+
+<label class="field">
+
+Single accuracy (%)
+
+<input
+id="singleInput"
+type="number"
+min="0"
+max="100"
+step="1"
+required>
+
+</label>
+
+<label class="field">
+
+Double / outer bull (%)
+
+<input
+id="doubleInput"
+type="number"
+min="0"
+max="100"
+step="1"
+required>
+
+</label>
+
+<label class="field">
+
+Treble / inner bull (%)
+
+<input
+id="trebleInput"
+type="number"
+min="0"
+max="100"
+step="1"
+required>
+
+</label>
+
+<div class="actions">
+
+<button class="btn" id="cancelSettings" type="button">
+
+CANCEL
+
+</button>
+
+<button class="btn primary" type="submit">
+
+SAVE DIFFICULTY
+
+</button>
+
+</div>
+
+</form>
+
+</dialog>
+
+<!-- GAME RULES -->
+
+<dialog id="rulesDialog">
+
+<h2>Game rules</h2>
+
+<ol>
+
+<li>You and the computer start with 501 points. Throw up to three darts per visit.</li>
+
+<li>Reach exactly zero by hitting a double or inner bull. Going below zero, leaving one, or reaching zero without a double is a bust. Your score returns to its value at the start of the visit.</li>
+
+<li>Tap the board once to magnify and again to record the exact scoring bed. Use MISS for a missed dart.</li>
+
+<li>The computer selects scoring targets and checkout routes and throws automatically.</li>
+
+<li>Set single, double and treble hit probabilities independently. Outer bull uses double accuracy; inner bull uses treble accuracy. Failed aims can score elsewhere.</li>
+
+<li>UNDO reverses your last recorded dart and any computer visit that followed it. NEW LEG retains leg wins and alternates who starts. NEW GAME resets the match.</li>
+
+</ol>
+
+<div class="actions">
+
+<button class="btn primary" id="closeRules" type="button">
+
+CLOSE RULES
+
+</button>
+
+</div>
+
+</dialog>
+
+<!-- NEW GAME -->
+
+<dialog id="newDialog">
+
+<h2>Start a new game?</h2>
+
+<p>
+
+This resets all scores and leg wins, retaining your chosen difficulty.
+
+</p>
+
+<div class="actions">
+
+<button class="btn" id="cancelNew" type="button">
+
+CANCEL
+
+</button>
+
+<button class="btn primary" id="confirmNew" type="button">
+
+START GAME
+
+</button>
+
+</div>
+
+</dialog>
+
+<!-- PLAYER NAME -->
+
+<dialog id="nameDialog">
+
+<form id="nameForm">
+
+<h2>Edit player name</h2>
+
+<input
+class="name-input"
+id="nameInput"
+maxlength="24"
+autocomplete="off"
+required
+aria-label="Player name">
+
+<div class="actions">
+
+<button class="btn" id="cancelName" type="button">
+
+CANCEL
+
+</button>
+
+<button class="btn primary" type="submit">
+
+SAVE NAME
+
+</button>
+
+</div>
+
+</form>
+
+</dialog>
+
+<script>
+
+"use strict";
+
+/* ========================================
+GAME CONSTANTS
+======================================== */
+
+const $=id=>document.getElementById(id);
+
+const svg=$("board");
+
+const NS="http://www.w3.org/2000/svg";
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+/* ORIGINAL DARTBOARD DIMENSIONS */
+
+const R={
+
+outer:250,
+
+doubleInner:230,
+
+trebleOuter:157.35,
+
+trebleInner:135,
+
+outerBull:23.38,
+
+bull:9.34
+
+};
+
+const FULL="0 0 600 600";
+
+const COLORS=[
+"#2584ee",
+"#ffd400"
+];
+
+let playerName="PLAYER";
+
+/* DEFAULT COMPUTER ACCURACY */
+
+let difficulty={
+
+single:80,
+
+double:35,
+
+treble:30
+
+};
+
+let history=[];
+
+let zoomed=false;
+
+let cpuTimer=0;
+
+let state=fresh();
+
+/* INITIAL GAME STATE */
+
+function fresh(){
+
+return{
+
+scores:[501,501],
+
+legs:[0,0],
+
+leg:1,
+
+starter:0,
+
+turn:0,
+
+visitStart:501,
+
+darts:[],
+
+markers:[],
+
+last:null,
+
+thrown:[0,0],
+
+points:[0,0],
+
+winner:null,
+
+message:"Your turn. Tap the board to record your first dart."
+
+};
+
+}
+
+const name=i=>i===0?playerName:"COMPUTER";
+
+const sumDarts=()=>state.darts.reduce(
+
+(s,d)=>s+d.value,
+
+0
+
+);
+
+/* SVG HELPERS */
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+for(const [k,v] of Object.entries(attrs)){
+
+e.setAttribute(k,v);
+
+}
+
+if(parent)parent.appendChild(e);
+
+return e;
+
+}
+
+function make(tag,cls,t){
+
+const e=document.createElement(tag);
+
+if(cls)e.className=cls;
+
+if(t!==undefined)e.textContent=t;
+
+return e;
+
+}
+
+function polar(r,a){
+
+const t=a*Math.PI/180;
+
+return{
+
+x:300+r*Math.sin(t),
+
+y:300-r*Math.cos(t)
+
+};
+
+}
+
+function ring(r1,r2,a1,a2){
+
+const a=polar(r2,a1);
+
+const b=polar(r2,a2);
+
+const c=polar(r1,a2);
+
+const d=polar(r1,a1);
+
+return "M"+a.x+" "+a.y+
+
+" A"+r2+" "+r2+" 0 0 1 "+b.x+" "+b.y+
+
+" L"+c.x+" "+c.y+
+
+" A"+r1+" "+r1+" 0 0 0 "+d.x+" "+d.y+
+
+" Z";
+
+}
+
+/* ========================================
+DARTBOARD SCORING
+======================================== */
+
+function scoreAt(x,y){
+
+const r=Math.hypot(x-300,y-300);
+
+if(r>R.outer){
+
+return{
+
+label:"MISS",
+
+value:0,
+
+double:false
+
+};
+
+}
+
+if(r<=R.bull){
+
+return{
+
+label:"BULL",
+
+value:50,
+
+double:true
+
+};
+
+}
+
+if(r<=R.outerBull){
+
+return{
+
+label:"25",
+
+value:25,
+
+double:false
+
+};
+
+}
+
+let a=Math.atan2(x-300,300-y)*180/Math.PI;
+
+if(a<0)a+=360;
+
+const n=ORDER[Math.floor((a+9)/18)%20];
+
+const m=
+
+r>=R.doubleInner?2:
+
+r>=R.trebleInner&&r<=R.trebleOuter?3:
+
+1;
+
+return{
+
+label:(m===2?"D":m===3?"T":"S")+n,
+
+value:n*m,
+
+double:m===2
+
+};
+
+}
+
+/* COMPUTER DART COORDINATES */
+
+function targetPoint(label){
+
+if(label==="MISS"){
+
+return{x:300,y:32};
+
+}
+
+if(label==="BULL"){
+
+return{x:300,y:300};
+
+}
+
+if(label==="25"){
+
+return{x:300,y:284};
+
+}
+
+const n=Number(label.slice(1));
+
+const a=ORDER.indexOf(n)*18;
+
+return polar(
+
+label[0]==="D"?240:
+
+label[0]==="T"?146:
+
+190,
+
+a
+
+);
+
+}
+
+/* ========================================
+CHECKOUT CALCULATOR
+======================================== */
+
+const throws=[];
+
+for(let n=1;n<=20;n++){
+
+throws.push(
+
+{
+label:"S"+n,
+value:n,
+double:false
+},
+
+{
+label:"D"+n,
+value:n*2,
+double:true
+},
+
+{
+label:"T"+n,
+value:n*3,
+double:false
+}
+
+);
+
+}
+
+throws.push(
+
+{
+label:"25",
+value:25,
+double:false
+},
+
+{
+label:"BULL",
+value:50,
+double:true
+}
+
+);
+
+const finishOrder=[
+
+20,16,18,12,10,8,14,6,4,15,
+9,5,2,1,11,13,17,19,7,3
+
+].map(n=>"D"+n).concat("BULL");
+
+const finishes=finishOrder.map(
+
+label=>throws.find(t=>t.label===label)
+
+);
+
+const setup=[...throws].sort(
+
+(a,b)=>b.value-a.value
+
+);
+
+const checkoutCache=new Map();
+
+function findCheckout(n,left=3){
+
+if(n<2||n>170||left<1){
+
+return null;
+
+}
+
+const key=n+":"+left;
+
+if(checkoutCache.has(key)){
+
+return checkoutCache.get(key);
+
+}
+
+let result=null;
+
+/* ONE DART FINISH */
+
+const direct=finishes.find(
+
+t=>t.value===n
+
+);
+
+if(direct){
+
+result=[direct.label];
+
+}
+
+/* TWO DART FINISH */
+
+else if(left>=2){
+
+for(const f of finishes){
+
+const t=setup.find(
+
+a=>a.value===n-f.value
+
+);
+
+if(t){
+
+result=[t.label,f.label];
+
+break;
+
+}
+
+}
+
+}
+
+/* THREE DART FINISH */
+
+if(!result&&left>=3){
+
+outer:
+
+for(const f of finishes){
+
+for(const a of setup){
+
+const b=setup.find(
+
+t=>t.value===n-a.value-f.value
+
+);
+
+if(b){
+
+result=[a.label,b.label,f.label];
+
+break outer;
+
+}
+
+}
+
+}
+
+}
+
+checkoutCache.set(key,result);
+
+return result;
+
+}
+
+/* ========================================
+COMPUTER TARGET SELECTION
+
+SCORES HEAVILY ABOVE 170
+
+ATTEMPTS CHECKOUTS WHEN AVAILABLE
+
+SETS UP PREFERRED DOUBLES
+======================================== */
+
+function chooseAim(){
+
+const rem=state.scores[1];
+
+const left=3-state.darts.length;
+
+const route=findCheckout(rem,left);
+
+if(route){
+
+return route[0];
+
+}
+
+if(rem>170){
+
+return "T20";
+
+}
+
+const options=setup.filter(
+
+t=>rem-t.value>=2
+
+);
+
+const rank=t=>{
+
+const r=rem-t.value;
+
+return
+
+/* This expression is returned on one line below */
+
+0;
+
+};
+
+/* PREFER LEAVING A CHECKOUT OR GOOD DOUBLE */
+
+const priority=t=>{
+
+const r=rem-t.value;
+
+return (findCheckout(r,3)?1000:0)
+
++(r===40?200:r===32?160:r===50?100:0)
+
++t.value;
+
+};
+
+options.sort(
+
+(a,b)=>priority(b)-priority(a)
+
+);
+
+return options[0]?.label||"S1";
+
+}
+
+/* ========================================
+COMPUTER ACCURACY SYSTEM
+
+SINGLE = SINGLE %
+
+DOUBLE = DOUBLE %
+
+OUTER BULL = DOUBLE %
+
+TREBLE = TREBLE %
+
+INNER BULL = TREBLE %
+======================================== */
+
+function chance(label){
+
+if(
+
+label==="BULL"||
+
+label.startsWith("T")
+
+){
+
+return difficulty.treble;
+
+}
+
+if(
+
+label==="25"||
+
+label.startsWith("D")
+
+){
+
+return difficulty.double;
+
+}
+
+return difficulty.single;
+
+}
+
+/* ========================================
+SIMULATE COMPUTER DART
+
+IF SUCCESSFUL, HIT EXACT TARGET.
+
+IF UNSUCCESSFUL, HIT ANOTHER BED
+OR MISS THE BOARD.
+======================================== */
+
+function simulate(label){
+
+if(Math.random()*100<chance(label)){
+
+return targetPoint(label);
+
+}
+
+let candidates;
+
+/* MISSED INNER BULL */
+
+if(label==="BULL"){
+
+candidates=[
+
+"25",
+
+"25",
+
+"25",
+
+"S"+ORDER[Math.floor(Math.random()*20)],
+
+"MISS"
+
+];
+
+}
+
+/* MISSED OUTER BULL */
+
+else if(label==="25"){
+
+candidates=[
+
+"BULL",
+
+"S"+ORDER[Math.floor(Math.random()*20)],
+
+"S"+ORDER[Math.floor(Math.random()*20)],
+
+"MISS"
+
+];
+
+}
+
+/* MISSED NUMBER TARGET */
+
+else{
+
+const n=Number(label.slice(1));
+
+const i=ORDER.indexOf(n);
+
+const l=ORDER[(i+19)%20];
+
+const r=ORDER[(i+1)%20];
+
+/* MISSED DOUBLE */
+
+if(label[0]==="D"){
+
+candidates=[
+
+"S"+n,
+
+"S"+n,
+
+"MISS",
+
+"MISS",
+
+"D"+l,
+
+"D"+r,
+
+"S"+l,
+
+"S"+r
+
+];
+
+}
+
+/* MISSED TREBLE */
+
+else if(label[0]==="T"){
+
+candidates=[
+
+"S"+n,
+
+"S"+n,
+
+"S"+n,
+
+"S"+l,
+
+"S"+r,
+
+"T"+l,
+
+"T"+r,
+
+"MISS"
+
+];
+
+}
+
+/* MISSED SINGLE */
+
+else{
+
+candidates=[
+
+"S"+l,
+
+"S"+r,
+
+"T"+n,
+
+"D"+n,
+
+"S"+l,
+
+"S"+r,
+
+"MISS"
+
+];
+
+}
+
+}
+
+return targetPoint(
+
+candidates[Math.floor(Math.random()*candidates.length)]
+
+);
+
+}
+
+/* ========================================
+DRAW ORIGINAL DARTBOARD
+======================================== */
+
+function drawBoard(){
+
+svg.replaceChildren();
+
+node("circle",{
+
+cx:300,
+
+cy:300,
+
+r:293,
+
+fill:"#101417",
+
+stroke:"#444c54",
+
+"stroke-width":1.5
+
+},svg);
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18;
+
+const single=i%2?
+
+"#e9e7dd":
+
+"#171717";
+
+const multi=i%2?
+
+"#218b50":
+
+"#c72c32";
+
+const rings=[
+
+[R.doubleInner,R.outer,multi],
+
+[R.trebleOuter,R.doubleInner,single],
+
+[R.trebleInner,R.trebleOuter,multi],
+
+[R.outerBull,R.trebleInner,single]
+
+];
+
+for(const [r1,r2,fill] of rings){
+
+node("path",{
+
+d:ring(r1,r2,a-9,a+9),
+
+fill,
+
+stroke:"#aaa",
+
+"stroke-width":1
+
+},svg);
+
+}
+
+const p=polar(273,a);
+
+node("text",{
+
+x:p.x,
+
+y:p.y+7,
+
+"text-anchor":"middle",
+
+"font-size":24,
+
+"font-weight":900,
+
+fill:"#fff"
+
+},svg).textContent=n;
+
+});
+
+/* OUTER BULL */
+
+node("circle",{
+
+cx:300,
+
+cy:300,
+
+r:R.outerBull,
+
+fill:"#c72c32",
+
+stroke:"#ddd"
+
+},svg);
+
+/* INNER BULL */
+
+node("circle",{
+
+cx:300,
+
+cy:300,
+
+r:R.bull,
+
+fill:"#218b50",
+
+stroke:"#ddd"
+
+},svg);
+
+/* DART MARKERS */
+
+for(const m of state.markers){
+
+node("circle",{
+
+cx:m.x,
+
+cy:m.y,
+
+r:7,
+
+fill:"#111",
+
+stroke:"#fff",
+
+"stroke-width":1.5
+
+},svg);
+
+node("circle",{
+
+cx:m.x,
+
+cy:m.y,
+
+r:4.5,
+
+fill:COLORS[m.player]
+
+},svg);
+
+node("text",{
+
+x:m.x+8,
+
+y:m.y-8,
+
+fill:"#fff",
+
+"font-size":12,
+
+"font-weight":900,
+
+stroke:"#111",
+
+"stroke-width":2,
+
+"paint-order":"stroke"
+
+},svg).textContent=m.index;
+
+}
+
+}
+
+/* ========================================
+GAME ENGINE
+======================================== */
+
+function resetView(){
+
+zoomed=false;
+
+svg.setAttribute("viewBox",FULL);
+
+}
+
+function stopCPU(){
+
+if(cpuTimer){
+
+clearTimeout(cpuTimer);
+
+}
+
+cpuTimer=0;
+
+}
+
+/* COMPUTER AUTOMATIC THROW */
+
+function scheduleCPU(){
+
+stopCPU();
+
+if(
+
+state.turn!==1||
+
+state.winner!==null
+
+)return;
+
+cpuTimer=setTimeout(()=>{
+
+cpuTimer=0;
+
+if(
+
+state.turn!==1||
+
+state.winner!==null
+
+)return;
+
+const aim=chooseAim();
+
+record(
+
+simulate(aim),
+
+aim
+
+);
+
+},
+
+matchMedia("(prefers-reduced-motion:reduce)").matches?
+
+80:
+
+850
+
+);
+
+}
+
+/* RECORD DART */
+
+function record(q,aim=null){
+
+if(state.winner!==null)return;
+
+const p=state.turn;
+
+/* SAVE HUMAN DART FOR UNDO */
+
+if(p===0){
+
+history.push(JSON.stringify(state));
+
+}
+
+if(state.darts.length===0){
+
+state.markers=[];
+
+}
+
+const d={
+
+...scoreAt(q.x,q.y),
+
+aim
+
+};
+
+state.darts.push(d);
+
+state.thrown[p]++;
+
+state.markers.push({
+
+x:q.x,
+
+y:q.y,
+
+player:p,
+
+index:state.darts.length
+
+});
+
+const rem=state.visitStart-sumDarts();
+
+const bust=
+
+rem<0||
+
+rem===1||
+
+(rem===0&&!d.double);
+
+resetView();
+
+/* IMMEDIATE BUST DETECTION */
+
+if(bust){
+
+state.scores[p]=state.visitStart;
+
+finishVisit(true,false);
+
+}else{
+
+state.scores[p]=rem;
+
+/* WINNING DOUBLE */
+
+if(rem===0){
+
+finishVisit(false,true);
+
+}
+
+/* THREE DARTS COMPLETED */
+
+else if(state.darts.length===3){
+
+finishVisit(false,false);
+
+}
+
+else{
+
+state.message=
+
+p===1?
+
+"Computer aimed "+aim+" and hit "+d.label+".":
+
+d.label+" recorded. Throw your next dart.";
+
+}
+
+}
+
+render();
+
+scheduleCPU();
+
+}
+
+/* ========================================
+FINISH VISIT
+======================================== */
+
+function finishVisit(bust,win){
+
+const p=state.turn;
+
+const scored=bust?0:sumDarts();
+
+const raw=sumDarts();
+
+state.points[p]+=scored;
+
+state.last={
+
+player:p,
+
+darts:[...state.darts],
+
+total:scored,
+
+raw,
+
+bust
+
+};
+
+state.darts=[];
+
+/* LEG WINNER */
+
+if(win){
+
+state.winner=p;
+
+state.legs[p]++;
+
+state.message=name(p)+" wins the leg!";
+
+return;
+
+}
+
+/* SWITCH PLAYER */
+
+state.turn=1-p;
+
+state.visitStart=state.scores[state.turn];
+
+state.message=
+
+(bust?
+
+name(p)+" BUST — score restored.":
+
+name(p)+" scored "+scored+".")
+
++" "+name(state.turn)+" to throw.";
+
+}
+
+/* ========================================
+UNDO LAST HUMAN DART
+
+ALSO UNDO ANY COMPUTER VISIT
+THAT FOLLOWED THAT DART
+======================================== */
+
+function undo(){
+
+if(zoomed){
+
+resetView();
+
+render();
+
+return;
+
+}
+
+if(!history.length)return;
+
+stopCPU();
+
+state=JSON.parse(history.pop());
+
+resetView();
+
+state.message="Last dart undone. Your turn.";
+
+render();
+
+}
+
+/* NEXT LEG */
+
+function startLeg(){
+
+if(state.winner===null)return;
+
+stopCPU();
+
+const legs=state.legs.slice();
+
+const leg=state.leg+1;
+
+const starter=1-state.starter;
+
+state=fresh();
+
+state.legs=legs;
+
+state.leg=leg;
+
+state.starter=starter;
+
+state.turn=starter;
+
+state.message=name(starter)+" starts the new leg.";
+
+history=[];
+
+resetView();
+
+render();
+
+scheduleCPU();
+
+}
+
+/* NEW GAME */
+
+function newGame(){
+
+stopCPU();
+
+state=fresh();
+
+history=[];
+
+resetView();
+
+render();
+
+}
+
+/* ========================================
+UPDATE GAME INTERFACE
+======================================== */
+
+function render(){
+
+const over=state.winner!==null;
+
+const p=state.turn;
+
+document.documentElement.style.setProperty(
+
+"--active",
+
+COLORS[over?state.winner:p]
+
+);
+
+$("legLabel").textContent=
+
+"LEG "+state.leg;
+
+$("nameButton").textContent=
+
+playerName+" ✎";
+
+for(let i=0;i<2;i++){
+
+$("score"+i).textContent=state.scores[i];
+
+$("legs"+i).textContent=
+
+state.legs[i]+" LEGS";
+
+$("avg"+i).textContent=
+
+(state.thrown[i]?
+
+3*(state.points[i]+(!over&&p===i?sumDarts():0))/state.thrown[i]:
+
+0
+
+).toFixed(2)+" AVG";
+
+$("player"+i).classList.toggle(
+
+"active",
+
+!over&&p===i
+
+);
+
+$("player"+i).classList.toggle(
+
+"winner",
+
+state.winner===i
+
+);
+
+}
+
+/* CURRENT PLAYER */
+
+$("turnTitle").textContent=
+
+over?
+
+name(state.winner)+" WINS!":
+
+p===0?
+
+playerName+" — YOUR TURN":
+
+"COMPUTER — THROWING";
+
+$("visitTotal").textContent=
+
+over?state.last.total:sumDarts();
+
+$("dartCount").textContent=
+
+over?
+
+"LEG COMPLETE":
+
+"DART "+(state.darts.length+1)+" OF 3";
+
+/* PROGRESSIVE CHECKOUT SUGGESTIONS */
+
+const route=!over?
+
+findCheckout(
+
+state.scores[p],
+
+3-state.darts.length
+
+):
+
+null;
+
+$("routeLabel").textContent=
+
+p===1&&!over?
+
+"COMPUTER AIM":
+
+"CHECKOUT";
+
+$("route").textContent=
+
+over?
+
+"—":
+
+p===1?
+
+chooseAim():
+
+route?
+
+route.join(" · "):
+
+"NO OUT";
+
+$("routeNote").textContent=
+
+over?
+
+"":
+
+p===1?
+
+"Automatic throw":
+
+route?
+
+"Double out":
+
+"Score or set up a finish";
+
+/* DISPLAY CURRENT OR PREVIOUS VISIT */
+
+const previous=
+
+state.darts.length===0&&state.last;
+
+const shown=previous?
+
+previous.darts:
+
+state.darts;
+
+$("dartCaption").textContent=
+
+previous?
+
+name(previous.player)+
+
+" — LAST VISIT · "+
+
+(previous.bust?
+
+"BUST ("+previous.raw+")":
+
+previous.total):
+
+"CURRENT VISIT";
+
+$("darts").replaceChildren();
+
+for(let i=0;i<3;i++){
+
+const d=shown[i];
+
+const slot=make(
+
+"div",
+
+"dart"+
+
+(!d&&!previous&&!over&&i===shown.length?
+
+" next":"")
+
+);
+
+slot.append(
+
+make("strong","",d?d.label:"—"),
+
+make(
+
+"small",
+
+"",
+
+d?
+
+(d.aim?"AIM "+d.aim+" · ":"")+
+
+d.value+" PTS":
+
+(!previous&&p===0?
+
+route?.[i-state.darts.length]:
+
+null
+
+)||"DART "+(i+1)
+
+)
+
+);
+
+$("darts").append(slot);
+
+}
+
+/* COMPUTER DIFFICULTY DISPLAY */
+
+$("message").textContent=state.message;
+
+$("singleDisplay").textContent=
+
+difficulty.single+"%";
+
+$("doubleDisplay").textContent=
+
+difficulty.double+"%";
+
+$("trebleDisplay").textContent=
+
+difficulty.treble+"%";
+
+/* CONTROL BUTTONS */
+
+$("boardWrap").classList.toggle(
+
+"zoomed",
+
+zoomed
+
+);
+
+$("back").hidden=!zoomed;
+
+$("miss").disabled=over||p===1;
+
+$("undo").disabled=!history.length&&!zoomed;
+
+$("newLeg").disabled=!over;
+
+$("settings").disabled=!over&&p===1;
+
+$("boardStatus").textContent=
+
+over?
+
+"GAME OVER":
+
+p===1?
+
+"COMPUTER THROWING":
+
+zoomed?
+
+"SELECT EXACT DART":
+
+"YOUR TURN";
+
+$("instruction").textContent=
+
+over?
+
+"Start a new leg, new game or undo.":
+
+p===1?
+
+"Wait for the computer to finish.":
+
+zoomed?
+
+"Select the exact scoring area.":
+
+"Tap the board to magnify a scoring area.";
+
+drawBoard();
+
+scheduleFullscreenFit();
+
+}
+
+/* ========================================
+ORIGINAL TWO-TAP MAGNIFICATION
+======================================== */
+
+function pointer(e){
+
+if(
+
+state.winner!==null||
+
+state.turn!==0||
+
+!e.isPrimary||
+
+e.button!==0
+
+)return;
+
+e.preventDefault();
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return;
+
+const pt=svg.createSVGPoint();
+
+pt.x=e.clientX;
+
+pt.y=e.clientY;
+
+const q=pt.matrixTransform(
+
+matrix.inverse()
+
+);
+
+const v=svg.viewBox.baseVal;
+
+/* IGNORE TOUCHES OUTSIDE SVG */
+
+if(
+
+q.x<v.x||
+
+q.y<v.y||
+
+q.x>v.x+v.width||
+
+q.y>v.y+v.height
+
+)return;
+
+/* FIRST TOUCH MAGNIFIES */
+
+if(!zoomed){
+
+const size=190;
+
+const x=Math.max(
+
+0,
+
+Math.min(600-size,q.x-size/2)
+
+);
+
+const y=Math.max(
+
+0,
+
+Math.min(600-size,q.y-size/2)
+
+);
+
+zoomed=true;
+
+svg.setAttribute(
+
+"viewBox",
+
+x+" "+y+" "+size+" "+size
+
+);
+
+render();
+
+}
+
+/* SECOND TOUCH RECORDS THE DART */
+
+else{
+
+record(q);
+
+}
+
+}
+
+/* ========================================
+FULL SCREEN SYSTEM
+
+AUTOMATIC SCREEN FITTING
+
+PRESERVE DARTBOARD GEOMETRY
+======================================== */
+
+let fitMode=false;
+
+let nativeWasActive=false;
+
+let fullscreenBusy=false;
+
+let fitFrame=0;
+
+const root=document.documentElement;
+
+const main=document.querySelector("main");
+
+const panels=[
+
+...main.querySelectorAll(
+
+".scores-panel,.turn-panel,.difficulty-panel,.controls-panel"
+
+)
+
+];
+
+const stage=$("boardStage");
+
+/* CALCULATE AVAILABLE SCREEN SPACE */
+
+function scheduleFullscreenFit(){
+
+if(!fitMode||fitFrame)return;
+
+fitFrame=requestAnimationFrame(()=>{
+
+fitFrame=0;
+
+if(!fitMode)return;
+
+const vv=window.visualViewport;
+
+root.style.setProperty(
+
+"--fit-height",
+
+Math.max(
+
+1,
+
+Math.floor(
+
+vv?
+
+Math.min(window.innerHeight,vv.height):
+
+window.innerHeight
+
+)
+
+)+"px"
+
+);
+
+/* RESET PANEL SCALE FOR MEASURING */
+
+root.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
+
+const s=getComputedStyle(main);
+
+const usable=Math.max(
+
+1,
+
+main.clientHeight
+
+-(parseFloat(s.paddingTop)||0)
+
+-(parseFloat(s.paddingBottom)||0)
+
+-(parseFloat(s.rowGap)||0)*4
+
+-2
+
+);
+
+/* DETECT DESKTOP AND LANDSCAPE */
+
+const landscape=matchMedia(
+
+"(min-width:850px),(min-width:540px) and (orientation:landscape)"
+
+).matches;
+
+/* RESERVE ROOM FOR DARTBOARD */
+
+const available=Math.max(
+
+1,
+
+usable-(landscape?
+
+0:
+
+Math.min(360,usable*.55))
+
+);
+
+let scale=1;
+
+for(let i=0;i<5;i++){
+
+const required=panels.reduce(
+
+(a,p)=>a+p.getBoundingClientRect().height,
+
+0
+
+);
+
+if(required<=available+.5)break;
+
+scale*=available/required*.99;
+
+root.style.setProperty(
+
+"--fit-panel-scale",
+
+String(scale)
+
+);
+
+}
+
+/* EXACTLY SQUARE DARTBOARD */
+
+root.style.setProperty(
+
+"--fit-board-size",
+
+Math.max(
+
+1,
+
+Math.floor(
+
+Math.min(
+
+stage.clientWidth,
+
+stage.clientHeight
+
+)
+
+)
+
+)+"px"
+
+);
+
+});
+
+}
+
+/* NATIVE FULL SCREEN DETECTION */
+
+function nativeFullscreen(){
+
+return document.fullscreenElement||
+
+document.webkitFullscreenElement||
+
+null;
+
+}
+
+/* ENABLE FITTED MODE */
+
+function setFitMode(enabled){
+
+fitMode=enabled;
+
+root.classList.toggle(
+
+"fit-screen",
+
+enabled
+
+);
+
+$("fullscreenButton").textContent=
+
+enabled?
+
+"⛶ EXIT FULL SCREEN":
+
+"⛶ FULL SCREEN";
+
+$("fullscreenButton").setAttribute(
+
+"aria-pressed",
+
+String(enabled)
+
+);
+
+if(enabled){
+
+window.scrollTo(0,0);
+
+scheduleFullscreenFit();
+
+}else{
+
+if(fitFrame){
+
+cancelAnimationFrame(fitFrame);
+
+}
+
+fitFrame=0;
+
+for(const k of [
+
+"--fit-height",
+
+"--fit-panel-scale",
+
+"--fit-board-size"
+
+]){
+
+root.style.removeProperty(k);
+
+}
+
+}
+
+}
+
+/* BROWSER FULL SCREEN CHANGE */
+
+function fullscreenChanged(){
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+setFitMode(true);
+
+}else if(nativeWasActive){
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+}
+
+}
+
+/* FULL SCREEN BUTTON */
+
+async function toggleFullscreen(){
+
+if(fullscreenBusy)return;
+
+fullscreenBusy=true;
+
+try{
+
+/* EXIT FULL SCREEN */
+
+if(fitMode||nativeFullscreen()){
+
+if(nativeFullscreen()){
+
+const exit=
+
+document.exitFullscreen||
+
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+
+await exit.call(document);
+
+}catch(e){
+
+return;
+
+}
+
+}
+
+}
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+return;
+
+}
+
+/* ACTIVATE FITTED LAYOUT */
+
+setFitMode(true);
+
+/* REQUEST NATIVE FULL SCREEN */
+
+const request=
+
+root.requestFullscreen||
+
+root.webkitRequestFullscreen;
+
+if(request){
+
+try{
+
+await request.call(root);
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+}
+
+}catch(e){
+
+/* KEEP FITTED MODE ON UNSUPPORTED BROWSERS */
+
+}
+
+}
+
+}finally{
+
+fullscreenBusy=false;
+
+}
+
+}
+
+/* FULL SCREEN EVENT HANDLERS */
+
+$("fullscreenButton").onclick=toggleFullscreen;
+
+document.addEventListener(
+
+"fullscreenchange",
+
+fullscreenChanged
+
+);
+
+document.addEventListener(
+
+"webkitfullscreenchange",
+
+fullscreenChanged
+
+);
+
+window.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+if(window.visualViewport){
+
+window.visualViewport.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+}
+
+/* ========================================
+GAME EVENT HANDLERS
+======================================== */
+
+svg.addEventListener(
+
+"pointerdown",
+
+pointer,
+
+{passive:false}
+
+);
+
+$("back").onclick=()=>{
+
+resetView();
+
+render();
+
+};
+
+$("miss").onclick=()=>{
+
+if(state.turn===0){
+
+record({
+
+x:300,
+
+y:32
+
+});
+
+}
+
+};
+
+$("undo").onclick=undo;
+
+$("newLeg").onclick=startLeg;
+
+/* NEW GAME */
+
+$("newGame").onclick=()=>
+
+$("newDialog").showModal();
+
+$("cancelNew").onclick=()=>
+
+$("newDialog").close();
+
+$("confirmNew").onclick=()=>{
+
+$("newDialog").close();
+
+newGame();
+
+};
+
+/* GAME RULES */
+
+$("rules").onclick=()=>
+
+$("rulesDialog").showModal();
+
+$("closeRules").onclick=()=>
+
+$("rulesDialog").close();
+
+/* COMPUTER DIFFICULTY SETTINGS */
+
+$("settings").onclick=()=>{
+
+$("singleInput").value=difficulty.single;
+
+$("doubleInput").value=difficulty.double;
+
+$("trebleInput").value=difficulty.treble;
+
+$("settingsDialog").showModal();
+
+};
+
+$("cancelSettings").onclick=()=>
+
+$("settingsDialog").close();
+
+$("settingsForm").onsubmit=e=>{
+
+e.preventDefault();
+
+const values=[
+
+"single",
+
+"double",
+
+"treble"
+
+].map(k=>Number($(k+"Input").value));
+
+if(values.some(
+
+n=>!Number.isInteger(n)||n<0||n>100
+
+))return;
+
+difficulty={
+
+single:values[0],
+
+double:values[1],
+
+treble:values[2]
+
+};
+
+$("settingsDialog").close();
+
+render();
+
+};
+
+/* EDIT PLAYER NAME */
+
+$("nameButton").onclick=()=>{
+
+$("nameInput").value=playerName;
+
+$("nameDialog").showModal();
+
+$("nameInput").select();
+
+};
+
+$("cancelName").onclick=()=>
+
+$("nameDialog").close();
+
+$("nameForm").onsubmit=e=>{
+
+e.preventDefault();
+
+const n=$("nameInput").value.trim();
+
+if(!n)return;
+
+playerName=n;
+
+$("nameDialog").close();
+
+render();
+
+};
+
+/* ESCAPE CANCELS MAGNIFICATION */
+
+document.addEventListener("keydown",e=>{
+
+if(
+
+e.key==="Escape"&&
+
+zoomed&&
+
+!document.querySelector("dialog[open]")
+
+){
+
+resetView();
+
+render();
+
+}
+
+});
+
+/* INITIALISE GAME */
+
+render();
+
+</script>
+
+</body>
+</html>
