@@ -16,6 +16,7 @@
 <link rel="apple-touch-icon" href="/app-icon.svg">
 
 <style>
+
 :root{
 color-scheme:dark;
 --bg:#101419;
@@ -42,11 +43,24 @@ font-family:Arial,Helvetica,sans-serif;
 -webkit-tap-highlight-color:transparent
 }
 
-button,input,a{touch-action:manipulation;font:inherit}
-button{cursor:pointer;color:inherit}
-button:disabled{opacity:.4;cursor:not-allowed}
+button,input,a{
+touch-action:manipulation;
+font:inherit
+}
 
-button:focus-visible,a:focus-visible,input:focus-visible{
+button{
+cursor:pointer;
+color:inherit
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
 outline:3px solid var(--accent);
 outline-offset:2px
 }
@@ -93,7 +107,15 @@ font-weight:900;
 letter-spacing:.3px
 }
 
-.home{
+.header-actions{
+display:flex;
+align-items:center;
+gap:5px;
+flex:none
+}
+
+.home,
+.fullscreen-button{
 border:1px solid var(--line);
 border-radius:8px;
 padding:8px 10px;
@@ -102,7 +124,14 @@ text-decoration:none;
 color:var(--text);
 font-size:11px;
 font-weight:900;
-white-space:nowrap
+white-space:nowrap;
+line-height:1.2
+}
+
+.fullscreen-button:hover,
+.fullscreen-button[aria-pressed="true"]{
+border-color:var(--accent);
+color:var(--accent)
 }
 
 main{
@@ -255,17 +284,24 @@ font-size:28px;
 font-weight:900;
 color:var(--accent);
 margin-top:2px;
-line-height:1.05
+line-height:1.05;
+overflow-wrap:anywhere
 }
 
-.target:nth-child(2) strong{color:var(--text)}
-.target:nth-child(3) strong{color:var(--active)}
+.target:nth-child(2) strong{
+color:var(--text)
+}
+
+.target:nth-child(3) strong{
+color:var(--active)
+}
 
 .dart-caption{
 font-size:9px;
 font-weight:800;
 color:var(--muted);
-margin:6px 0 3px
+margin:6px 0 3px;
+overflow-wrap:anywhere
 }
 
 .dart-slots{
@@ -288,9 +324,19 @@ text-align:center;
 min-height:43px
 }
 
-.dart-slot.next{border-color:var(--active)}
-.dart-slot strong{font-size:15px}
-.dart-slot span{font-size:9px;color:var(--muted)}
+.dart-slot.next{
+border-color:var(--active)
+}
+
+.dart-slot strong{
+font-size:15px;
+overflow-wrap:anywhere
+}
+
+.dart-slot span{
+font-size:9px;
+color:var(--muted)
+}
 
 .game-message{
 font-size:12px;
@@ -304,12 +350,17 @@ overflow-wrap:anywhere
 font-size:11px;
 font-weight:900;
 color:var(--accent);
-margin-top:4px
+margin-top:4px;
+overflow-wrap:anywhere
 }
 
-.checkout.bust{color:var(--red)}
+.checkout.bust{
+color:var(--red)
+}
 
-.ticket{padding:5px}
+.ticket{
+padding:5px
+}
 
 .ticket-title{
 font-size:10px;
@@ -361,6 +412,12 @@ padding:4px;
 overflow:hidden
 }
 
+.board-stage{
+width:100%;
+min-width:0;
+min-height:0
+}
+
 .board-wrap{
 width:100%;
 aspect-ratio:1;
@@ -374,7 +431,9 @@ border-radius:8px;
 touch-action:none
 }
 
-.board-wrap.zoomed{border-color:var(--active)}
+.board-wrap.zoomed{
+border-color:var(--active)
+}
 
 #board{
 display:block;
@@ -397,7 +456,8 @@ margin-top:4px
 font-size:10px;
 line-height:1.25;
 color:var(--muted);
-flex:1
+flex:1;
+overflow-wrap:anywhere
 }
 
 .controls{
@@ -427,7 +487,9 @@ border-color:var(--accent);
 color:#141a13
 }
 
-.btn[hidden]{display:none}
+.btn[hidden]{
+display:none
+}
 
 footer{
 text-align:center;
@@ -470,7 +532,9 @@ padding-left:20px;
 margin:0
 }
 
-dialog li{margin-bottom:6px}
+dialog li{
+margin-bottom:6px
+}
 
 .actions{
 display:flex;
@@ -492,7 +556,9 @@ border-radius:8px;
 padding:11px
 }
 
-/* DESKTOP FULL SCREEN */
+/* ========================================
+NORMAL DESKTOP LAYOUT
+======================================== */
 
 @media(min-width:850px) and (min-height:560px){
 
@@ -516,6 +582,10 @@ display:grid;
 grid-template-rows:minmax(0,1fr) auto
 }
 
+.board-stage{
+height:100%
+}
+
 .board-wrap{
 height:100%;
 aspect-ratio:auto
@@ -536,18 +606,38 @@ header{padding:5px 12px}
 
 }
 
-/* MOBILE */
+/* ========================================
+NORMAL MOBILE LAYOUT
+======================================== */
 
 @media(max-width:849px){
 
-header{padding:5px 8px}
+header{
+padding:5px 8px
+}
 
-.brand img{width:30px;height:30px}
-.brand{gap:6px}
+.brand img{
+width:30px;
+height:30px
+}
 
-.home{
-font-size:10px;
-padding:7px
+.brand{
+gap:6px
+}
+
+h1{
+font-size:clamp(15px,4vw,26px)
+}
+
+.brand small{
+font-size:8px;
+letter-spacing:1px
+}
+
+.home,
+.fullscreen-button{
+font-size:9px;
+padding:6px
 }
 
 main{
@@ -600,6 +690,326 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 }
 
+@media(max-width:370px){
+
+.brand img{
+width:24px;
+height:24px
+}
+
+.brand{gap:4px}
+
+.header-actions{gap:3px}
+
+.home,.fullscreen-button{
+padding:5px 3px;
+font-size:8px
+}
+
+}
+
+/* ========================================
+FULL SCREEN SYSTEM
+
+AUTOMATICALLY FIT THE ENTIRE GAME
+
+DARTBOARD REMAINS PERFECTLY SQUARE
+======================================== */
+
+html.fit-screen{
+overflow:hidden
+}
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+height:var(--fit-height,100dvh);
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+padding:
+env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+html.fit-screen header{
+padding:4px 8px;
+min-height:0
+}
+
+html.fit-screen footer{
+display:none
+}
+
+html.fit-screen main{
+width:100%;
+max-width:none;
+height:100%;
+min-height:0;
+min-width:0;
+margin:0;
+padding:4px;
+gap:4px;
+display:grid;
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"players"
+"turn"
+"board"
+"tickets"
+"controls";
+grid-template-rows:
+max-content
+max-content
+minmax(0,1fr)
+max-content
+max-content;
+align-items:start;
+align-content:stretch;
+overflow:hidden
+}
+
+/* AUTO-FIT ALL SIDE PANELS */
+
+html.fit-screen .players-panel,
+html.fit-screen .turn-panel,
+html.fit-screen .tickets-panel,
+html.fit-screen .controls-panel{
+min-width:0;
+align-self:start;
+zoom:var(--fit-panel-scale,1)
+}
+
+/* MAXIMUM DARTBOARD SPACE */
+
+html.fit-screen .board-panel{
+align-self:stretch;
+display:grid;
+grid-template-rows:minmax(0,1fr) auto;
+width:100%;
+height:100%;
+min-width:0;
+min-height:0;
+max-height:100%;
+contain:size;
+padding:3px;
+overflow:hidden
+}
+
+html.fit-screen .board-stage{
+display:grid;
+place-items:center;
+width:100%;
+height:100%;
+min-width:0;
+min-height:0;
+contain:size
+}
+
+html.fit-screen .board-wrap{
+width:var(--fit-board-size,100%);
+height:var(--fit-board-size,100%);
+max-width:100%;
+max-height:100%;
+min-width:0;
+min-height:0;
+aspect-ratio:1
+}
+
+html.fit-screen .board-bottom{
+margin-top:3px
+}
+
+html.fit-screen .board-bottom .btn{
+min-height:32px;
+padding:4px 6px
+}
+
+/* DESKTOP AND LANDSCAPE FULL SCREEN */
+
+@media(min-width:850px),
+(min-width:540px) and (orientation:landscape){
+
+html.fit-screen main{
+grid-template-columns:
+minmax(0,1fr)
+clamp(245px,33vw,420px);
+
+grid-template-areas:
+"board players"
+"board turn"
+"board tickets"
+"board controls"
+"board .";
+
+grid-template-rows:
+max-content
+max-content
+max-content
+max-content
+minmax(0,1fr)
+}
+
+}
+
+/* COMPACT PORTRAIT AND SHORT SCREENS */
+
+@media(max-width:849px),
+(max-height:700px){
+
+html.fit-screen .panel{
+padding:4px
+}
+
+html.fit-screen .board-panel{
+padding:2px
+}
+
+html.fit-screen .player{
+padding:3px 5px
+}
+
+html.fit-screen .remaining{
+font-size:25px
+}
+
+html.fit-screen .visit{
+font-size:9px;
+margin-top:2px
+}
+
+html.fit-screen .progress{
+height:3px;
+margin-top:2px
+}
+
+html.fit-screen .turn-heading{
+font-size:12px;
+margin-bottom:3px
+}
+
+html.fit-screen .target{
+padding:3px 4px
+}
+
+html.fit-screen .target span{
+font-size:8px
+}
+
+html.fit-screen .target strong{
+font-size:20px
+}
+
+html.fit-screen .dart-caption{
+font-size:8px;
+margin:3px 0 2px
+}
+
+html.fit-screen .dart-slot{
+min-height:28px;
+padding:2px;
+gap:1px
+}
+
+html.fit-screen .dart-slot strong{
+font-size:12px
+}
+
+html.fit-screen .dart-slot span{
+font-size:8px
+}
+
+html.fit-screen .game-message{
+font-size:10px;
+margin-top:3px;
+line-height:1.25
+}
+
+html.fit-screen .checkout{
+font-size:10px;
+margin-top:2px
+}
+
+html.fit-screen .ticket{
+padding:3px
+}
+
+html.fit-screen .ticket-title{
+font-size:9px;
+margin-bottom:2px
+}
+
+html.fit-screen .ticket-grid{
+gap:2px
+}
+
+html.fit-screen .ticket-number{
+font-size:11px;
+padding:2px 0
+}
+
+html.fit-screen .controls .btn{
+min-height:32px;
+font-size:10px;
+padding:4px
+}
+
+}
+
+/* EXTRA COMPACT LANDSCAPE */
+
+@media(max-height:420px){
+
+html.fit-screen header{
+padding:3px 6px
+}
+
+html.fit-screen .brand img{
+width:24px;
+height:24px
+}
+
+html.fit-screen h1{
+font-size:16px
+}
+
+html.fit-screen .brand small{
+font-size:8px
+}
+
+html.fit-screen .home,
+html.fit-screen .fullscreen-button{
+font-size:9px;
+padding:4px
+}
+
+html.fit-screen .remaining{
+font-size:20px
+}
+
+html.fit-screen .target strong{
+font-size:18px
+}
+
+html.fit-screen .controls .btn{
+min-height:27px
+}
+
+}
+
+/* OLDER BROWSER FALLBACK */
+
+@supports not (zoom:1){
+
+html.fit-screen main{
+overflow:auto
+}
+
+}
+
 @media(prefers-reduced-motion:reduce){
 
 *{transition:none!important}
@@ -615,16 +1025,41 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <div class="brand">
 
-<img src="images/darts-logo.webp" alt="Darts Academy" onerror="this.hidden=true">
+<img
+src="/images/darts-logo.webp"
+alt="Darts Academy"
+onerror="this.hidden=true">
 
 <div>
+
 <small>DARTS ACADEMY</small>
+
 <h1>BINGO DARTS</h1>
-</div>
 
 </div>
 
-<a class="home" href="https://darts-academy.com">⌂ HOME</a>
+</div>
+
+<div class="header-actions">
+
+<button
+class="fullscreen-button"
+id="fullscreenButton"
+type="button"
+aria-pressed="false"
+title="Fit the game to your screen">
+
+⛶ FULL SCREEN
+
+</button>
+
+<a class="home" href="https://darts-academy.com">
+
+⌂ HOME
+
+</a>
+
+</div>
 
 </header>
 
@@ -636,13 +1071,23 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <div class="scores">
 
-<button class="player" id="playerBox0" type="button" aria-label="Edit player 1 name">
+<button
+class="player"
+id="playerBox0"
+type="button"
+aria-label="Edit player 1 name">
 
-<span class="player-name" id="playerName0">PLAYER 1</span>
+<span class="player-name" id="playerName0">
+PLAYER 1
+</span>
 
-<strong class="remaining" id="score0">0/20</strong>
+<strong class="remaining" id="score0">
+0/20
+</strong>
 
-<span class="visit" id="visit0">20 numbers left</span>
+<span class="visit" id="visit0">
+20 numbers left
+</span>
 
 <span class="progress">
 <i id="progress0"></i>
@@ -650,13 +1095,23 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 </button>
 
-<button class="player two" id="playerBox1" type="button" aria-label="Edit player 2 name">
+<button
+class="player two"
+id="playerBox1"
+type="button"
+aria-label="Edit player 2 name">
 
-<span class="player-name" id="playerName1">PLAYER 2</span>
+<span class="player-name" id="playerName1">
+PLAYER 2
+</span>
 
-<strong class="remaining" id="score1">0/20</strong>
+<strong class="remaining" id="score1">
+0/20
+</strong>
 
-<span class="visit" id="visit1">20 numbers left</span>
+<span class="visit" id="visit1">
+20 numbers left
+</span>
 
 <span class="progress">
 <i id="progress1"></i>
@@ -677,27 +1132,43 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 <div class="targets">
 
 <div class="target">
+
 <span>CALLED NUMBER</span>
+
 <strong id="calledNumber">—</strong>
+
 </div>
 
 <div class="target">
+
 <span>VISIT TOTAL</span>
+
 <strong id="visitTotal">0</strong>
+
 </div>
 
 <div class="target">
+
 <span>STILL NEEDED</span>
+
 <strong id="needed">—</strong>
-</div>
 
 </div>
 
-<div class="dart-caption" id="dartCaption">CURRENT VISIT</div>
+</div>
+
+<div class="dart-caption" id="dartCaption">
+CURRENT VISIT
+</div>
 
 <div class="dart-slots" id="dartSlots"></div>
 
-<p class="game-message" id="message" role="status" aria-live="polite"></p>
+<p
+class="game-message"
+id="message"
+role="status"
+aria-live="polite">
+</p>
 
 <div class="checkout" id="checkout"></div>
 
@@ -711,7 +1182,9 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <div class="ticket">
 
-<h2 class="ticket-title" id="ticketTitle0">PLAYER 1</h2>
+<h2 class="ticket-title" id="ticketTitle0">
+PLAYER 1
+</h2>
 
 <div class="ticket-grid" id="ticket0"></div>
 
@@ -719,7 +1192,9 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <div class="ticket two">
 
-<h2 class="ticket-title" id="ticketTitle1">PLAYER 2</h2>
+<h2 class="ticket-title" id="ticketTitle1">
+PLAYER 2
+</h2>
 
 <div class="ticket-grid" id="ticket1"></div>
 
@@ -733,9 +1208,12 @@ padding-bottom:calc(4px + env(safe-area-inset-bottom))
 
 <section class="panel board-panel" aria-label="Dartboard">
 
+<div class="board-stage" id="boardStage">
+
 <div class="board-wrap" id="boardWrap">
 
-<svg id="board"
+<svg
+id="board"
 viewBox="0 0 600 600"
 preserveAspectRatio="xMidYMid meet"
 aria-label="Interactive dartboard">
@@ -743,15 +1221,23 @@ aria-label="Interactive dartboard">
 
 </div>
 
+</div>
+
 <div class="board-bottom">
 
 <div class="board-instruction" id="boardInstruction">
+
 Tap the board to magnify a scoring area.
+
 </div>
 
-<button class="btn" id="back" type="button" hidden>BACK</button>
+<button class="btn" id="back" type="button" hidden>
+BACK
+</button>
 
-<button class="btn" id="miss" type="button">MISS</button>
+<button class="btn" id="miss" type="button">
+MISS
+</button>
 
 </div>
 
@@ -763,11 +1249,17 @@ Tap the board to magnify a scoring area.
 
 <div class="controls">
 
-<button class="btn" id="undo" type="button">↶ UNDO</button>
+<button class="btn" id="undo" type="button">
+↶ UNDO
+</button>
 
-<button class="btn primary" id="newGame" type="button">NEW GAME</button>
+<button class="btn primary" id="newGame" type="button">
+NEW GAME
+</button>
 
-<button class="btn" id="rules" type="button">GAME RULES</button>
+<button class="btn" id="rules" type="button">
+GAME RULES
+</button>
 
 </div>
 
@@ -775,7 +1267,11 @@ Tap the board to magnify a scoring area.
 
 </main>
 
-<footer>Three darts · Exact total · Complete your ticket</footer>
+<footer>
+
+Three darts · Exact total · Complete your ticket
+
+</footer>
 
 <!-- NEW GAME POPUP -->
 
@@ -783,13 +1279,20 @@ Tap the board to magnify a scoring area.
 
 <h2>Start a new game?</h2>
 
-<p>Two different random bingo tickets will be generated. Your current game will be reset.</p>
+<p>
+Two different random bingo tickets will be generated.
+Your current game will be reset.
+</p>
 
 <div class="actions">
 
-<button class="btn" id="cancelNew" type="button">CANCEL</button>
+<button class="btn" id="cancelNew" type="button">
+CANCEL
+</button>
 
-<button class="btn primary" id="confirmNew" type="button">START GAME</button>
+<button class="btn primary" id="confirmNew" type="button">
+START GAME
+</button>
 
 </div>
 
@@ -803,23 +1306,37 @@ Tap the board to magnify a scoring area.
 
 <ol>
 
-<li>Each player receives a different ticket of 20 random numbers between 3 and 100, with their own random call sequence.</li>
+<li>
+Each player receives a different ticket of 20 random numbers between 3 and 100, with their own random call sequence.
+</li>
 
-<li>Each player throws exactly three darts per turn to make their own called number.</li>
+<li>
+Each player throws exactly three darts per turn to make their own called number.
+</li>
 
-<li>All three darts must hit a scoring area. A miss or scoring over the target is a bust, but all three darts must still be thrown.</li>
+<li>
+All three darts must hit a scoring area. A miss or scoring over the target is a bust, but all three darts must still be thrown.
+</li>
 
-<li>Singles, doubles and trebles score normally. Outer bull scores 25 and inner bull scores 50.</li>
+<li>
+Singles, doubles and trebles score normally. Outer bull scores 25 and inner bull scores 50.
+</li>
 
-<li>The total must equal the called number after exactly three darts. If successful, that number is completed; otherwise the same number remains for your next turn.</li>
+<li>
+The total must equal the called number after exactly three darts. If successful, that number is completed; otherwise the same number remains for your next turn.
+</li>
 
-<li>Players alternate turns. The first player to complete all 20 numbers wins.</li>
+<li>
+Players alternate turns. The first player to complete all 20 numbers wins.
+</li>
 
 </ol>
 
 <div class="actions">
 
-<button class="btn primary" id="closeRules" type="button">CLOSE RULES</button>
+<button class="btn primary" id="closeRules" type="button">
+CLOSE RULES
+</button>
 
 </div>
 
@@ -833,7 +1350,8 @@ Tap the board to magnify a scoring area.
 
 <h2>Edit player name</h2>
 
-<input id="nameInput"
+<input
+id="nameInput"
 maxlength="24"
 required
 autocomplete="off"
@@ -841,9 +1359,13 @@ aria-label="Player name">
 
 <div class="actions">
 
-<button class="btn" id="cancelName" type="button">CANCEL</button>
+<button class="btn" id="cancelName" type="button">
+CANCEL
+</button>
 
-<button class="btn primary" type="submit">SAVE NAME</button>
+<button class="btn primary" type="submit">
+SAVE NAME
+</button>
 
 </div>
 
@@ -852,6 +1374,7 @@ aria-label="Player name">
 </dialog>
 
 <script>
+
 "use strict";
 
 const $=id=>document.getElementById(id);
@@ -865,13 +1388,17 @@ const ORDER=[
 3,19,7,16,8,11,14,9,12,5
 ];
 
+/* ORIGINAL DARTBOARD DIMENSIONS */
+
 const R={
+
 outer:250,
 doubleInner:230,
 trebleOuter:157.35,
 trebleInner:135,
 outerBull:23.38,
 bull:9.34
+
 };
 
 const FULL_VIEW="0 0 600 600";
@@ -894,7 +1421,9 @@ let editIndex=0;
 
 let state=fresh();
 
-/* RANDOM BINGO TICKETS */
+/* ========================================
+RANDOM BINGO TICKETS
+======================================== */
 
 function shuffle(a){
 
@@ -939,7 +1468,7 @@ tickets[1]=makeTicket();
 
 }
 
-return {
+return{
 
 tickets,
 
@@ -969,13 +1498,13 @@ message:"Player 1, make your called number with exactly three darts."
 
 }
 
-/* ACTIVE PLAYER'S CALLED NUMBER */
-
 const called=()=>
 
 state.callOrders[state.player][state.callIndexes[state.player]]??null;
 
-/* SVG HELPERS */
+/* ========================================
+SVG HELPERS
+======================================== */
 
 function node(name,attrs,parent){
 
@@ -1009,7 +1538,7 @@ function polar(r,a){
 
 const t=a*Math.PI/180;
 
-return {
+return{
 
 x:300+r*Math.sin(t),
 
@@ -1041,7 +1570,9 @@ return "M"+a.x+" "+a.y+
 
 }
 
-/* DARTBOARD SCORING */
+/* ========================================
+DARTBOARD SCORING
+======================================== */
 
 function scoreAt(x,y){
 
@@ -1049,27 +1580,36 @@ const r=Math.hypot(x-300,y-300);
 
 if(r>R.outer){
 
-return {
+return{
+
 score:null,
+
 label:"MISS"
+
 };
 
 }
 
 if(r<=R.bull){
 
-return {
+return{
+
 score:50,
+
 label:"BULL"
+
 };
 
 }
 
 if(r<=R.outerBull){
 
-return {
+return{
+
 score:25,
+
 label:"25"
+
 };
 
 }
@@ -1081,11 +1621,14 @@ if(a<0)a+=360;
 const n=ORDER[Math.floor((a+9)/18)%20];
 
 const m=
+
 r>=R.doubleInner?2:
+
 r>=R.trebleInner&&r<=R.trebleOuter?3:
+
 1;
 
-return {
+return{
 
 score:n*m,
 
@@ -1095,7 +1638,9 @@ label:(m===2?"D":m===3?"T":"S")+n
 
 }
 
-/* DRAW FULL DARTBOARD */
+/* ========================================
+DRAW ORIGINAL DARTBOARD
+======================================== */
 
 function drawBoard(){
 
@@ -1152,8 +1697,6 @@ stroke:"#aaa",
 },svg);
 
 }
-
-/* NUMBER LABELS */
 
 const p=polar(273,a);
 
@@ -1243,7 +1786,9 @@ fill:COLORS[m.player]
 
 }
 
-/* DRAW BINGO TICKETS */
+/* ========================================
+DRAW BINGO TICKETS
+======================================== */
 
 function drawTickets(){
 
@@ -1257,9 +1802,7 @@ box.replaceChildren();
 
 for(const n of state.tickets[p]){
 
-const done=
-
-state.completed[p].includes(n);
+const done=state.completed[p].includes(n);
 
 const active=
 
@@ -1271,7 +1814,9 @@ n===called()&&
 
 !done;
 
-const cell=make(
+box.append(
+
+make(
 
 "div",
 
@@ -1283,17 +1828,19 @@ const cell=make(
 
 n
 
+)
+
 );
 
-box.append(cell);
-
 }
 
 }
 
 }
 
-/* UPDATE GAME INTERFACE */
+/* ========================================
+UPDATE GAME INTERFACE
+======================================== */
 
 function render(){
 
@@ -1327,7 +1874,11 @@ n+"/20";
 
 $("visit"+i).textContent=
 
-n===20?"BINGO COMPLETE":(20-n)+" numbers left";
+n===20?
+
+"BINGO COMPLETE":
+
+(20-n)+" numbers left";
 
 $("progress"+i).style.width=
 
@@ -1351,7 +1902,7 @@ state.winner===i
 
 }
 
-/* ACTIVE PLAYER AND CURRENT TARGET */
+/* CURRENT TARGET */
 
 $("turnHeading").textContent=
 
@@ -1447,7 +1998,7 @@ $("dartSlots").append(slot);
 
 }
 
-/* MESSAGES */
+/* GAME MESSAGES */
 
 $("message").textContent=state.message;
 
@@ -1507,9 +2058,15 @@ drawTickets();
 
 drawBoard();
 
+/* REFIT FULL SCREEN WHEN CONTENT CHANGES */
+
+scheduleFullscreenFit();
+
 }
 
-/* RESET DARTBOARD VIEW */
+/* ========================================
+ORIGINAL DARTBOARD MAGNIFICATION
+======================================== */
 
 function resetView(){
 
@@ -1518,8 +2075,6 @@ zoomed=false;
 svg.setAttribute("viewBox",FULL_VIEW);
 
 }
-
-/* CLEAR PREVIOUS PLAYER'S VISIT */
 
 function clearPrevious(){
 
@@ -1533,13 +2088,13 @@ state.markers=[];
 
 }
 
-/* MAGNIFY BOARD */
-
 function startZoom(q){
 
 clearPrevious();
 
 zoomed=true;
+
+/* ORIGINAL MAGNIFICATION SIZE */
 
 const size=190;
 
@@ -1571,7 +2126,9 @@ render();
 
 }
 
-/* RECORD A DART */
+/* ========================================
+RECORD DART
+======================================== */
 
 function recordDart(q){
 
@@ -1582,8 +2139,6 @@ state.winner!==null||
 state.darts.length>=3
 
 )return;
-
-/* SAVE STATE FOR UNDO */
 
 history.push(JSON.stringify(state));
 
@@ -1605,7 +2160,7 @@ player:state.player
 
 });
 
-/* A MISS IS AUTOMATIC BUST */
+/* MISS IS AUTOMATIC BUST */
 
 if(d.score===null){
 
@@ -1614,8 +2169,6 @@ state.bust=true;
 }else{
 
 state.total+=d.score;
-
-/* GOING OVER THE TARGET IS BUST */
 
 if(state.total>target){
 
@@ -1657,7 +2210,9 @@ render();
 
 }
 
-/* COMPLETE THE CURRENT TURN */
+/* ========================================
+COMPLETE TURN
+======================================== */
 
 function finishTurn(){
 
@@ -1670,8 +2225,6 @@ const success=
 !state.bust&&
 
 state.total===target;
-
-/* EXACT TOTAL AFTER THREE DARTS */
 
 if(success){
 
@@ -1697,8 +2250,6 @@ return;
 
 }
 
-/* TURN RESULT */
-
 const result=
 
 success?
@@ -1714,8 +2265,6 @@ names[p]+
 " did not reach "+target+".")+
 
 " Target remains "+target+".";
-
-/* RETAIN THE PREVIOUS VISIT */
 
 state.previous={
 
@@ -1747,7 +2296,11 @@ result+" "+names[state.player]+", your turn.";
 
 }
 
-/* TOUCH AND MOUSE INPUT */
+/* ========================================
+ACCURATE TOUCH AND MOUSE INPUT
+
+WORKS IN NORMAL AND FULL SCREEN MODES
+======================================== */
 
 function pointer(e){
 
@@ -1789,7 +2342,7 @@ q.y>v.y+v.height
 
 )return;
 
-/* FIRST TOUCH ZOOMS */
+/* FIRST TOUCH MAGNIFIES */
 
 if(!zoomed){
 
@@ -1797,7 +2350,7 @@ startZoom(q);
 
 }else{
 
-/* SECOND TOUCH SCORES */
+/* SECOND TOUCH RECORDS DART */
 
 recordDart(q);
 
@@ -1831,7 +2384,7 @@ render();
 
 }
 
-/* START NEW GAME */
+/* NEW GAME */
 
 function newGame(){
 
@@ -1867,7 +2420,449 @@ $("nameInput").select();
 
 }
 
-/* DARTBOARD EVENT */
+/* ========================================
+FULL SCREEN SYSTEM
+
+DESKTOP
+LAPTOP
+TABLET
+MOBILE
+
+AUTOMATIC SCREEN FITTING
+======================================== */
+
+let fitMode=false;
+
+let nativeWasActive=false;
+
+let fullscreenBusy=false;
+
+let fitFrame=0;
+
+const fullscreenRoot=document.documentElement;
+
+const gameMain=document.querySelector("main");
+
+const fitPanels=[
+
+...gameMain.querySelectorAll(
+
+".players-panel,.turn-panel,.tickets-panel,.controls-panel"
+
+)
+
+];
+
+const boardStage=$("boardStage");
+
+/* ========================================
+CALCULATE ACTUAL AVAILABLE SCREEN SPACE
+======================================== */
+
+function scheduleFullscreenFit(){
+
+if(!fitMode||fitFrame)return;
+
+fitFrame=requestAnimationFrame(()=>{
+
+fitFrame=0;
+
+if(!fitMode)return;
+
+/* DETECT THE ACTUAL VISIBLE VIEWPORT */
+
+const vv=window.visualViewport;
+
+const height=Math.floor(
+
+vv?
+
+Math.min(window.innerHeight,vv.height):
+
+window.innerHeight
+
+);
+
+fullscreenRoot.style.setProperty(
+
+"--fit-height",
+
+Math.max(1,height)+"px"
+
+);
+
+/* RESET PANEL SCALE BEFORE MEASURING */
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
+
+const style=getComputedStyle(gameMain);
+
+const padding=
+
+(parseFloat(style.paddingTop)||0)+
+
+(parseFloat(style.paddingBottom)||0);
+
+const gaps=
+
+(parseFloat(style.rowGap)||0)*4;
+
+const usable=Math.max(
+
+1,
+
+gameMain.clientHeight-padding-gaps-2
+
+);
+
+/* CHECK CURRENT SCREEN ORIENTATION */
+
+const landscape=matchMedia(
+
+"(min-width:850px),(min-width:540px) and (orientation:landscape)"
+
+).matches;
+
+/* RESERVE DARTBOARD SPACE ON MOBILE */
+
+const reserve=landscape?
+
+0:
+
+Math.min(340,usable*.55);
+
+const available=Math.max(
+
+1,
+
+usable-reserve
+
+);
+
+let scale=1;
+
+/* AUTOMATICALLY RESIZE SCOREBOARDS,
+BINGO TICKETS AND GAME CONTROLS */
+
+for(let i=0;i<5;i++){
+
+const required=fitPanels.reduce(
+
+(sum,p)=>sum+p.getBoundingClientRect().height,
+
+0
+
+);
+
+if(required<=available+.5)break;
+
+scale*=available/required*.99;
+
+fullscreenRoot.style.setProperty(
+
+"--fit-panel-scale",
+
+String(scale)
+
+);
+
+}
+
+/* KEEP THE DARTBOARD PERFECTLY SQUARE */
+
+/* DO NOT MODIFY THE SVG SCORING GEOMETRY */
+
+const size=Math.max(
+
+1,
+
+Math.floor(
+
+Math.min(
+
+boardStage.clientWidth,
+
+boardStage.clientHeight
+
+)
+
+)
+
+);
+
+fullscreenRoot.style.setProperty(
+
+"--fit-board-size",
+
+size+"px"
+
+);
+
+});
+
+}
+
+/* DETECT NATIVE BROWSER FULL SCREEN */
+
+function nativeFullscreen(){
+
+return document.fullscreenElement||
+
+document.webkitFullscreenElement||
+
+null;
+
+}
+
+/* ENABLE OR DISABLE FITTED LAYOUT */
+
+function setFitMode(enabled){
+
+fitMode=enabled;
+
+fullscreenRoot.classList.toggle(
+
+"fit-screen",
+
+enabled
+
+);
+
+const button=$("fullscreenButton");
+
+button.textContent=
+
+enabled?
+
+"⛶ EXIT FULL SCREEN":
+
+"⛶ FULL SCREEN";
+
+button.setAttribute(
+
+"aria-pressed",
+
+String(enabled)
+
+);
+
+button.title=
+
+enabled?
+
+"Return to normal layout":
+
+"Fit the game to your screen";
+
+if(enabled){
+
+window.scrollTo(0,0);
+
+scheduleFullscreenFit();
+
+}else{
+
+if(fitFrame){
+
+cancelAnimationFrame(fitFrame);
+
+}
+
+fitFrame=0;
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-height"
+
+);
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-panel-scale"
+
+);
+
+fullscreenRoot.style.removeProperty(
+
+"--fit-board-size"
+
+);
+
+}
+
+}
+
+/* HANDLE BROWSER FULL SCREEN CHANGES */
+
+function fullscreenChanged(){
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+setFitMode(true);
+
+}else if(nativeWasActive){
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+}
+
+}
+
+/* FULL SCREEN BUTTON */
+
+async function toggleFullscreen(){
+
+if(fullscreenBusy)return;
+
+fullscreenBusy=true;
+
+try{
+
+/* EXIT FULL SCREEN */
+
+if(fitMode||nativeFullscreen()){
+
+if(nativeFullscreen()){
+
+const exit=
+
+document.exitFullscreen||
+
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+
+await exit.call(document);
+
+}catch(error){
+
+return;
+
+}
+
+}
+
+}
+
+nativeWasActive=false;
+
+setFitMode(false);
+
+return;
+
+}
+
+/* ACTIVATE FITTED LAYOUT */
+
+setFitMode(true);
+
+/* REQUEST NATIVE FULL SCREEN */
+
+const request=
+
+fullscreenRoot.requestFullscreen||
+
+fullscreenRoot.webkitRequestFullscreen;
+
+if(request){
+
+try{
+
+await request.call(fullscreenRoot);
+
+if(nativeFullscreen()){
+
+nativeWasActive=true;
+
+}
+
+}catch(error){
+
+/*
+
+IF NATIVE FULL SCREEN IS UNSUPPORTED
+
+OR BLOCKED, KEEP THE AUTOMATIC FITTED
+
+LAYOUT ACTIVE.
+
+THIS PROVIDES A FALLBACK FOR IPHONE
+
+AND OTHER RESTRICTED MOBILE BROWSERS.
+
+*/
+
+}
+
+}
+
+}finally{
+
+fullscreenBusy=false;
+
+}
+
+}
+
+/* ========================================
+FULL SCREEN EVENT HANDLERS
+======================================== */
+
+$("fullscreenButton").onclick=toggleFullscreen;
+
+document.addEventListener(
+
+"fullscreenchange",
+
+fullscreenChanged
+
+);
+
+document.addEventListener(
+
+"webkitfullscreenchange",
+
+fullscreenChanged
+
+);
+
+/* REFIT WHEN WINDOW SIZE CHANGES */
+
+window.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+/* REFIT WHEN MOBILE VIEWPORT CHANGES */
+
+if(window.visualViewport){
+
+window.visualViewport.addEventListener(
+
+"resize",
+
+scheduleFullscreenFit
+
+);
+
+}
+
+/* ========================================
+GAME EVENT HANDLERS
+======================================== */
 
 svg.addEventListener(
 
@@ -1889,7 +2884,7 @@ y:32
 
 });
 
-/* CANCEL ZOOM */
+/* CANCEL MAGNIFICATION */
 
 $("back").onclick=()=>{
 
@@ -1899,7 +2894,7 @@ render();
 
 };
 
-/* UNDO BUTTON */
+/* UNDO */
 
 $("undo").onclick=undoLast;
 
@@ -1921,7 +2916,7 @@ newGame();
 
 };
 
-/* RULES POPUP */
+/* GAME RULES POPUP */
 
 $("rules").onclick=()=>
 
@@ -1931,7 +2926,7 @@ $("closeRules").onclick=()=>
 
 $("rulesDialog").close();
 
-/* NAME EDITOR */
+/* PLAYER NAME EDITOR */
 
 $("playerBox0").onclick=()=>editName(0);
 
@@ -1957,7 +2952,7 @@ render();
 
 };
 
-/* ESCAPE KEY CANCELS ZOOM */
+/* ESCAPE KEY CANCELS MAGNIFICATION */
 
 document.addEventListener("keydown",e=>{
 
@@ -1983,7 +2978,9 @@ render();
 
 render();
 
-/* PWA SERVICE WORKER */
+/* ========================================
+PWA SERVICE WORKER
+======================================== */
 
 if(
 
