@@ -1,34 +1,38 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#101419">
 <meta name="description" content="Darts Academy — play, practise and improve.">
+<meta name="application-name" content="Darts Academy">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Darts Academy">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 
 <title>DARTS ACADEMY</title>
 
 <link rel="canonical" href="https://darts-academy.com/">
 <link rel="icon" href="images/darts-logo.webp" type="image/webp">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="manifest" href="manifest.webmanifest">
 
 <style>
-
 :root{
 color-scheme:dark;
 --bg:#101419;
 --panel:#1a2027;
 --text:#f4f7fa;
 --muted:#a4b1bf;
---accent:#d9ff74
+--accent:#d9ff74;
+--line:#343e49;
 }
 
-*{
-box-sizing:border-box
-}
+*{box-sizing:border-box}
 
 body{
 margin:0;
+min-height:100vh;
 min-height:100dvh;
 background:var(--bg);
 color:var(--text);
@@ -37,20 +41,18 @@ font-family:Arial,Helvetica,sans-serif;
 padding:env(safe-area-inset-top)
 env(safe-area-inset-right)
 env(safe-area-inset-bottom)
-env(safe-area-inset-left)
+env(safe-area-inset-left);
 }
 
 main{
 width:min(100%,850px);
 margin:0 auto;
-padding:24px 18px 18px
+padding:24px 18px 18px;
 }
-
-/* MAIN TITLE */
 
 header{
 text-align:center;
-margin-bottom:20px
+margin-bottom:20px;
 }
 
 h1{
@@ -59,28 +61,22 @@ color:var(--accent);
 font-size:clamp(30px,6vw,48px);
 font-weight:900;
 letter-spacing:.5px;
-line-height:1.1
+line-height:1.1;
 }
-
-/* MAIN IMAGE CARD */
 
 .hero{
 background:var(--panel);
 border-radius:16px;
-overflow:hidden
+overflow:hidden;
 }
-
-/* SQUARE IMAGE CONTAINER */
 
 .hero-image{
 display:flex;
 justify-content:center;
 align-items:center;
 width:100%;
-background:var(--bg)
+background:var(--bg);
 }
-
-/* PRESERVE ORIGINAL SQUARE IMAGE */
 
 .hero-image img{
 display:block;
@@ -89,10 +85,7 @@ max-width:100%;
 height:auto;
 aspect-ratio:1/1;
 object-fit:contain;
-object-position:center
 }
-
-/* PLAY PRACTISE IMPROVE */
 
 .hero h2{
 font-size:clamp(17px,3.6vw,26px);
@@ -100,19 +93,57 @@ font-weight:900;
 line-height:1.2;
 margin:0;
 padding:16px 15px;
-letter-spacing:.2px
 }
 
-/* TWO COLUMN GAME GRID */
+.app-actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:12px;
+}
+
+.app-actions.installed{
+grid-template-columns:1fr;
+}
+
+.btn{
+min-height:44px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--panel);
+color:var(--text);
+font:900 12px Arial,Helvetica,sans-serif;
+padding:10px 12px;
+cursor:pointer;
+touch-action:manipulation;
+}
+
+.btn.primary{
+background:var(--accent);
+border-color:var(--accent);
+color:#17210c;
+}
+
+.btn:focus-visible,.game:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:3px;
+}
+
+[hidden]{display:none!important}
+
+#appStatus{
+font-size:12px;
+color:var(--muted);
+margin:6px 2px 0;
+text-align:center;
+}
 
 .games{
 display:grid;
 grid-template-columns:repeat(2,minmax(0,1fr));
 gap:12px;
-margin-top:14px
+margin-top:14px;
 }
-
-/* GAME CARDS */
 
 .game{
 display:flex;
@@ -131,29 +162,18 @@ gap:9px;
 transition:border-color .18s,
 background .18s,
 transform .18s;
-touch-action:manipulation
+touch-action:manipulation;
 }
-
-/* MOUSE HOVER */
 
 .game:hover{
 border-color:var(--accent);
 background:#242c32;
-transform:translateY(-2px)
+transform:translateY(-2px);
 }
-
-/* TOUCH ANIMATION */
 
 .game:active{
-transform:scale(.98)
+transform:scale(.98);
 }
-
-.game:focus-visible{
-outline:3px solid var(--accent);
-outline-offset:3px
-}
-
-/* LIME GREEN GAME ICONS */
 
 .icon{
 width:36px;
@@ -164,90 +184,117 @@ stroke:currentColor;
 stroke-width:1.8;
 stroke-linecap:round;
 stroke-linejoin:round;
-flex:none
+flex:none;
 }
-
-/* GAME TITLES */
 
 .game strong{
 font-size:clamp(13px,2.8vw,19px);
 line-height:1.15;
 font-weight:900;
-overflow-wrap:anywhere
+overflow-wrap:anywhere;
 }
-
-/* GAME DESCRIPTIONS */
 
 .game span{
 font-size:clamp(11px,2.5vw,14px);
 color:var(--muted);
-line-height:1.28
+line-height:1.28;
 }
-
-/* FOOTER */
 
 footer{
 color:var(--muted);
 text-align:center;
 font-size:11px;
 margin-top:18px;
-padding-bottom:8px
+padding-bottom:8px;
 }
 
-/* DESKTOP */
+dialog{
+width:min(90vw,430px);
+border:1px solid var(--line);
+border-radius:16px;
+background:var(--panel);
+color:var(--text);
+padding:20px;
+}
+
+dialog::backdrop{
+background:#000b;
+}
+
+dialog h2{
+margin:0 0 12px;
+color:var(--accent);
+font-size:20px;
+}
+
+dialog p,dialog li{
+font-size:14px;
+line-height:1.5;
+}
+
+dialog ol{
+padding-left:22px;
+}
+
+dialog li{
+margin:7px 0;
+}
+
+dialog .btn{
+width:100%;
+margin-top:12px;
+}
 
 @media(min-width:700px){
 
 main{
-padding:20px 24px 12px
+padding:20px 24px 12px;
 }
 
 .game{
 min-height:122px;
-padding:17px 20px
+padding:17px 20px;
 }
 
 }
-
-/* MOBILE */
 
 @media(max-width:480px){
 
 main{
-padding:18px 12px 12px
+padding:18px 12px 12px;
 }
 
 header{
-margin-bottom:14px
+margin-bottom:14px;
 }
 
 .games{
 gap:8px;
-margin-top:10px
+margin-top:10px;
 }
 
 .game{
 min-height:115px;
 padding:13px;
 gap:7px;
-border-radius:12px
+border-radius:12px;
 }
 
 .icon{
 width:29px;
-height:29px
+height:29px;
 }
 
 .hero{
-border-radius:13px
+border-radius:13px;
 }
 
 .hero h2{
-padding:13px 12px
+padding:13px 12px;
 }
 
 footer{
-margin-top:14px
+margin-top:14px;
 }
 
 }
@@ -255,20 +302,16 @@ margin-top:14px
 @media(prefers-reduced-motion:reduce){
 
 .game{
-transition:none
+transition:none;
 }
 
 }
-
 </style>
-
 </head>
 
 <body>
 
 <main>
-
-<!-- DARTS ACADEMY TITLE -->
 
 <header>
 
@@ -276,14 +319,12 @@ transition:none
 
 </header>
 
-<!-- YOUR OWN SQUARE IMAGE -->
-
-<section class="hero"
-aria-label="Play, practise and improve">
+<section class="hero" aria-label="Play, practise and improve">
 
 <div class="hero-image">
 
-<img src="images/darts-logo.webp"
+<img
+src="https://darts-academy.com/images/darts-logo.webp"
 alt="Darts Academy"
 width="340"
 height="340">
@@ -294,14 +335,25 @@ height="340">
 
 </section>
 
-<!-- =================================
-EDIT YOUR GAME LINKS BELOW
-================================= -->
+<div class="app-actions" id="appActions">
 
-<nav class="games"
-aria-label="Darts Academy games">
+<button class="btn primary" id="installApp" type="button">
 
-<!-- MATCHPLAY -->
+INSTALL APP
+
+</button>
+
+<button class="btn" id="shareApp" type="button">
+
+SHARE APP LINK
+
+</button>
+
+</div>
+
+<p id="appStatus" role="status" aria-live="polite" hidden></p>
+
+<nav class="games" aria-label="Darts Academy games">
 
 <a class="game" href="games/2player.html">
 
@@ -310,7 +362,9 @@ viewBox="0 0 24 24"
 aria-hidden="true">
 
 <circle cx="12" cy="12" r="10"/>
+
 <circle cx="12" cy="12" r="6"/>
+
 <circle cx="12" cy="12" r="2"/>
 
 </svg>
@@ -320,8 +374,6 @@ aria-hidden="true">
 <span>Standard darts games</span>
 
 </a>
-
-<!-- DARTOPOLY -->
 
 <a class="game" href="dartopoly.html">
 
@@ -339,8 +391,6 @@ aria-hidden="true">
 
 </a>
 
-<!-- DARTS HEIST -->
-
 <a class="game" href="darts-heist.html">
 
 <svg class="icon"
@@ -356,8 +406,6 @@ aria-hidden="true">
 <span>Crack the vaults</span>
 
 </a>
-
-<!-- TRAINING -->
 
 <a class="game" href="darts-training-academy.html">
 
@@ -377,8 +425,6 @@ aria-hidden="true">
 
 </a>
 
-<!-- CHALLENGES -->
-
 <a class="game" href="challenges.html">
 
 <svg class="icon"
@@ -394,8 +440,6 @@ aria-hidden="true">
 <span>Test your skills</span>
 
 </a>
-
-<!-- STATISTICS -->
 
 <a class="game" href="statistics.html">
 
@@ -423,5 +467,278 @@ aria-hidden="true">
 
 </main>
 
+<dialog id="installDialog">
+
+<h2>INSTALL DARTS ACADEMY</h2>
+
+<div id="installInstructions"></div>
+
+<button class="btn primary" id="closeInstall" type="button">
+
+GOT IT
+
+</button>
+
+</dialog>
+
+<script>
+"use strict";
+
+const APP_URL="https://darts-academy.com/";
+
+const installButton=
+document.getElementById("installApp");
+
+const shareButton=
+document.getElementById("shareApp");
+
+const installDialog=
+document.getElementById("installDialog");
+
+const instructions=
+document.getElementById("installInstructions");
+
+const status=
+document.getElementById("appStatus");
+
+const standalone=
+window.matchMedia("(display-mode: standalone)");
+
+let installPrompt=null;
+
+function installed(){
+
+return standalone.matches
+||navigator.standalone===true;
+
+}
+
+function updateInstall(){
+
+installButton.hidden=installed();
+
+document.getElementById("appActions")
+.classList.toggle("installed",installed());
+
+}
+
+function feedback(message){
+
+status.textContent=message;
+
+status.hidden=!message;
+
+}
+
+window.addEventListener("beforeinstallprompt",event=>{
+
+event.preventDefault();
+
+installPrompt=event;
+
+updateInstall();
+
+});
+
+window.addEventListener("appinstalled",()=>{
+
+installPrompt=null;
+
+installButton.hidden=true;
+
+document.getElementById("appActions")
+.classList.add("installed");
+
+feedback("Darts Academy installed.");
+
+});
+
+if(standalone.addEventListener){
+
+standalone.addEventListener("change",updateInstall);
+
+}else if(standalone.addListener){
+
+standalone.addListener(updateInstall);
+
+}
+
+function showInstructions(){
+
+const ua=navigator.userAgent;
+
+const ios=
+/iPhone|iPad|iPod/i.test(ua)
+||(
+navigator.platform==="MacIntel"
+&&navigator.maxTouchPoints>1
+);
+
+const android=/Android/i.test(ua);
+
+if(ios){
+
+instructions.innerHTML=
+"<p>Open this page in Safari.</p>"+
+"<ol>"+
+"<li>Tap the Share button.</li>"+
+"<li>Select <b>Add to Home Screen</b>.</li>"+
+"<li>If available, enable <b>Open as Web App</b>.</li>"+
+"<li>Tap <b>Add</b>.</li>"+
+"</ol>"+
+"<p>Darts Academy will appear on your Home Screen.</p>";
+
+}else if(android){
+
+instructions.innerHTML=
+"<p>Open this page in Chrome.</p>"+
+"<ol>"+
+"<li>Tap the three-dot menu.</li>"+
+"<li>Select <b>Install app</b> or <b>Add to Home screen</b>.</li>"+
+"<li>Confirm installation.</li>"+
+"</ol>";
+
+}else{
+
+instructions.innerHTML=
+"<p>Open Darts Academy in Chrome or Edge.</p>"+
+"<p>Open the browser menu and select the app installation option if available.</p>";
+
+}
+
+if(typeof installDialog.showModal==="function"){
+
+if(!installDialog.open){
+
+installDialog.showModal();
+
+}
+
+}else{
+
+alert(instructions.textContent);
+
+}
+
+}
+
+installButton.addEventListener("click",async()=>{
+
+if(installed()){
+
+updateInstall();
+
+return;
+
+}
+
+if(!installPrompt){
+
+showInstructions();
+
+return;
+
+}
+
+const prompt=installPrompt;
+
+installPrompt=null;
+
+try{
+
+await prompt.prompt();
+
+const choice=await prompt.userChoice;
+
+if(choice.outcome==="accepted"){
+
+feedback("Follow the installation prompt to finish.");
+
+}
+
+}catch{
+
+showInstructions();
+
+}
+
+});
+
+document.getElementById("closeInstall")
+.addEventListener("click",()=>{
+
+installDialog.close();
+
+});
+
+shareButton.addEventListener("click",async()=>{
+
+if(navigator.share){
+
+try{
+
+await navigator.share({
+title:"Darts Academy",
+text:"Play, practise and improve at Darts Academy.",
+url:APP_URL
+});
+
+return;
+
+}catch(error){
+
+if(error.name==="AbortError")return;
+
+}
+
+}
+
+try{
+
+await navigator.clipboard.writeText(APP_URL);
+
+feedback("Darts Academy link copied.");
+
+}catch{
+
+feedback("Share this link: "+APP_URL);
+
+}
+
+});
+
+updateInstall();
+
+/* Only register on the real site or a local test server */
+
+const deploymentHost=
+location.hostname==="darts-academy.com"
+||location.hostname==="localhost"
+||location.hostname==="127.0.0.1";
+
+if(
+deploymentHost
+&&"serviceWorker" in navigator
+&&window.isSecureContext
+&&window.top===window.self
+){
+
+window.addEventListener("load",()=>{
+
+navigator.serviceWorker
+.register("./sw.js",{scope:"./"})
+.catch(error=>{
+
+console.warn("Offline setup unavailable:",error);
+
+});
+
+});
+
+}
+
+</script>
+
 </body>
 </html>
+
