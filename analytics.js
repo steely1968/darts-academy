@@ -1,7 +1,7 @@
 (() => {
 "use strict";
 
-const ID = "G-TCP1WXJREZ";
+const ID = "G-QNBT8DKS0R";
 const KEY = "da-analytics-consent-v1";
 const DISABLE = "ga-disable-" + ID;
 
