@@ -1,0 +1,3939 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="LOCKOUT 501 – one shared dartboard, disappearing targets and tactical double-out darts.">
+<title>LOCKOUT 501 | Darts Academy</title>
+<link rel="canonical" href="https://darts-academy.com/lockout-501.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--red:#ff7777;
+--blue:#2584ee;
+--gold:#ffd400;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0}
+
+body{
+background:radial-gradient(
+ellipse at 15% 0%,
+#26313b,
+transparent 45%
+),var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+min-height:100vh;
+min-height:100dvh;
+display:flex;
+flex-direction:column;
+}
+
+button,a,input{-webkit-tap-highlight-color:transparent}
+button,a{touch-action:manipulation}
+button{font:inherit;cursor:pointer}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:2px;
+}
+
+button:disabled{
+opacity:.38;
+cursor:not-allowed;
+}
+
+header{
+border-bottom:1px solid var(--line);
+background:#12181ee8;
+}
+
+.header-inner{
+max-width:1600px;
+margin:auto;
+padding:9px max(14px,env(safe-area-inset-right))
+9px max(14px,env(safe-area-inset-left));
+display:flex;
+align-items:center;
+gap:12px;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+min-width:0;
+flex:1;
+}
+
+.logo{
+width:46px;
+height:46px;
+object-fit:contain;
+flex:none;
+}
+
+.logo-fallback{
+width:42px;
+height:42px;
+flex:none;
+display:none;
+border:2px solid var(--accent);
+border-radius:50%;
+position:relative;
+}
+
+.logo-fallback:before,
+.logo-fallback:after{
+content:"";
+position:absolute;
+border:2px solid var(--accent);
+border-radius:50%;
+inset:7px;
+}
+
+.logo-fallback:after{
+inset:15px;
+background:var(--accent);
+}
+
+.brand-copy{min-width:0}
+
+.brand-copy small{
+display:block;
+font-size:10px;
+letter-spacing:.13em;
+color:var(--muted);
+font-weight:800;
+}
+
+h1{
+margin:2px 0 0;
+font-size:clamp(18px,3vw,29px);
+line-height:1;
+letter-spacing:.03em;
+font-weight:900;
+white-space:nowrap;
+}
+
+.head-actions{
+display:flex;
+gap:7px;
+flex:none;
+}
+
+.btn{
+border:1px solid var(--line);
+border-radius:9px;
+background:var(--card);
+color:var(--text);
+font-size:12px;
+font-weight:800;
+letter-spacing:.025em;
+min-height:39px;
+padding:8px 11px;
+display:inline-flex;
+align-items:center;
+justify-content:center;
+text-decoration:none;
+text-align:center;
+line-height:1.15;
+white-space:nowrap;
+}
+
+.btn:not(:disabled):hover{
+border-color:var(--accent);
+}
+
+.btn.primary{
+background:var(--accent);
+color:#151b0a;
+border-color:var(--accent);
+}
+
+.btn.miss{
+border-color:#87454a;
+color:#ffb4b4;
+}
+
+.btn.fullscreen[aria-pressed=true]{
+color:var(--accent);
+border-color:var(--accent);
+}
+
+main{
+width:100%;
+max-width:1600px;
+margin:0 auto;
+padding:12px max(12px,env(safe-area-inset-right))
+12px max(12px,env(safe-area-inset-left));
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(315px,390px);
+grid-template-areas:
+"board players"
+"board turn"
+"board controls";
+grid-template-rows:auto minmax(0,1fr) auto;
+gap:10px;
+flex:1;
+min-width:0;
+min-height:0;
+align-items:start;
+}
+
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:11px;
+min-width:0;
+min-height:0;
+}
+
+.players{
+grid-area:players;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px;
+padding:8px;
+}
+
+.player{
+background:var(--card);
+border:1px solid var(--line);
+border-top:3px solid var(--pc);
+border-radius:9px;
+padding:9px;
+min-width:0;
+position:relative;
+}
+
+.player.active{
+border-color:var(--pc);
+box-shadow:inset 0 0 0 1px var(--pc);
+}
+
+.player.winner{
+border-color:var(--accent);
+box-shadow:inset 0 0 0 1px var(--accent);
+}
+
+.player-name{
+display:block;
+background:none;
+border:0;
+color:var(--text);
+font-weight:900;
+font-size:13px;
+padding:0;
+max-width:100%;
+text-align:left;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap;
+}
+
+.player-name:after{
+content:" ✎";
+color:var(--muted);
+font-size:10px;
+}
+
+.score-line{
+display:flex;
+align-items:baseline;
+justify-content:space-between;
+gap:4px;
+}
+
+.score-label{
+color:var(--muted);
+font-size:10px;
+font-weight:800;
+text-align:right;
+line-height:1.35;
+}
+
+.score-label b{
+display:block;
+color:var(--text);
+font-size:13px;
+font-variant-numeric:tabular-nums;
+}
+
+.score{
+font-size:clamp(38px,6vw,62px);
+font-weight:900;
+line-height:1.05;
+letter-spacing:-.05em;
+font-variant-numeric:tabular-nums;
+margin:5px 0;
+}
+
+.player-meta{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:5px;
+color:var(--muted);
+font-size:11px;
+font-weight:700;
+white-space:nowrap;
+}
+
+.legs{
+color:var(--pc);
+font-size:14px;
+font-weight:900;
+}
+
+.reach{
+font-size:10px;
+line-height:1.2;
+margin-top:7px;
+color:var(--green);
+font-weight:bold;
+overflow-wrap:anywhere;
+}
+
+.reach.dead{color:var(--red)}
+
+.turn{
+grid-area:turn;
+display:flex;
+flex-direction:column;
+gap:9px;
+align-self:stretch;
+}
+
+.section-label{
+text-transform:uppercase;
+color:var(--muted);
+font-size:10px;
+font-weight:900;
+letter-spacing:.08em;
+}
+
+.turn-header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+}
+
+.turn-title{
+font-size:16px;
+min-width:0;
+font-weight:900;
+overflow-wrap:anywhere;
+}
+
+.turn-title:before{
+content:"";
+display:inline-block;
+width:9px;
+height:9px;
+border-radius:50%;
+background:var(--active,var(--blue));
+margin-right:7px;
+}
+
+.leg-label{
+color:var(--muted);
+font-size:10px;
+font-weight:800;
+white-space:nowrap;
+}
+
+.visit-row{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+}
+
+.info{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+padding:7px 9px;
+}
+
+.info small{
+display:block;
+font-size:10px;
+color:var(--muted);
+font-weight:800;
+}
+
+.info strong{
+display:block;
+font-size:22px;
+font-weight:900;
+margin-top:2px;
+font-variant-numeric:tabular-nums;
+}
+
+.darts{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:6px;
+}
+
+.dart{
+border:1px solid var(--line);
+background:var(--card);
+border-radius:8px;
+padding:6px;
+min-height:53px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+min-width:0;
+text-align:center;
+}
+
+.dart strong{
+font-size:15px;
+font-weight:900;
+white-space:nowrap;
+}
+
+.dart span{
+font-size:10px;
+color:var(--muted);
+margin-top:3px;
+white-space:nowrap;
+}
+
+.dart.next{
+border-color:var(--active,var(--blue));
+}
+
+.dart.next span{
+color:var(--active,var(--blue));
+}
+
+.dart.bad strong{color:var(--red)}
+
+.advice{
+background:#151e17;
+border:1px solid #4c6445;
+border-radius:9px;
+padding:9px;
+display:grid;
+gap:6px;
+}
+
+.advice-top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+}
+
+.advice-mode{
+color:var(--accent);
+font-size:11px;
+font-weight:900;
+letter-spacing:.045em;
+}
+
+.advice-available{
+color:var(--muted);
+font-size:10px;
+text-align:right;
+}
+
+.route{
+display:flex;
+align-items:center;
+flex-wrap:wrap;
+gap:5px;
+min-height:29px;
+}
+
+.route-chip{
+background:#283823;
+border:1px solid #647a4a;
+color:var(--accent);
+font-size:17px;
+font-weight:900;
+padding:5px 8px;
+border-radius:6px;
+line-height:1;
+}
+
+.route-chip:first-child{
+background:var(--accent);
+color:#17200b;
+border-color:var(--accent);
+}
+
+.route-arrow{
+color:var(--muted);
+font-weight:800;
+font-size:12px;
+}
+
+.advice-detail{
+font-size:12px;
+line-height:1.3;
+color:#d0dfc7;
+overflow-wrap:anywhere;
+}
+
+.message{
+line-height:1.35;
+font-size:13px;
+margin:0;
+min-height:32px;
+color:var(--text);
+overflow-wrap:anywhere;
+}
+
+.message.good{color:var(--green)}
+.message.bad{color:var(--red)}
+.message.win{color:var(--accent);font-weight:bold}
+
+.board-panel{
+grid-area:board;
+display:flex;
+flex-direction:column;
+gap:8px;
+align-self:stretch;
+}
+
+.board-top{
+display:flex;
+justify-content:space-between;
+gap:8px;
+align-items:center;
+}
+
+.board-top strong{
+font-size:11px;
+font-weight:900;
+letter-spacing:.07em;
+}
+
+.board-top span{
+font-size:11px;
+color:var(--muted);
+font-weight:bold;
+text-align:right;
+}
+
+.board-wrap{
+position:relative;
+flex:1;
+min-width:0;
+min-height:0;
+display:grid;
+place-items:center;
+overflow:hidden;
+aspect-ratio:1;
+max-height:calc(100dvh - 163px);
+}
+
+#board{
+display:block;
+width:100%;
+height:100%;
+max-width:100%;
+max-height:100%;
+touch-action:none;
+user-select:none;
+-webkit-user-select:none;
+cursor:crosshair;
+}
+
+#board[aria-disabled=true]{cursor:default}
+
+.board-bottom{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:7px;
+}
+
+#instruction{
+margin:0;
+color:var(--muted);
+font-size:12px;
+line-height:1.25;
+}
+
+.board-actions{
+display:flex;
+gap:6px;
+}
+
+.board-actions .btn{
+min-width:71px;
+min-height:37px;
+}
+
+.board-status{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:6px;
+}
+
+.board-stat{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:7px;
+padding:6px 8px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:4px;
+}
+
+.board-stat small{
+color:var(--muted);
+font-size:10px;
+font-weight:bold;
+}
+
+.board-stat b{
+font-size:16px;
+font-variant-numeric:tabular-nums;
+}
+
+.board-stat.open b{color:var(--green)}
+.board-stat.locked b{color:var(--red)}
+
+.board-stat.locked small:before{
+content:"";
+display:inline-block;
+width:10px;
+height:10px;
+margin-right:4px;
+vertical-align:-1px;
+border:1px solid #adb6bc;
+background:#e33cff;
+border-radius:2px;
+}
+
+.controls{
+grid-area:controls;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:7px;
+}
+
+@media(min-width:850px) and (min-height:531px){
+#statistics{grid-column:1/-1}
+}
+
+footer{
+text-align:center;
+color:var(--muted);
+font-size:11px;
+padding:8px 10px max(8px,env(safe-area-inset-bottom));
+}
+
+dialog{
+background:var(--panel);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:13px;
+width:min(94vw,495px);
+max-height:88dvh;
+overflow:auto;
+padding:19px;
+}
+
+dialog::backdrop{background:#050709d9}
+dialog h2{font-size:20px;margin:0 0 12px}
+
+dialog p,dialog li{
+font-size:14px;
+line-height:1.45;
+color:var(--muted);
+}
+
+dialog ul{
+padding-left:20px;
+display:grid;
+gap:6px;
+}
+
+.dialog-actions{
+display:flex;
+gap:8px;
+justify-content:flex-end;
+margin-top:15px;
+}
+
+dialog input{
+font:inherit;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:7px;
+color:var(--text);
+padding:12px;
+width:100%;
+}
+
+.stat-table{
+width:100%;
+border-collapse:collapse;
+font-size:13px;
+}
+
+.stat-table td,.stat-table th{
+padding:9px 5px;
+border-bottom:1px solid var(--line);
+text-align:right;
+}
+
+.stat-table td:first-child,
+.stat-table th:first-child{
+text-align:left;
+color:var(--muted);
+}
+
+.stat-table th{
+overflow-wrap:anywhere;
+max-width:110px;
+}
+
+[hidden]{display:none!important}
+
+/* DESKTOP */
+
+@media(min-width:850px){
+main{min-height:calc(100dvh - 105px)}
+}
+
+/* MOBILE */
+
+@media(max-width:849px){
+
+main{
+grid-template-columns:minmax(0,1fr);
+grid-template-areas:
+"players"
+"turn"
+"board"
+"controls";
+grid-template-rows:auto auto auto auto;
+gap:7px;
+padding:7px;
+align-content:start;
+}
+
+.panel{padding:8px;border-radius:10px}
+.header-inner{padding:7px 8px;gap:5px}
+.brand{gap:6px}
+
+.logo,.logo-fallback{
+width:35px;
+height:35px;
+}
+
+.brand-copy small{
+font-size:9px;
+letter-spacing:.06em;
+}
+
+h1{font-size:clamp(17px,4vw,24px)}
+.head-actions{gap:4px}
+
+.head-actions .btn{
+font-size:10px;
+padding:6px;
+min-height:34px;
+}
+
+.players{gap:6px;padding:6px}
+.player{padding:6px 9px}
+.score{font-size:43px;margin:2px 0}
+.reach{margin-top:3px}
+.player-meta{font-size:10px}
+.turn{gap:6px}
+.turn-title{font-size:14px}
+.visit-row{gap:5px}
+
+.info{
+padding:4px 8px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:3px;
+}
+
+.info strong{font-size:17px;margin:0}
+.dart{min-height:41px;padding:4px}
+.dart strong{font-size:14px}
+.advice{padding:6px;gap:4px}
+.route{min-height:24px}
+.route-chip{font-size:15px;padding:4px 6px}
+.message{font-size:12px;min-height:unset}
+
+.board-wrap{
+max-height:none;
+aspect-ratio:1;
+}
+
+.board-panel{gap:5px}
+.board-bottom .btn{min-height:34px}
+
+.controls{
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:4px;
+}
+
+.controls .btn{
+font-size:10px;
+padding:6px 3px;
+min-height:35px;
+}
+}
+
+/* MOBILE LANDSCAPE */
+
+@media(max-width:849px) and (orientation:landscape){
+
+main{
+grid-template-columns:minmax(0,1.1fr) minmax(250px,1fr);
+grid-template-areas:
+"board players"
+"board turn"
+"board controls";
+grid-template-rows:auto minmax(0,1fr) auto;
+min-height:calc(100dvh - 79px);
+}
+
+.board-wrap{max-height:calc(100dvh - 140px)}
+.controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+/* FULL SCREEN */
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+}
+
+html.fit-screen footer{display:none}
+
+html.fit-screen main{
+height:100%;
+min-height:0;
+overflow:hidden;
+padding:6px max(6px,env(safe-area-inset-right))
+max(6px,env(safe-area-inset-bottom))
+max(6px,env(safe-area-inset-left));
+gap:6px;
+}
+
+html.fit-screen .header-inner{
+padding-top:max(5px,env(safe-area-inset-top));
+padding-bottom:5px;
+}
+
+html.fit-screen .board-panel{
+height:100%;
+min-height:0;
+}
+
+html.fit-screen .board-wrap{
+aspect-ratio:auto;
+max-height:none;
+min-height:0;
+flex:1;
+}
+
+html.fit-screen .board-wrap #board{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+}
+
+html.fit-screen .turn{
+overflow:auto;
+scrollbar-width:thin;
+}
+
+/* FULL SCREEN PORTRAIT */
+
+@media(max-width:849px) and (orientation:portrait){
+
+html.fit-screen main{
+grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+
+html.fit-screen .board-top{display:none}
+html.fit-screen .board-panel{padding:4px;gap:4px}
+html.fit-screen .board-stat{padding:4px 5px}
+
+html.fit-screen .board-bottom .btn{
+min-height:31px;
+font-size:10px;
+padding:4px 7px;
+min-width:57px;
+}
+
+html.fit-screen #instruction{font-size:10px}
+html.fit-screen .players{padding:4px}
+html.fit-screen .player{padding:5px 8px}
+html.fit-screen .score{font-size:36px}
+html.fit-screen .turn{padding:5px;gap:4px}
+html.fit-screen .dart{min-height:34px}
+html.fit-screen .advice-detail{font-size:11px}
+html.fit-screen .controls{padding:4px}
+html.fit-screen .controls .btn{min-height:31px}
+}
+
+/* COMPACT LANDSCAPE FULL SCREEN */
+
+@media(max-height:530px) and (orientation:landscape){
+
+html.fit-screen .header-inner{
+padding-top:3px;
+padding-bottom:3px;
+}
+
+html.fit-screen .logo,
+html.fit-screen .logo-fallback{
+width:29px;
+height:29px;
+}
+
+html.fit-screen h1{font-size:18px}
+
+html.fit-screen .head-actions .btn{
+min-height:28px;
+font-size:10px;
+}
+
+html.fit-screen main{
+grid-template-columns:minmax(0,1fr) minmax(245px,1fr);
+grid-template-areas:
+"board players"
+"board turn"
+"board controls";
+grid-template-rows:auto minmax(0,1fr) auto;
+gap:4px;
+padding:4px;
+}
+
+html.fit-screen .panel{padding:4px;gap:4px}
+html.fit-screen .player{padding:4px 6px}
+html.fit-screen .score{font-size:31px;margin:1px 0}
+html.fit-screen .player-name{font-size:11px}
+html.fit-screen .player-meta{font-size:10px}
+html.fit-screen .reach{font-size:9px;margin-top:2px}
+html.fit-screen .turn-title{font-size:12px}
+
+html.fit-screen .info{
+padding:2px 5px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+html.fit-screen .info strong{font-size:14px;margin:0}
+html.fit-screen .dart{min-height:30px;padding:2px}
+html.fit-screen .dart strong{font-size:12px}
+html.fit-screen .dart span{font-size:9px;margin:0}
+html.fit-screen .advice{padding:4px;gap:3px}
+html.fit-screen .route-chip{font-size:13px;padding:3px 5px}
+html.fit-screen .route{min-height:20px}
+
+html.fit-screen .advice-detail,
+html.fit-screen .message{
+font-size:10px;
+min-height:0;
+}
+
+html.fit-screen .controls{
+grid-template-columns:repeat(5,minmax(0,1fr));
+}
+
+html.fit-screen .controls .btn{
+min-height:25px;
+font-size:9px;
+padding:3px;
+}
+
+html.fit-screen .board-top{display:none}
+html.fit-screen .board-stat{padding:3px 4px}
+html.fit-screen .board-stat b{font-size:12px}
+html.fit-screen #instruction{font-size:10px}
+
+html.fit-screen .board-bottom .btn{
+min-height:27px;
+font-size:10px;
+padding:3px 5px;
+min-width:50px;
+}
+}
+
+@media(max-width:360px){
+.head-actions .btn{font-size:9px;padding:5px}
+.brand-copy small{font-size:8px}
+h1{font-size:16px}
+.logo,.logo-fallback{width:29px;height:29px}
+.header-inner{gap:4px}
+.brand{gap:4px}
+.board-stat small{font-size:9px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+
+<div class="brand">
+
+<img
+class="logo"
+src="/images/darts-logo.webp"
+alt="Darts Academy"
+onerror="this.style.display='none';this.nextElementSibling.style.display='block'"
+>
+
+<span class="logo-fallback" aria-hidden="true"></span>
+
+<div class="brand-copy">
+<small>DARTS ACADEMY</small>
+<h1>LOCKOUT 501</h1>
+</div>
+
+</div>
+
+<div class="head-actions">
+
+<button
+type="button"
+class="btn fullscreen"
+id="fullscreen"
+aria-pressed="false"
+>⛶ FULL SCREEN</button>
+
+<a class="btn" href="https://darts-academy.com">HOME</a>
+
+</div>
+
+</div>
+</header>
+
+<main>
+
+<!-- PLAYER SCOREBOARDS -->
+
+<section class="panel players" aria-label="Player scores">
+
+<article class="player" id="player0" style="--pc:var(--blue)">
+
+<button
+type="button"
+class="player-name"
+id="name0"
+aria-label="Edit player 1 name"
+>PLAYER 1</button>
+
+<div class="score-line">
+<div class="score" id="score0" aria-label="Remaining score">501</div>
+<div class="score-label">SCORED<b id="scored0">0</b></div>
+</div>
+
+<div class="player-meta">
+<span class="legs" id="legs0">LEGS 0</span>
+<span id="playerState0">THROWING</span>
+</div>
+
+<div class="reach" id="reach0">Finish possible</div>
+
+</article>
+
+<article class="player" id="player1" style="--pc:var(--gold)">
+
+<button
+type="button"
+class="player-name"
+id="name1"
+aria-label="Edit player 2 name"
+>PLAYER 2</button>
+
+<div class="score-line">
+<div class="score" id="score1" aria-label="Remaining score">501</div>
+<div class="score-label">SCORED<b id="scored1">0</b></div>
+</div>
+
+<div class="player-meta">
+<span class="legs" id="legs1">LEGS 0</span>
+<span id="playerState1">WAITING</span>
+</div>
+
+<div class="reach" id="reach1">Finish possible</div>
+
+</article>
+
+</section>
+
+<!-- CURRENT TURN -->
+
+<section class="panel turn" id="turnPanel" aria-label="Current visit">
+
+<div class="turn-header">
+
+<div class="turn-title" id="turnTitle">
+PLAYER 1 TO THROW
+</div>
+
+<div class="leg-label" id="legLabel">
+LEG 1
+</div>
+
+</div>
+
+<div class="visit-row">
+
+<div class="info">
+<small>VISIT START</small>
+<strong id="visitStart">501</strong>
+</div>
+
+<div class="info">
+<small>VISIT SCORE</small>
+<strong id="visitScore">0</strong>
+</div>
+
+</div>
+
+<div class="darts" id="darts" aria-label="Three darts in current visit"></div>
+
+<div class="advice" aria-live="polite">
+
+<div class="advice-top">
+<span class="advice-mode" id="adviceMode">INTELLIGENT CHECKOUT</span>
+<span class="advice-available" id="adviceAvailable"></span>
+</div>
+
+<div class="route" id="route"></div>
+
+<div class="advice-detail" id="adviceDetail"></div>
+
+</div>
+
+<p class="message" id="message" role="status"></p>
+
+</section>
+
+<!-- SHARED DARTBOARD -->
+
+<section class="panel board-panel" aria-label="Shared dartboard">
+
+<div class="board-top">
+<strong>SHARED DARTBOARD</strong>
+<span>Purple beds are locked for both players</span>
+</div>
+
+<div class="board-wrap" id="boardWrap">
+
+<svg
+id="board"
+viewBox="0 0 600 600"
+preserveAspectRatio="xMidYMid meet"
+xmlns="http://www.w3.org/2000/svg"
+role="img"
+aria-label="Interactive dartboard. Tap to magnify, then tap the exact landing area."
+></svg>
+
+</div>
+
+<div class="board-status" aria-label="Remaining scoring beds">
+
+<div class="board-stat open">
+<small>OPEN</small>
+<b id="openCount">82</b>
+</div>
+
+<div class="board-stat locked">
+<small>LOCKED</small>
+<b id="lockedCount">0</b>
+</div>
+
+<div class="board-stat">
+<small>DOUBLE OUTS</small>
+<b id="doubleCount">21</b>
+</div>
+
+</div>
+
+<div class="board-bottom">
+
+<p id="instruction">
+Tap the board to magnify the landing area.
+</p>
+
+<div class="board-actions">
+
+<button
+type="button"
+class="btn"
+id="back"
+hidden
+>BACK</button>
+
+<button
+type="button"
+class="btn miss"
+id="miss"
+>MISS</button>
+
+</div>
+
+</div>
+
+</section>
+
+<!-- GAME CONTROLS -->
+
+<section class="panel controls" aria-label="Game controls">
+
+<button type="button" class="btn" id="undo">
+UNDO
+</button>
+
+<button type="button" class="btn primary" id="newLeg" disabled>
+NEW LEG
+</button>
+
+<button type="button" class="btn" id="newGame">
+NEW GAME
+</button>
+
+<button type="button" class="btn" id="rules">
+RULES
+</button>
+
+<button type="button" class="btn" id="statistics">
+STATISTICS
+</button>
+
+</section>
+
+</main>
+
+<footer>
+DARTS ACADEMY · One board. Two players. Disappearing targets.
+</footer>
+
+<!-- GAME RULES -->
+
+<dialog id="rulesDialog">
+
+<h2>LOCKOUT 501 — RULES</h2>
+
+<ul>
+
+<li>
+Two players start on 501. Throw three darts per visit.
+Finish on an available double or inner bull.
+</li>
+
+<li>
+All 82 scoring beds are shared. The first hit on a bed
+scores its value and permanently locks it for BOTH
+players until the next leg.
+</li>
+
+<li>
+Big/outer singles (S) and little/inner singles (LS)
+are separate beds. Outer bull (25) and inner bull
+(BULL, 50) are separate beds.
+</li>
+
+<li>
+A miss or hit on a purple locked bed scores zero
+and still consumes a dart.
+</li>
+
+<li>
+Standard bust rules apply: below zero, leaving one,
+or reaching zero without a double. Restore the score
+to the start of the visit and end the turn.
+Beds hit during a bust stay locked.
+</li>
+
+<li>
+A valid double-out wins immediately. After every dart,
+if neither player can finish using the remaining
+distinct beds, even across future visits, the player
+with the highest total points scored wins the leg
+(lowest remaining score). Equal scores draw the leg.
+</li>
+
+<li>
+In a drawn leg neither player receives a leg win.
+NEW LEG restores all beds and both scores,
+keeps the wins, and alternates the first thrower.
+</li>
+
+<li>
+Checkout advice assumes nobody else removes its
+suggested beds. It updates after every dart.
+S means big single and LS means little single.
+</li>
+
+<li>
+Tap the board once to magnify and again to score.
+BACK or ESC cancels magnification.
+UNDO restores the last dart and its locked bed,
+including on a bust or winning dart.
+</li>
+
+</ul>
+
+<div class="dialog-actions">
+<button class="btn primary" data-close="rulesDialog">CLOSE</button>
+</div>
+
+</dialog>
+
+<!-- NEW GAME CONFIRMATION -->
+
+<dialog id="newDialog">
+
+<h2>START A NEW GAME?</h2>
+
+<p>
+This resets scores, locked beds, leg wins, draws
+and session statistics. Player names are retained.
+</p>
+
+<div class="dialog-actions">
+<button class="btn" data-close="newDialog">CANCEL</button>
+<button class="btn primary" id="confirmNew">NEW GAME</button>
+</div>
+
+</dialog>
+
+<!-- PLAYER NAME EDITOR -->
+
+<dialog id="nameDialog">
+
+<form id="nameForm">
+
+<h2>Edit player name</h2>
+
+<label for="nameInput" class="section-label">
+PLAYER NAME
+</label>
+
+<input
+id="nameInput"
+maxlength="24"
+autocomplete="off"
+required
+>
+
+<div class="dialog-actions">
+
+<button
+type="button"
+class="btn"
+data-close="nameDialog"
+>CANCEL</button>
+
+<button type="submit" class="btn primary">
+SAVE
+</button>
+
+</div>
+
+</form>
+
+</dialog>
+
+<!-- SESSION STATISTICS -->
+
+<dialog id="statsDialog">
+
+<h2>SESSION STATISTICS</h2>
+
+<p id="sessionSummary"></p>
+
+<table class="stat-table">
+
+<thead>
+<tr>
+<th>Statistic</th>
+<th id="statName0">PLAYER 1</th>
+<th id="statName1">PLAYER 2</th>
+</tr>
+</thead>
+
+<tbody id="statsBody"></tbody>
+
+</table>
+
+<div class="dialog-actions">
+<button class="btn primary" data-close="statsDialog">CLOSE</button>
+</div>
+
+</dialog>
+
+<script>
+"use strict";
+
+/* ========================================
+STANDARD DARTBOARD GEOMETRY
+======================================== */
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const R={
+outer:250,
+doubleInner:230,
+trebleOuter:157.35,
+trebleInner:135,
+outerBull:23.38,
+bull:9.34
+};
+
+const FULL_VIEW="0 0 600 600";
+
+const COLOURS=[
+"#2584ee",
+"#ffd400"
+];
+
+const $=id=>document.getElementById(id);
+
+const svg=$("board");
+
+const NS="http://www.w3.org/2000/svg";
+
+/* ========================================
+ALL 82 INDIVIDUAL SCORING BEDS
+======================================== */
+
+const BEDS=[];
+const BY_ID=new Map();
+
+function bed(
+id,n,m,label,kind,colour,i,inner,outer
+){
+
+const b={
+id,
+n,
+m,
+label,
+kind,
+colour,
+i,
+inner,
+outer,
+value:n*m,
+finish:kind==="D"||kind==="BULL"
+};
+
+BEDS.push(b);
+
+BY_ID.set(id,b);
+
+return b;
+
+}
+
+for(let i=0;i<20;i++){
+
+const n=ORDER[i];
+
+const single=i%2===0
+?"#171717"
+:"#e9e7dd";
+
+const multi=i%2===0
+?"#c72c32"
+:"#218b50";
+
+bed(
+"LS"+n,n,1,"LS"+n,"LS",
+single,i,R.outerBull,R.trebleInner
+);
+
+bed(
+"T"+n,n,3,"T"+n,"T",
+multi,i,R.trebleInner,R.trebleOuter
+);
+
+bed(
+"S"+n,n,1,"S"+n,"S",
+single,i,R.trebleOuter,R.doubleInner
+);
+
+bed(
+"D"+n,n,2,"D"+n,"D",
+multi,i,R.doubleInner,R.outer
+);
+
+}
+
+bed(
+"25",25,1,"25","25",
+"#c72c32",-1,R.bull,R.outerBull
+);
+
+bed(
+"BULL",25,2,"BULL","BULL",
+"#218b50",-1,0,R.bull
+);
+
+/* ========================================
+GAME STATE
+======================================== */
+
+const EMPTY_STATS=()=>({
+
+darts:0,
+
+points:0,
+
+locked:0,
+
+blocked:0,
+
+misses:0,
+
+busts:0,
+
+checkouts:0
+
+});
+
+let names=["PLAYER 1","PLAYER 2"];
+
+let state;
+
+let history=[];
+
+let zoomed=false;
+
+let view=[0,0,600,600];
+
+let nameIndex=0;
+
+let cachedKey="";
+
+let cachedPlans=null;
+
+let lastAdvice=null;
+
+function freshLeg(
+starter=0,
+leg=1,
+legs=[0,0],
+draws=0,
+stats=[EMPTY_STATS(),EMPTY_STATS()]
+){
+
+return {
+
+scores:[501,501],
+
+legs:[...legs],
+
+draws,
+
+stats:stats.map(s=>({...s})),
+
+starter,
+
+leg,
+
+active:starter,
+
+visitStart:501,
+
+darts:[],
+
+locked:[],
+
+markers:[],
+
+previousVisit:false,
+
+over:false,
+
+winner:null,
+
+reason:"",
+
+message:
+names[starter]+
+" starts. Every scoring hit locks that bed for both players.",
+
+tone:""
+
+};
+
+}
+
+state=freshLeg();
+
+function getOpen(locked=state.locked){
+
+const used=new Set(locked);
+
+return BEDS.filter(b=>!used.has(b.id));
+
+}
+
+/* ========================================
+DRAW SVG DARTBOARD
+======================================== */
+
+function polar(r,a){
+
+const t=a*Math.PI/180;
+
+return {
+x:300+r*Math.sin(t),
+y:300-r*Math.cos(t)
+};
+
+}
+
+function ringPath(inner,outer,a,b){
+
+const p=polar(outer,a);
+
+const q=polar(outer,b);
+
+const r=polar(inner,b);
+
+const s=polar(inner,a);
+
+return `
+M ${p.x} ${p.y}
+A ${outer} ${outer} 0 0 1 ${q.x} ${q.y}
+L ${r.x} ${r.y}
+A ${inner} ${inner} 0 0 0 ${s.x} ${s.y}
+Z
+`;
+
+}
+
+function make(tag,attrs={},parent=svg){
+
+const e=document.createElementNS(NS,tag);
+
+for(const [k,v] of Object.entries(attrs)){
+
+e.setAttribute(k,v);
+
+}
+
+parent.appendChild(e);
+
+return e;
+
+}
+
+const bedNodes=new Map();
+
+function buildBoard(){
+
+svg.replaceChildren();
+
+make("circle",{
+
+cx:300,
+
+cy:300,
+
+r:298,
+
+fill:"#101417",
+
+stroke:"#343e49",
+
+"stroke-width":1
+
+});
+
+make("circle",{
+
+cx:300,
+
+cy:300,
+
+r:290,
+
+fill:"#101417"
+
+});
+
+for(const b of BEDS.filter(b=>b.i>=0)){
+
+const node=make("path",{
+
+d:ringPath(
+b.inner,
+b.outer,
+b.i*18-9,
+b.i*18+9
+),
+
+fill:b.colour,
+
+stroke:"#aaaaaa",
+
+"stroke-width":0.9,
+
+"data-bed":b.id
+
+});
+
+bedNodes.set(b.id,node);
+
+}
+
+for(const id of ["25","BULL"]){
+
+const b=BY_ID.get(id);
+
+const node=make("circle",{
+
+cx:300,
+
+cy:300,
+
+r:b.outer,
+
+fill:b.colour,
+
+stroke:"#aaaaaa",
+
+"stroke-width":0.9,
+
+"data-bed":id
+
+});
+
+bedNodes.set(id,node);
+
+}
+
+for(let i=0;i<20;i++){
+
+const q=polar(273,i*18);
+
+const t=make("text",{
+
+x:q.x,
+
+y:q.y,
+
+fill:"#f4f7fa",
+
+"font-size":23,
+
+"font-weight":900,
+
+"text-anchor":"middle",
+
+"dominant-baseline":"central",
+
+"pointer-events":"none"
+
+});
+
+t.textContent=ORDER[i];
+
+}
+
+make("g",{
+id:"aimOutline",
+"pointer-events":"none"
+});
+
+make("g",{
+id:"markers",
+"pointer-events":"none"
+});
+
+}
+
+function drawBoard(){
+
+const used=new Set(state.locked);
+
+for(const b of BEDS){
+
+const node=bedNodes.get(b.id);
+
+const locked=used.has(b.id);
+
+/*
+Locked scoring beds are solid bright
+purple, clearly distinguishable from
+all normal dartboard colours.
+*/
+
+node.setAttribute(
+"fill",
+locked?"#e33cff":b.colour
+);
+
+node.setAttribute(
+"stroke",
+locked?"#f7d2ff":"#aaaaaa"
+);
+
+node.setAttribute(
+"data-locked",
+String(locked)
+);
+
+}
+
+/* Recommended target outline */
+
+const aim=$("aimOutline");
+
+aim.replaceChildren();
+
+const b=lastAdvice?.route?.[0];
+
+if(b&&!used.has(b.id)&&!state.over){
+
+const attrs={
+
+fill:"none",
+
+stroke:"#d9ff74",
+
+"stroke-width":2.2,
+
+"stroke-linejoin":"round",
+
+"stroke-opacity":.95
+
+};
+
+if(b.i>=0){
+
+make("path",{
+
+...attrs,
+
+d:ringPath(
+b.inner+1,
+b.outer-1,
+b.i*18-8.7,
+b.i*18+8.7
+)
+
+},aim);
+
+}else if(b.id==="25"){
+
+make("circle",{
+
+...attrs,
+
+cx:300,
+
+cy:300,
+
+r:R.outerBull-1.2
+
+},aim);
+
+make("circle",{
+
+...attrs,
+
+cx:300,
+
+cy:300,
+
+r:R.bull+1.2
+
+},aim);
+
+}else{
+
+make("circle",{
+
+...attrs,
+
+cx:300,
+
+cy:300,
+
+r:R.bull-1.2
+
+},aim);
+
+}
+
+}
+
+/* Dart landing markers */
+
+const layer=$("markers");
+
+layer.replaceChildren();
+
+for(const m of state.markers){
+
+make("circle",{
+
+cx:m.x,
+
+cy:m.y,
+
+r:5.6,
+
+fill:COLOURS[m.player],
+
+stroke:"#f4f7fa",
+
+"stroke-width":1.4
+
+},layer);
+
+}
+
+}
+
+/* ========================================
+ACCURATE SCORING
+======================================== */
+
+function scoreAt(x,y){
+
+const r=Math.hypot(x-300,y-300);
+
+if(r>R.outer)return null;
+
+if(r<=R.bull){
+return BY_ID.get("BULL");
+}
+
+if(r<=R.outerBull){
+return BY_ID.get("25");
+}
+
+let a=Math.atan2(
+x-300,
+300-y
+)*180/Math.PI;
+
+if(a<0)a+=360;
+
+const n=ORDER[
+Math.floor((a+9)/18)%20
+];
+
+const prefix=
+
+r>R.doubleInner?"D":
+
+r>R.trebleOuter?"S":
+
+r>=R.trebleInner?"T":
+
+"LS";
+
+return BY_ID.get(prefix+n);
+
+}
+
+/* ========================================
+INTELLIGENT CHECKOUT ENGINE
+
+Every available double is considered
+as a possible finishing target.
+
+A zero-one subset-sum algorithm checks
+whether the remaining score can be reached
+using DISTINCT available scoring beds.
+
+No scoring bed may appear twice.
+
+This determines mathematical checkout
+possibility across ANY number of visits.
+======================================== */
+
+const DOUBLE_ORDER=[
+20,16,18,12,10,8,14,6,4,2,
+1,3,5,7,9,11,13,15,17,19
+];
+
+function doubleRank(b){
+
+return b.kind==="BULL"
+?20
+:DOUBLE_ORDER.indexOf(b.n);
+
+}
+
+function shotQuality(b){
+
+return b.kind==="T"?45+b.value*1.2:
+
+b.kind==="S"?30+b.value:
+
+b.kind==="LS"?17+b.value:
+
+b.kind==="25"?20:
+
+b.kind==="BULL"?-20:
+
+5+b.value*.3;
+
+}
+
+function routeOrder(a,b){
+
+return shotQuality(b)-shotQuality(a)
+
+||b.value-a.value
+
+||a.id.localeCompare(b.id);
+
+}
+
+function makePlanner(open,limit=501){
+
+const doubles=open.filter(b=>b.finish);
+
+const tables=[];
+
+for(const finish of doubles){
+
+const length=
+Math.max(0,limit-finish.value)+1;
+
+const count=new Uint8Array(length);
+
+count.fill(255);
+
+count[0]=0;
+
+const quality=new Float64Array(length);
+
+quality.fill(-Infinity);
+
+quality[0]=0;
+
+/*
+Immutable linked paths prevent a
+previously used bed appearing twice.
+*/
+
+const path=new Array(length);
+
+path[0]=null;
+
+for(const b of open){
+
+if(b.id===finish.id)continue;
+
+for(
+let sum=length-1;
+sum>=b.value;
+sum--
+){
+
+const prev=sum-b.value;
+
+if(count[prev]===255)continue;
+
+const c=count[prev]+1;
+
+const q=
+quality[prev]+shotQuality(b);
+
+if(
+
+c<count[sum]||
+
+(
+c===count[sum]&&
+q>quality[sum]
+)
+
+){
+
+count[sum]=c;
+
+quality[sum]=q;
+
+path[sum]={
+
+b,
+
+prev:path[prev]
+
+};
+
+}
+
+}
+
+}
+
+tables.push({
+
+finish,
+
+count,
+
+quality,
+
+path
+
+});
+
+}
+
+function plan(score){
+
+if(
+!Number.isInteger(score)||
+score<2
+)return null;
+
+let best=null;
+
+for(const t of tables){
+
+const target=
+score-t.finish.value;
+
+if(
+
+target<0||
+
+target>=t.count.length||
+
+t.count[target]===255
+
+)continue;
+
+const length=t.count[target]+1;
+
+const rank=doubleRank(t.finish);
+
+const quality=
+t.quality[target]-rank*18;
+
+if(
+
+!best||
+
+length<best.length||
+
+(
+length===best.length&&
+quality>best.quality
+)
+
+){
+
+best={
+
+length,
+
+quality,
+
+t,
+
+target
+
+};
+
+}
+
+}
+
+if(!best)return null;
+
+const shots=[];
+
+let p=best.t.path[best.target];
+
+while(p){
+
+shots.push(p.b);
+
+p=p.prev;
+
+}
+
+shots.sort(routeOrder);
+
+shots.push(best.t.finish);
+
+return {
+
+route:shots,
+
+length:shots.length,
+
+finish:best.t.finish
+
+};
+
+}
+
+return {plan};
+
+}
+
+/* ========================================
+ONE, TWO AND THREE-DART CHECKOUTS
+======================================== */
+
+function availableByValue(open){
+
+const map=new Map();
+
+for(const b of open){
+
+if(!map.has(b.value)){
+
+map.set(b.value,[]);
+
+}
+
+map.get(b.value).push(b);
+
+}
+
+return map;
+
+}
+
+function directCandidates(
+score,
+darts,
+open,
+stopAtFirst=false
+){
+
+if(
+
+score<2||
+
+darts<1||
+
+score>60*(darts-1)+50
+
+)return [];
+
+const byValue=availableByValue(open);
+
+const out=[];
+
+for(const finish of open){
+
+if(!finish.finish)continue;
+
+const target=score-finish.value;
+
+/* One-dart checkout */
+
+if(target===0){
+
+out.push([finish]);
+
+if(stopAtFirst)return out;
+
+}
+
+if(darts<2||target<=0)continue;
+
+/* Two-dart checkout */
+
+for(const a of byValue.get(target)||[]){
+
+if(a.id!==finish.id){
+
+out.push([a,finish]);
+
+if(stopAtFirst)return out;
+
+}
+
+}
+
+if(darts<3)continue;
+
+/* Three-dart checkout */
+
+for(const a of open){
+
+if(
+
+a.id===finish.id||
+
+a.value>=target
+
+)continue;
+
+const needed=target-a.value;
+
+for(const b of byValue.get(needed)||[]){
+
+if(
+
+b.id===a.id||
+
+b.id===finish.id
+
+)continue;
+
+out.push([a,b,finish]);
+
+if(stopAtFirst)return out;
+
+}
+
+}
+
+}
+
+return out;
+
+}
+
+function plausibleSingles(b){
+
+if(b.i<0)return [];
+
+if(b.kind==="T"){
+
+return [
+
+"S"+b.n,
+
+"LS"+b.n
+
+];
+
+}
+
+if(b.kind==="D"){
+
+return [
+
+"S"+b.n,
+
+null
+
+];
+
+}
+
+return [
+
+b.kind==="S"
+?"LS"+b.n
+:"S"+b.n
+
+];
+
+}
+
+/* ========================================
+SELECT BEST PRACTICAL CHECKOUT
+======================================== */
+
+function chooseCheckout(score,darts,open){
+
+const candidates=
+directCandidates(score,darts,open);
+
+if(!candidates.length)return null;
+
+const shortest=Math.min(
+...candidates.map(r=>r.length)
+);
+
+const openIds=new Set(
+open.map(b=>b.id)
+);
+
+const fallbackCache=new Map();
+
+function fallbackValue(first){
+
+if(fallbackCache.has(first.id)){
+
+return fallbackCache.get(first.id);
+
+}
+
+let scoreBonus=0;
+
+for(const id of plausibleSingles(first)){
+
+const hit=
+
+id&&openIds.has(id)
+
+?BY_ID.get(id)
+
+:null;
+
+const remaining=
+score-(hit?hit.value:0);
+
+const after=hit
+
+?open.filter(b=>b.id!==hit.id)
+
+:open;
+
+if(
+
+remaining>1&&
+
+directCandidates(
+remaining,
+darts-1,
+after,
+true
+).length
+
+){
+
+scoreBonus+=30;
+
+}
+
+}
+
+fallbackCache.set(
+first.id,
+scoreBonus
+);
+
+return scoreBonus;
+
+}
+
+let best=null;
+
+let bestQuality=-Infinity;
+
+for(const route of candidates){
+
+if(route.length!==shortest)continue;
+
+let q=-25*doubleRank(route.at(-1));
+
+for(let i=0;i<route.length-1;i++){
+
+q+=shotQuality(route[i])*
+(i===0?1.05:.85);
+
+/*
+Avoid unnecessarily locking other
+doubles while setting up a finish.
+*/
+
+if(
+
+route[i].kind==="D"||
+
+route[i].kind==="BULL"
+
+){
+
+q-=30;
+
+}
+
+}
+
+if(route.length>1){
+
+q+=fallbackValue(route[0]);
+
+}
+
+if(q>bestQuality){
+
+bestQuality=q;
+
+best=route;
+
+}
+
+}
+
+return best;
+
+}
+
+/* ========================================
+CALCULATE BOTH PLAYERS' POSSIBLE FINISHES
+======================================== */
+
+function getPlans(){
+
+const key=
+
+state.locked.slice().sort().join("|")+
+
+";"+
+
+state.scores.join(",");
+
+if(key!==cachedKey){
+
+const open=getOpen();
+
+const planner=makePlanner(
+open,
+Math.max(...state.scores,2)
+);
+
+cachedPlans={
+
+open,
+
+plans:state.scores.map(
+s=>planner.plan(s)
+)
+
+};
+
+cachedKey=key;
+
+}
+
+return cachedPlans;
+
+}
+
+/* ========================================
+INTELLIGENT TARGET ADVICE
+======================================== */
+
+function adviceFor(open,plan){
+
+if(state.over){
+
+return {
+
+mode:
+
+state.reason==="checkout"
+
+?"CHECKOUT COMPLETE"
+
+:state.reason==="draw"
+
+?"DRAWN LEG"
+
+:"LEG COMPLETE",
+
+route:[],
+
+detail:
+
+state.winner===null
+
+?"Neither player receives a leg win."
+
+:"Select NEW LEG to restore the entire board."
+
+};
+
+}
+
+const remaining=
+state.scores[state.active];
+
+const darts=
+3-state.darts.length;
+
+/*
+If a checkout is impossible for the
+current player, but the opponent can
+still finish, recommend scoring shots.
+*/
+
+if(!plan){
+
+const safe=open.filter(
+b=>remaining-b.value>=2
+).sort(
+(a,b)=>b.value-a.value||
+routeOrder(a,b)
+);
+
+return {
+
+mode:"NO POSSIBLE CHECKOUT",
+
+route:safe.slice(0,1),
+
+detail:safe.length
+
+?"Reduce your remaining score while your opponent can still finish."
+
+:"No safe scoring bed remains. Aim for a miss to avoid a bust."
+
+};
+
+}
+
+const checkout=
+chooseCheckout(remaining,darts,open);
+
+if(checkout){
+
+return {
+
+mode:"CHECKOUT",
+
+route:checkout,
+
+detail:
+
+"Finish "+remaining+
+
+" in "+checkout.length+
+
+" dart"+(checkout.length===1?"":"s")+
+
+" · "+checkout.at(-1).label+
+
+" to win."
+
+};
+
+}
+
+const route=
+plan.route.slice(0,darts);
+
+const leave=
+remaining-route.reduce(
+(sum,b)=>sum+b.value,
+0
+);
+
+return {
+
+mode:"INTELLIGENT SETUP",
+
+route,
+
+detail:
+
+"Aim to leave "+leave+
+
+" · shortest possible finish: "+
+
+plan.length+
+
+" darts, ending "+
+
+plan.finish.label+
+
+". Beds must remain open."
+
+};
+
+}
+
+/* ========================================
+COMPLETE UNDO SNAPSHOTS
+======================================== */
+
+function snapshot(){
+
+history.push(
+JSON.parse(JSON.stringify(state))
+);
+
+}
+
+/* ========================================
+WINNING CONDITIONS
+======================================== */
+
+function conclude(winner,reason){
+
+state.over=true;
+
+state.winner=winner;
+
+state.reason=reason;
+
+if(winner===null){
+
+state.draws++;
+
+state.message=
+
+"Drawn leg — neither player can finish and the scores are level.";
+
+}else{
+
+state.legs[winner]++;
+
+if(reason==="checkout"){
+
+state.message=
+
+names[winner]+
+
+" wins with a valid double-out!";
+
+}else{
+
+state.message=
+
+names[winner]+
+
+" wins with "+
+
+(501-state.scores[winner])+
+
+" points scored. No checkout remains for either player.";
+
+}
+
+}
+
+state.tone="win";
+
+}
+
+/* ========================================
+MATHEMATICAL LOCKOUT DETECTION
+======================================== */
+
+function endIfImpossible(){
+
+const {plans}=getPlans();
+
+/*
+Continue if either player can still
+mathematically achieve a double-out.
+*/
+
+if(plans[0]||plans[1])return false;
+
+const [a,b]=state.scores;
+
+/*
+Highest points scored wins.
+
+As the scores count down from 501,
+the lower remaining score wins.
+*/
+
+conclude(
+
+a===b?null:a<b?0:1,
+
+a===b?"draw":"lockout"
+
+);
+
+return true;
+
+}
+
+/* ========================================
+CHANGE ACTIVE PLAYER
+======================================== */
+
+function startNextVisit(){
+
+state.active=1-state.active;
+
+state.visitStart=
+state.scores[state.active];
+
+state.darts=[];
+
+state.previousVisit=true;
+
+}
+
+/* ========================================
+RECORD A DART
+======================================== */
+
+function recordDart(b,point=null){
+
+if(state.over)return;
+
+snapshot();
+
+if(state.previousVisit){
+
+state.markers=[];
+
+state.previousVisit=false;
+
+}
+
+const p=state.active;
+
+const stats=state.stats[p];
+
+stats.darts++;
+
+const blocked=
+b&&state.locked.includes(b.id);
+
+const value=
+b&&!blocked?b.value:0;
+
+/*
+A newly hit scoring bed immediately
+locks for BOTH players.
+*/
+
+if(b&&!blocked){
+
+state.locked.push(b.id);
+
+stats.locked++;
+
+}else if(blocked){
+
+stats.blocked++;
+
+}else{
+
+stats.misses++;
+
+}
+
+if(point){
+
+state.markers.push({
+
+x:point.x,
+
+y:point.y,
+
+player:p
+
+});
+
+}
+
+const next=
+state.scores[p]-value;
+
+/* Standard 501 bust conditions */
+
+const bust=
+
+next<0||
+
+next===1||
+
+(
+next===0&&
+!(b&&b.finish&&!blocked)
+);
+
+state.darts.push({
+
+label:b?b.label:"MISS",
+
+value,
+
+blocked:!!blocked,
+
+bust,
+
+miss:!b
+
+});
+
+if(bust){
+
+/*
+Restore the score but NEVER restore
+scoring beds hit during the visit.
+*/
+
+state.scores[p]=state.visitStart;
+
+stats.busts++;
+
+state.message=
+
+names[p]+
+
+" BUST — score restored to "+
+
+state.visitStart+
+
+". "+
+
+(value?b.label+" stays locked.":"");
+
+state.tone="bad";
+
+}else{
+
+state.scores[p]=next;
+
+state.message=blocked
+
+?b.label+" is locked — 0 points."
+
+:b
+
+?b.label+" · "+value+
+" points. Locked for both players."
+
+:"Miss — 0 points.";
+
+state.tone=
+blocked?"bad":b?"good":"";
+
+}
+
+/* Valid checkout immediately wins */
+
+if(!bust&&next===0){
+
+stats.points+=state.visitStart;
+
+stats.checkouts++;
+
+conclude(p,"checkout");
+
+}else{
+
+/*
+Recalculate checkout possibilities
+after EVERY recorded dart.
+
+A bust may restore a possible route,
+so detection happens after restoring
+the score but not the scoring beds.
+*/
+
+const end=endIfImpossible();
+
+if(end){
+
+stats.points+=
+state.visitStart-state.scores[p];
+
+}else if(
+
+bust||
+
+state.darts.length===3
+
+){
+
+stats.points+=
+state.visitStart-state.scores[p];
+
+startNextVisit();
+
+}
+
+}
+
+returnToNormal();
+
+render();
+
+}
+
+/* ========================================
+UNDO, NEW LEG AND NEW GAME
+======================================== */
+
+function undo(){
+
+if(zoomed){
+
+returnToNormal();
+
+render();
+
+return;
+
+}
+
+if(!history.length)return;
+
+state=history.pop();
+
+cachedKey="";
+
+render();
+
+}
+
+function newLeg(){
+
+if(!state.over)return;
+
+state=freshLeg(
+
+1-state.starter,
+
+state.leg+1,
+
+state.legs,
+
+state.draws,
+
+state.stats
+
+);
+
+history=[];
+
+cachedKey="";
+
+returnToNormal();
+
+render();
+
+}
+
+function newGame(){
+
+state=freshLeg();
+
+history=[];
+
+cachedKey="";
+
+returnToNormal();
+
+render();
+
+}
+
+/* ========================================
+RENDER CHECKOUT ADVICE
+======================================== */
+
+function renderAdvice(advice){
+
+$("adviceMode").textContent=advice.mode;
+
+$("adviceAvailable").textContent=
+
+state.over
+
+?""
+
+:(3-state.darts.length)+
+" dart"+
+(3-state.darts.length===1?"":"s")+
+" left";
+
+$("route").replaceChildren();
+
+advice.route.forEach((b,i)=>{
+
+if(i){
+
+const a=document.createElement("span");
+
+a.className="route-arrow";
+
+a.textContent="›";
+
+$("route").append(a);
+
+}
+
+const chip=document.createElement("span");
+
+chip.className="route-chip";
+
+chip.textContent=b.label;
+
+chip.title=
+
+b.kind==="S"
+
+?"Big single "+b.n
+
+:b.kind==="LS"
+
+?"Little single "+b.n
+
+:b.label;
+
+$("route").append(chip);
+
+});
+
+$("route").hidden=!advice.route.length;
+
+$("adviceDetail").textContent=advice.detail;
+
+}
+
+/* ========================================
+UPDATE USER INTERFACE
+======================================== */
+
+function render(){
+
+const {open,plans}=getPlans();
+
+for(let i=0;i<2;i++){
+
+$("name"+i).textContent=names[i];
+
+$("score"+i).textContent=state.scores[i];
+
+$("scored"+i).textContent=
+501-state.scores[i];
+
+$("legs"+i).textContent=
+"LEGS "+state.legs[i];
+
+$("player"+i).classList.toggle(
+
+"active",
+
+!state.over&&state.active===i
+
+);
+
+$("player"+i).classList.toggle(
+
+"winner",
+
+state.over&&state.winner===i
+
+);
+
+$("playerState"+i).textContent=
+
+state.over
+
+?(
+
+state.winner===i
+
+?"WINNER"
+
+:state.winner===null
+
+?"DRAW"
+
+:"LEG END"
+
+)
+
+:state.active===i
+
+?"THROWING"
+
+:"WAITING";
+
+const r=$("reach"+i);
+
+r.textContent=
+
+state.over&&state.winner===i
+
+?"Leg won"
+
+:plans[i]
+
+?"Finish possible · "+
+plans[i].length+
+" darts min."
+
+:"No possible checkout";
+
+r.classList.toggle(
+
+"dead",
+
+!plans[i]&&
+!(state.over&&state.winner===i)
+
+);
+
+}
+
+$("turnPanel").style.setProperty(
+
+"--active",
+
+COLOURS[state.winner??state.active]
+
+);
+
+$("turnTitle").textContent=
+
+state.over
+
+?(
+
+state.winner===null
+
+?"DRAWN LEG"
+
+:names[state.winner]+" WINS!"
+
+)
+
+:names[state.active]+" TO THROW";
+
+$("legLabel").textContent=
+
+"LEG "+state.leg+
+
+(
+
+state.draws
+
+?" · "+state.draws+
+" DRAW"+(state.draws===1?"":"S")
+
+:""
+
+);
+
+$("visitStart").textContent=state.visitStart;
+
+$("visitScore").textContent=
+state.visitStart-state.scores[state.active];
+
+const darts=$("darts");
+
+darts.replaceChildren();
+
+for(let i=0;i<3;i++){
+
+const d=state.darts[i];
+
+const e=document.createElement("div");
+
+const strong=document.createElement("strong");
+
+const span=document.createElement("span");
+
+e.className=
+
+"dart"+
+
+(
+
+!state.over&&i===state.darts.length
+
+?" next"
+
+:""
+
+)+
+
+(
+
+d&&(d.blocked||d.bust)
+
+?" bad"
+
+:""
+
+);
+
+strong.textContent=d?d.label:"—";
+
+span.textContent=
+
+d
+
+?(
+
+d.bust?"BUST":
+
+d.blocked?"LOCKED · 0":
+
+d.value+" POINTS"
+
+)
+
+:"DART "+(i+1);
+
+e.append(strong,span);
+
+darts.append(e);
+
+}
+
+$("message").textContent=state.message;
+
+$("message").className=
+"message "+state.tone;
+
+$("openCount").textContent=open.length;
+
+$("lockedCount").textContent=
+state.locked.length;
+
+$("doubleCount").textContent=
+open.filter(b=>b.finish).length;
+
+$("undo").disabled=
+!history.length&&!zoomed;
+
+$("newLeg").disabled=!state.over;
+
+$("miss").disabled=state.over;
+
+$("back").hidden=!zoomed;
+
+svg.setAttribute(
+"aria-disabled",
+String(state.over)
+);
+
+$("instruction").textContent=
+
+state.over
+
+?"Leg complete. Start a new leg when ready."
+
+:zoomed
+
+?"Select the exact scoring bed."
+
+:"Tap the board to magnify the landing area.";
+
+lastAdvice=adviceFor(
+
+open,
+
+plans[state.active]
+
+);
+
+renderAdvice(lastAdvice);
+
+drawBoard();
+
+}
+
+/* ========================================
+STANDARD TWO-TAP MAGNIFICATION
+======================================== */
+
+function returnToNormal(){
+
+zoomed=false;
+
+view=[0,0,600,600];
+
+svg.setAttribute(
+"viewBox",
+FULL_VIEW
+);
+
+$("boardWrap").classList.remove("zoomed");
+
+}
+
+function startZoom(q){
+
+const size=190;
+
+const x=Math.max(
+
+0,
+
+Math.min(
+600-size,
+q.x-size/2
+)
+
+);
+
+const y=Math.max(
+
+0,
+
+Math.min(
+600-size,
+q.y-size/2
+)
+
+);
+
+zoomed=true;
+
+view=[x,y,size,size];
+
+svg.setAttribute(
+"viewBox",
+view.join(" ")
+);
+
+$("boardWrap").classList.add("zoomed");
+
+$("back").hidden=false;
+
+$("undo").disabled=false;
+
+$("instruction").textContent=
+"Select the exact scoring bed.";
+
+}
+
+function boardPoint(event){
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return null;
+
+const pt=svg.createSVGPoint();
+
+pt.x=event.clientX;
+
+pt.y=event.clientY;
+
+const q=pt.matrixTransform(
+matrix.inverse()
+);
+
+const [x,y,w,h]=view;
+
+if(
+
+q.x<x||
+
+q.x>x+w||
+
+q.y<y||
+
+q.y>y+h
+
+){
+
+return null;
+
+}
+
+return q;
+
+}
+
+let pointerStart=null;
+
+svg.addEventListener("pointerdown",e=>{
+
+if(
+
+state.over||
+
+!e.isPrimary||
+
+e.button!==0
+
+)return;
+
+e.preventDefault();
+
+const q=boardPoint(e);
+
+if(!q)return;
+
+pointerStart={
+
+id:e.pointerId,
+
+x:e.clientX,
+
+y:e.clientY
+
+};
+
+try{
+
+svg.setPointerCapture(e.pointerId);
+
+}catch{}
+
+});
+
+svg.addEventListener("pointerup",e=>{
+
+if(
+
+!e.isPrimary||
+
+!pointerStart||
+
+e.pointerId!==pointerStart.id
+
+)return;
+
+const p=pointerStart;
+
+pointerStart=null;
+
+e.preventDefault();
+
+if(
+
+state.over||
+
+Math.hypot(
+
+e.clientX-p.x,
+
+e.clientY-p.y
+
+)>12
+
+)return;
+
+const q=boardPoint(e);
+
+if(!q)return;
+
+if(!zoomed){
+
+startZoom(q);
+
+}else{
+
+recordDart(
+
+scoreAt(q.x,q.y),
+
+q
+
+);
+
+}
+
+});
+
+svg.addEventListener("pointercancel",()=>{
+
+pointerStart=null;
+
+});
+
+/* ========================================
+BUTTONS AND MODALS
+======================================== */
+
+$("back").onclick=()=>{
+
+returnToNormal();
+
+render();
+
+};
+
+$("undo").onclick=undo;
+
+$("miss").onclick=()=>recordDart(null);
+
+$("newLeg").onclick=newLeg;
+
+$("newGame").onclick=()=>
+$("newDialog").showModal();
+
+$("confirmNew").onclick=()=>{
+
+$("newDialog").close();
+
+newGame();
+
+};
+
+$("rules").onclick=()=>
+$("rulesDialog").showModal();
+
+document.addEventListener("keydown",e=>{
+
+if(
+
+e.key==="Escape"&&
+
+zoomed&&
+
+!document.querySelector("dialog[open]")
+
+){
+
+e.preventDefault();
+
+returnToNormal();
+
+render();
+
+}
+
+});
+
+document.querySelectorAll("[data-close]")
+.forEach(b=>{
+
+b.onclick=()=>$(b.dataset.close).close();
+
+});
+
+/* ========================================
+PLAYER NAME EDITING
+======================================== */
+
+for(let i=0;i<2;i++){
+
+$("name"+i).onclick=()=>{
+
+nameIndex=i;
+
+$("nameInput").value=names[i];
+
+$("nameDialog").showModal();
+
+$("nameInput").select();
+
+};
+
+}
+
+$("nameForm").onsubmit=e=>{
+
+e.preventDefault();
+
+const n=$("nameInput").value.trim();
+
+if(n){
+
+names[nameIndex]=n;
+
+$("nameDialog").close();
+
+render();
+
+}
+
+};
+
+/* ========================================
+SESSION STATISTICS
+======================================== */
+
+$("statistics").onclick=()=>{
+
+$("sessionSummary").textContent=
+
+(
+
+state.legs[0]+
+
+state.legs[1]+
+
+state.draws
+
+)+
+
+" completed legs · "+
+
+state.draws+
+
+" draws";
+
+for(let i=0;i<2;i++){
+
+$("statName"+i).textContent=names[i];
+
+}
+
+const stats=state.stats.map((s,i)=>({
+
+...s,
+
+points:
+
+s.points+
+
+(
+
+!state.over&&i===state.active
+
+?state.visitStart-state.scores[i]
+
+:0
+
+)
+
+}));
+
+const rows=[
+
+["Legs won",...state.legs],
+
+["Darts thrown",...stats.map(s=>s.darts)],
+
+[
+
+"3-dart average",
+
+...stats.map(s=>
+
+s.darts
+
+?(s.points*3/s.darts).toFixed(2)
+
+:"0.00"
+
+)
+
+],
+
+["Targets locked",...stats.map(s=>s.locked)],
+
+["Locked-bed hits",...stats.map(s=>s.blocked)],
+
+["Misses",...stats.map(s=>s.misses)],
+
+["Busts",...stats.map(s=>s.busts)],
+
+["Checkouts",...stats.map(s=>s.checkouts)]
+
+];
+
+$("statsBody").replaceChildren();
+
+for(const row of rows){
+
+const tr=document.createElement("tr");
+
+row.forEach(c=>{
+
+const td=document.createElement("td");
+
+td.textContent=c;
+
+tr.append(td);
+
+});
+
+$("statsBody").append(tr);
+
+}
+
+$("statsDialog").showModal();
+
+};
+
+/* ========================================
+NATIVE FULL SCREEN AND IPHONE FALLBACK
+======================================== */
+
+let fitted=false;
+
+let nativeEntered=false;
+
+let fullscreenPending=false;
+
+const nativeElement=()=>
+
+document.fullscreenElement||
+
+document.webkitFullscreenElement||
+
+null;
+
+function setFitted(value){
+
+fitted=value;
+
+document.documentElement.classList.toggle(
+
+"fit-screen",
+
+value
+
+);
+
+$("fullscreen").setAttribute(
+
+"aria-pressed",
+
+String(value)
+
+);
+
+$("fullscreen").textContent=
+
+value
+
+?"⛶ EXIT FULL SCREEN"
+
+:"⛶ FULL SCREEN";
+
+}
+
+$("fullscreen").onclick=async()=>{
+
+if(fullscreenPending)return;
+
+fullscreenPending=true;
+
+try{
+
+if(fitted){
+
+if(nativeElement()){
+
+const exit=
+
+document.exitFullscreen||
+
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+
+await exit.call(document);
+
+}catch{}
+
+}
+
+}
+
+nativeEntered=false;
+
+setFitted(false);
+
+}else{
+
+setFitted(true);
+
+const request=
+
+document.documentElement.requestFullscreen||
+
+document.documentElement.webkitRequestFullscreen;
+
+if(request){
+
+try{
+
+await request.call(
+document.documentElement
+);
+
+nativeEntered=!!nativeElement();
+
+}catch{}
+
+}
+
+}
+
+}finally{
+
+fullscreenPending=false;
+
+}
+
+};
+
+function fullscreenChanged(){
+
+if(nativeElement()){
+
+nativeEntered=true;
+
+setFitted(true);
+
+}else if(nativeEntered){
+
+nativeEntered=false;
+
+setFitted(false);
+
+}
+
+}
+
+document.addEventListener(
+
+"fullscreenchange",
+
+fullscreenChanged
+
+);
+
+document.addEventListener(
+
+"webkitfullscreenchange",
+
+fullscreenChanged
+
+);
+
+/* ========================================
+INITIALISE GAME
+======================================== */
+
+buildBoard();
+
+render();
+
+</script>
+
+</body>
+</html>
+
