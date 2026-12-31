@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#091610">
+<title>DARTS ROULETTE | Darts Academy</title>
+<link rel="canonical" href="https://darts-academy.com/darts-roulette.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#091610;
+--panel:#10241c;
+--card:#0b1b15;
+--line:#405441;
+--text:#f8f4e5;
+--muted:#aabbad;
+--gold:#e8c472;
+--gold-light:#ffe8a6;
+--green:#70e4ad;
+--red:#ff7777;
+--accent:#d9ff74;
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-width:0}
+body{
+min-height:100vh;
+min-height:100dvh;
+display:flex;
+flex-direction:column;
+background:radial-gradient(ellipse at 20% 0%,#244b34,transparent 50%),var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+}
+header{
+background:#0b1b15;
+border-bottom:1px solid #6c5935;
+padding-top:env(safe-area-inset-top,0px);
+}
+.header-inner{
+max-width:1600px;
+margin:auto;
+padding:8px 12px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+}
+.brand,.head-actions{
+display:flex;
+align-items:center;
+gap:7px;
+}
+.brand{min-width:0}
+.logo{width:42px;height:42px;object-fit:contain}
+.brand small{
+font-size:10px;
+color:var(--gold);
+font-weight:900;
+letter-spacing:.1em;
+}
+h1{
+margin:2px 0 0;
+font-size:clamp(18px,3vw,29px);
+line-height:1;
+white-space:nowrap;
+}
+button,a,input{font-family:inherit}
+button,a{touch-action:manipulation}
+button{cursor:pointer}
+button:disabled{cursor:not-allowed;opacity:.38}
+button:focus-visible,a:focus-visible,input:focus-visible{
+outline:2px solid var(--gold-light);
+outline-offset:2px;
+}
+.btn{
+border:1px solid var(--line);
+border-radius:8px;
+padding:10px 12px;
+min-height:39px;
+background:var(--card);
+color:var(--text);
+font-size:12px;
+font-weight:900;
+text-decoration:none;
+white-space:nowrap;
+text-align:center;
+}
+.btn.primary{
+background:linear-gradient(#ffe7a3,#c89b4b);
+border-color:#e8c472;
+color:#22180b;
+font-size:15px;
+}
+main{
+width:100%;
+max-width:1500px;
+margin:auto;
+padding:10px;
+flex:1;
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(310px,390px);
+grid-template-rows:auto minmax(0,1fr) auto;
+grid-template-areas:
+"board players"
+"board turn"
+"board controls";
+gap:9px;
+min-height:0;
+min-width:0;
+}
+.panel{
+background:linear-gradient(145deg,#172b21,#0c1f17);
+border:1px solid #675837;
+border-radius:12px;
+padding:9px;
+min-height:0;
+min-width:0;
+}
+.board-panel{
+grid-area:board;
+display:flex;
+flex-direction:column;
+}
+.surface-head,.surface-foot,.heading,.bet-line,.points{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:6px;
+}
+.surface-head{padding:2px 3px 7px}
+.surface-head strong,.heading strong{
+font-size:12px;
+color:var(--gold);
+font-weight:900;
+letter-spacing:.055em;
+}
+.surface-head span,.surface-foot span,.heading span{
+font-size:11px;
+color:var(--muted);
+}
+.surface-foot{padding:5px 2px 0;min-height:21px}
+.board-wrap{
+position:relative;
+flex:1;
+min-height:0;
+min-width:0;
+display:grid;
+place-items:center;
+aspect-ratio:1;
+max-height:calc(100dvh - 135px);
+}
+#wheel,#dartboard{
+display:block;
+width:100%;
+height:100%;
+touch-action:none;
+user-select:none;
+cursor:zoom-in;
+}
+[hidden]{display:none!important}
+.players{
+grid-area:players;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px;
+}
+.player{
+background:var(--card);
+border:1px solid var(--line);
+border-top:3px solid var(--pc);
+border-radius:10px;
+padding:7px;
+min-width:0;
+}
+.player.active{
+border-color:var(--pc);
+box-shadow:inset 0 0 0 1px var(--pc);
+}
+.player.winner{
+box-shadow:0 0 0 2px var(--gold);
+}
+.player-name{
+font-size:12px;
+font-weight:900;
+color:var(--pc);
+background:transparent;
+border:0;
+width:100%;
+min-width:0;
+padding:2px 0;
+}
+.balance{
+font-size:clamp(32px,5vw,48px);
+font-weight:900;
+color:var(--gold-light);
+line-height:1.05;
+font-variant-numeric:tabular-nums;
+}
+.label{
+font-size:10px;
+font-weight:900;
+letter-spacing:.06em;
+color:var(--muted);
+}
+.net{
+min-height:14px;
+font-size:11px;
+font-weight:bold;
+color:var(--muted);
+margin-top:4px;
+}
+.net.win{color:var(--green)}
+.net.lose{color:var(--red)}
+.colours{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:4px;
+margin:6px 0;
+}
+.colour{
+border:2px solid #676759;
+border-radius:6px;
+min-height:33px;
+color:white;
+font-size:11px;
+font-weight:900;
+}
+.colour.red{background:#a71c30}
+.colour.black{background:#171b20}
+.selected{
+border-color:var(--gold-light)!important;
+box-shadow:0 0 0 1px var(--gold);
+}
+.chips{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:4px;
+justify-items:center;
+}
+.chip{
+width:32px;
+height:32px;
+border:2px dashed #aa8858;
+border-radius:50%;
+font-size:12px;
+font-weight:900;
+background:#f0dba2;
+color:#32220d;
+}
+.chip:nth-child(2){background:#b93144;color:white}
+.chip:nth-child(3){background:#30485d;color:white}
+.chip:nth-child(4){background:#347e54;color:white}
+.bet-line{margin-top:6px}
+.stake{
+font-size:11px;
+color:var(--gold);
+font-weight:bold;
+}
+.clear{min-height:24px;padding:4px 6px;font-size:10px}
+.turn{
+grid-area:turn;
+display:flex;
+flex-direction:column;
+gap:7px;
+}
+.result{
+border:1px solid #776136;
+background:#091a13;
+border-radius:10px;
+padding:8px;
+text-align:center;
+}
+.result-top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+}
+#target{
+font-size:clamp(37px,5vw,60px);
+font-weight:900;
+color:var(--gold-light);
+line-height:1;
+}
+#targetName{font-size:12px;font-weight:bold;margin:3px 0}
+.result-colour{
+font-size:11px;
+font-weight:900;
+border:1px solid #9b8553;
+border-radius:5px;
+padding:3px 7px;
+}
+.result-colour.red{background:#a71c30}
+.result-colour.black{background:#171b20}
+.result-colour.green{background:#18753f}
+.points{
+border-top:1px solid #3c4b36;
+margin-top:5px;
+padding-top:5px;
+}
+.points b{font-size:21px;color:var(--gold)}
+.dart-slots{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+}
+.dart{
+border:1px solid var(--line);
+border-radius:7px;
+background:var(--card);
+padding:6px 3px;
+text-align:center;
+min-width:0;
+}
+.dart b{display:block;font-size:16px}
+.dart span{
+display:block;
+font-size:10px;
+color:var(--muted);
+margin-top:3px;
+}
+.dart.next{border-color:var(--accent)}
+.dart.hit{border-color:var(--green);background:#143b28}
+.dart.missed{border-color:#795050}
+#status{
+font-size:12px;
+line-height:1.32;
+color:var(--muted);
+margin:0;
+overflow-wrap:anywhere;
+}
+.controls{
+grid-area:controls;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:5px;
+}
+#spin,#miss{grid-column:1/-1;min-height:43px}
+#miss{background:#33251e;border-color:#9c684a}
+footer{
+text-align:center;
+font-size:11px;
+color:var(--muted);
+padding:7px;
+}
+dialog{
+width:min(94vw,470px);
+background:var(--panel);
+border:1px solid #927749;
+color:var(--text);
+border-radius:13px;
+padding:17px;
+}
+dialog::backdrop{background:#000b}
+dialog h2{font-size:20px;margin:0 0 10px}
+dialog p,dialog li{
+font-size:14px;
+line-height:1.45;
+color:var(--muted);
+}
+.actions{display:flex;justify-content:flex-end;gap:7px}
+
+/* RESPONSIVE LAYOUT */
+
+@media(max-width:849px) and (orientation:portrait){
+main{
+grid-template-columns:minmax(0,1fr);
+grid-template-rows:auto auto auto auto;
+grid-template-areas:"players" "turn" "board" "controls";
+gap:6px;
+padding:6px;
+}
+.board-wrap{max-height:none}
+.panel{padding:6px}
+.player{padding:5px}
+.balance{font-size:32px}
+.player-name{font-size:11px}
+.colour{min-height:29px}
+.chip{width:28px;height:28px;font-size:11px}
+.colours{margin:4px 0}
+.net{font-size:10px}
+.bet-line{margin-top:4px}
+.turn{gap:5px}
+.result{padding:5px}
+#target{font-size:36px}
+.points{margin-top:2px;padding-top:3px}
+.dart{padding:4px 2px}
+.dart b{font-size:14px}
+}
+@media(max-width:849px){
+.header-inner{padding:6px;gap:4px}
+.logo{width:30px;height:30px}
+.brand{gap:4px}
+.brand small{font-size:8px}
+h1{font-size:clamp(16px,4.2vw,24px)}
+.head-actions{gap:4px}
+.head-actions .btn{
+padding:7px 5px;
+font-size:10px;
+min-height:32px;
+}
+}
+@media(max-width:849px) and (orientation:landscape){
+main{
+grid-template-columns:minmax(0,1fr) minmax(250px,1fr);
+gap:5px;
+padding:5px;
+}
+.board-wrap{max-height:calc(100dvh - 100px)}
+.chip{width:27px;height:27px}
+.player{padding:4px}
+.balance{font-size:30px}
+.panel{padding:5px}
+}
+
+/* FULL SCREEN */
+
+html.fit-screen body{
+height:100vh;
+height:100dvh;
+min-height:0;
+display:grid;
+grid-template-rows:auto minmax(0,1fr);
+overflow:hidden;
+}
+html.fit-screen main{
+height:100%;
+min-height:0;
+margin:0 auto;
+padding:5px 5px max(5px,env(safe-area-inset-bottom));
+gap:5px;
+}
+html.fit-screen footer{display:none}
+html.fit-screen .board-wrap{
+aspect-ratio:auto;
+max-height:none;
+flex:1;
+}
+html.fit-screen #wheel,
+html.fit-screen #dartboard{
+position:absolute;
+inset:0;
+width:100%;
+height:100%;
+}
+html.fit-screen .turn{overflow:auto}
+
+@media(max-width:849px) and (orientation:portrait){
+html.fit-screen main{
+grid-template-rows:auto auto minmax(0,1fr) auto;
+}
+html.fit-screen .surface-head{display:none}
+html.fit-screen .surface-foot{min-height:0;font-size:10px}
+html.fit-screen .controls .btn{padding:6px;min-height:30px}
+html.fit-screen #spin,html.fit-screen #miss{min-height:33px}
+html.fit-screen .turn{max-height:32dvh}
+}
+@media(max-height:490px) and (orientation:landscape){
+html.fit-screen main{
+grid-template-columns:minmax(0,1.2fr) minmax(240px,1fr);
+grid-template-rows:auto minmax(0,1fr) auto;
+}
+html.fit-screen .surface-head{display:none}
+html.fit-screen .player{padding:3px}
+html.fit-screen .balance{font-size:25px}
+html.fit-screen .colour{min-height:24px}
+html.fit-screen .chip{width:25px;height:25px;font-size:10px}
+html.fit-screen .controls .btn{
+min-height:26px;
+padding:4px;
+font-size:10px;
+}
+html.fit-screen #target{font-size:32px}
+html.fit-screen .result{padding:4px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="header-inner">
+<div class="brand">
+<img class="logo"
+src="/images/darts-logo.webp"
+alt=""
+onerror="this.style.display='none'">
+
+<div>
+<small>DARTS ACADEMY</small>
+<h1>DARTS ROULETTE</h1>
+</div>
+</div>
+
+<div class="head-actions">
+<button class="btn" id="fullscreen" aria-pressed="false">
+⛶ FULL SCREEN
+</button>
+
+<a class="btn" href="https://darts-academy.com">
+HOME
+</a>
+</div>
+</div>
+</header>
+
+<main>
+
+<section class="panel board-panel">
+
+<div class="surface-head">
+<strong id="surfaceTitle">ROULETTE WHEEL</strong>
+<span id="surfaceDetail">61 POCKETS</span>
+</div>
+
+<div class="board-wrap">
+
+<svg id="wheel"
+viewBox="0 0 600 600"
+preserveAspectRatio="xMidYMid meet"
+role="img"
+aria-label="Roulette wheel">
+
+<defs>
+<radialGradient id="case" cx="42%" cy="30%" r="70%">
+<stop offset="0" stop-color="#dca66a"/>
+<stop offset=".55" stop-color="#6e3920"/>
+<stop offset="1" stop-color="#261410"/>
+</radialGradient>
+
+<linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+<stop offset="0" stop-color="#766030"/>
+<stop offset=".22" stop-color="#fff1bb"/>
+<stop offset=".45" stop-color="#b68a42"/>
+<stop offset=".72" stop-color="#f2d68d"/>
+<stop offset="1" stop-color="#75501f"/>
+</linearGradient>
+
+<radialGradient id="bowl" cx="38%" cy="27%" r="78%">
+<stop offset="0" stop-color="#315e45"/>
+<stop offset=".65" stop-color="#122f20"/>
+<stop offset="1" stop-color="#07150f"/>
+</radialGradient>
+
+<radialGradient id="ballPaint" cx="30%" cy="23%" r="78%">
+<stop offset="0" stop-color="#fff"/>
+<stop offset=".35" stop-color="#fffff3"/>
+<stop offset=".7" stop-color="#e8debd"/>
+<stop offset="1" stop-color="#817c69"/>
+</radialGradient>
+
+<radialGradient id="hub" cx="35%" cy="28%" r="80%">
+<stop offset="0" stop-color="#fff2ba"/>
+<stop offset=".35" stop-color="#d4a45b"/>
+<stop offset="1" stop-color="#6b451c"/>
+</radialGradient>
+</defs>
+
+<circle cx="300" cy="300" r="298"
+fill="url(#case)" stroke="#362319" stroke-width="2"/>
+
+<circle cx="300" cy="300" r="290"
+fill="none" stroke="url(#brass)" stroke-width="4"/>
+
+<circle cx="300" cy="300" r="279"
+fill="#1e160e" stroke="#b78d4b" stroke-width="2"/>
+
+<circle cx="300" cy="300" r="274"
+fill="none" stroke="#5b4729" stroke-width="2"/>
+
+<circle cx="300" cy="300" r="265"
+fill="#201c14" stroke="url(#brass)" stroke-width="4"/>
+
+<g id="rotor"></g>
+
+<g id="ball" pointer-events="none">
+<ellipse cx="1.8" cy="2.7" rx="9.5" ry="7.5"
+fill="#000" opacity=".55"/>
+<circle r="7.4"
+fill="url(#ballPaint)"
+stroke="#ece4c8"
+stroke-width=".4"/>
+</g>
+
+</svg>
+
+<svg id="dartboard"
+viewBox="0 0 600 600"
+preserveAspectRatio="xMidYMid meet"
+role="img"
+aria-label="Scoring dartboard"
+hidden>
+</svg>
+
+</div>
+
+<div class="surface-foot">
+<span id="zoomHint">Tap the wheel to magnify.</span>
+<button class="btn clear" id="back" hidden>BACK</button>
+</div>
+
+</section>
+
+<section class="players" id="players"></section>
+
+<section class="panel turn">
+
+<div class="heading">
+<strong id="turnHeading">PLAYER 1 TO BET</strong>
+<span id="round">ROUND 1</span>
+</div>
+
+<div class="result">
+
+<div class="result-top">
+<span class="label" id="resultLabel">ROULETTE TARGET</span>
+<span id="resultColour" class="result-colour" hidden></span>
+</div>
+
+<div id="target">—</div>
+<div id="targetName">Choose a colour and stake</div>
+
+<div class="points">
+<span class="label">CHIPS PER HIT</span>
+<b id="value">—</b>
+<span class="label">STOLEN</span>
+<b id="stolen">0</b>
+</div>
+
+</div>
+
+<div class="dart-slots"
+id="dartSlots"
+aria-label="Three dart results">
+</div>
+
+<p id="status" role="status" aria-live="polite"></p>
+
+</section>
+
+<section class="panel controls">
+
+<button id="spin" class="btn primary">SPIN WHEEL</button>
+<button id="miss" class="btn" hidden>MISS</button>
+<button id="undo" class="btn">UNDO</button>
+<button id="shuffle" class="btn">SHUFFLE</button>
+<button id="newGame" class="btn">NEW GAME</button>
+<button id="rules" class="btn">RULES</button>
+
+</section>
+
+</main>
+
+<footer>DARTS ACADEMY · Darts Roulette</footer>
+
+<dialog id="newDialog">
+<h2>NEW GAME?</h2>
+<p>Reset both players to 800 chips and clear the game history?</p>
+<div class="actions">
+<button class="btn" id="cancelNew">CANCEL</button>
+<button class="btn primary" id="confirmNew">NEW GAME</button>
+</div>
+</dialog>
+
+<dialog id="rulesDialog">
+<h2>GAME RULES</h2>
+<p>All chips are virtual. Two players start with 800 chips each.</p>
+<ol>
+<li>Choose red or black and a stake of 1, 5, 10 or 20 chips.</li>
+<li>Wrong colour: your stake goes to the opponent and the turn ends.</li>
+<li>Correct colour or green zero: retain your entire stake. The dartboard appears and you have three darts.</li>
+<li>Each exact single, double or treble hit steals its full dart value from the opponent, limited to their remaining chips. Either single bed matches a single target.</li>
+<li>Green zero means inner bull. Each successful bullseye steals four times the original stake. Any other scoring bed or miss steals nothing.</li>
+<li>After three darts the opponent takes their turn. Collect all 1,600 chips to win.</li>
+<li>Tap the board to magnify, then select the actual landing bed. MISS consumes a dart. UNDO cancels magnification first.</li>
+</ol>
+<div class="actions">
+<button class="btn primary" id="closeRules">CLOSE</button>
+</div>
+</dialog>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const NS="http://www.w3.org/2000/svg";
+
+const wheel=$("wheel");
+const dartboard=$("dartboard");
+const rotor=$("rotor");
+const ball=$("ball");
+
+const START=800;
+const TOTAL=START*2;
+
+const BETS=[1,5,10,20];
+
+const PC=["#2584ee","#ffd400"];
+
+const TARGET_COLOUR="#00e5ff";
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const R={
+outer:250,
+doubleInner:230,
+trebleOuter:157.35,
+trebleInner:135,
+outerBull:23.38,
+bull:9.34
+};
+
+const ZERO={
+label:"0",
+type:"BULL",
+n:50,
+value:50
+};
+
+const targets=[];
+
+for(const [type,m] of [["S",1],["D",2],["T",3]]){
+for(let n=1;n<=20;n++){
+targets.push({label:type+n,type,n,value:n*m});
+}
+}
+
+const STEP=360/61;
+
+const random=max=>Math.floor(Math.random()*max);
+
+function shuffleList(list){
+const a=list.slice();
+for(let i=a.length-1;i>0;i--){
+const j=random(i+1);
+[a[i],a[j]]=[a[j],a[i]];
+}
+return a;
+}
+
+/* GAME STATE */
+
+function fresh(){
+return {
+balance:[START,START],
+active:0,
+round:1,
+phase:"betting",
+surface:"wheel",
+colour:null,
+stake:0,
+result:null,
+resultColour:null,
+reward:0,
+darts:[],
+stolen:0,
+net:[0,0],
+lastPlayer:null,
+winner:null,
+message:"",
+pockets:[ZERO,...shuffleList(targets)],
+rotation:0,
+ballAngle:0,
+ballRadius:283,
+winningIndex:null
+};
+}
+
+let state=fresh();
+let history=[];
+let spinning=false;
+let zoomed=false;
+let view=[0,0,600,600];
+let pointer=null;
+let pocketNodes=[];
+
+const names=i=>
+$("name"+i).value.trim()||"PLAYER "+(i+1);
+
+/* PLAYER CARDS */
+
+$("players").innerHTML=[0,1].map(i=>`
+
+<article class="player" id="player${i}" style="--pc:${PC[i]}">
+
+<input class="player-name"
+id="name${i}"
+maxlength="20"
+value="PLAYER ${i+1}"
+aria-label="Player ${i+1} name">
+
+<div class="label">CHIPS</div>
+<div class="balance" id="balance${i}">800</div>
+
+<div class="colours">
+<button class="colour red"
+id="red${i}" aria-pressed="false">RED</button>
+
+<button class="colour black"
+id="black${i}" aria-pressed="false">BLACK</button>
+</div>
+
+<div class="chips">
+${BETS.map(n=>`
+<button class="chip"
+id="bet${i}-${n}"
+aria-label="Bet ${n} chips"
+aria-pressed="false">${n}</button>
+`).join("")}
+</div>
+
+<div class="bet-line">
+<span class="stake" id="stake${i}">BET 0</span>
+
+<button class="btn clear" id="clear${i}">
+CLEAR
+</button>
+</div>
+
+<div class="net" id="net${i}"></div>
+
+</article>
+
+`).join("");
+
+function save(){
+history.push(JSON.parse(JSON.stringify(state)));
+}
+
+function pocketColour(i){
+return i===0?"green":i%2===1?"red":"black";
+}
+
+function targetName(t){
+return t.type==="BULL"
+?"BULLSEYE · 4× STAKE"
+:({S:"SINGLE",D:"DOUBLE",T:"TREBLE"})[t.type]+" "+t.n;
+}
+
+function canSpin(){
+return state.phase==="betting"
+&&!spinning
+&&!!state.colour
+&&BETS.includes(state.stake)
+&&state.stake<=state.balance[state.active];
+}
+
+/* UPDATE DISPLAY */
+
+function render(){
+
+const s=state;
+
+for(let i=0;i<2;i++){
+
+const active=i===s.active&&s.phase!=="over";
+
+const enabled=active&&s.phase==="betting"&&!spinning;
+
+$("player"+i).classList.toggle("active",active);
+$("player"+i).classList.toggle("winner",s.winner===i);
+$("balance"+i).textContent=s.balance[i];
+
+for(const c of ["red","black"]){
+
+const b=$(c+i);
+const sel=active&&s.colour===c;
+
+b.disabled=!enabled;
+b.classList.toggle("selected",sel);
+b.setAttribute("aria-pressed",String(sel));
+
+}
+
+for(const n of BETS){
+
+const b=$("bet"+i+"-"+n);
+const sel=active&&s.stake===n;
+
+b.disabled=!enabled||n>s.balance[i];
+b.classList.toggle("selected",sel);
+b.setAttribute("aria-pressed",String(sel));
+
+}
+
+$("stake"+i).textContent=
+active?"BET "+s.stake:"BET —";
+
+$("clear"+i).disabled=
+!enabled||(!s.colour&&!s.stake);
+
+const net=$("net"+i);
+const n=s.net[i];
+
+net.className="net"+(n>0?" win":n<0?" lose":"");
+
+net.textContent=
+s.winner===i
+?"WINNER"
+:n>0
+?"+"+n+" CHIPS"
+:n<0
+?n+" CHIPS"
+:active
+?(
+s.phase==="darts"
+?"THREE-DART CHALLENGE"
+:s.phase==="spinning"
+?"BET LOCKED"
+:"YOUR TURN"
+)
+:"WAITING";
+
+$("name"+i).disabled=spinning;
+
+}
+
+$("turnHeading").textContent=
+s.phase==="over"
+?names(s.winner)+" WINS!"
+:names(s.active)+(
+s.phase==="darts"
+?" · DARTS"
+:s.phase==="spinning"
+?" SPINNING"
+:" TO BET"
+);
+
+$("round").textContent="ROUND "+s.round;
+
+$("spin").hidden=s.phase==="darts"||s.phase==="over";
+
+$("spin").disabled=!canSpin();
+
+$("spin").textContent=spinning?"SPINNING…":"SPIN WHEEL";
+
+$("miss").hidden=s.phase!=="darts";
+
+$("miss").disabled=s.phase!=="darts";
+
+$("undo").disabled=spinning||(!history.length&&!zoomed);
+
+$("shuffle").disabled=spinning||s.phase!=="betting"||!!s.stake;
+
+$("newGame").disabled=spinning;
+
+$("target").textContent=
+spinning?"…":s.result?s.result.label:"—";
+
+$("targetName").textContent=
+spinning
+?"WHEEL SPINNING"
+:s.result
+?targetName(s.result)
+:"Choose a colour and stake";
+
+$("resultLabel").textContent=
+s.phase==="darts"
+?"AIM AT"
+:s.phase==="over"
+?"GAME COMPLETE"
+:"ROULETTE TARGET";
+
+const badge=$("resultColour");
+
+badge.hidden=spinning||!s.resultColour;
+
+badge.textContent=(s.resultColour||"").toUpperCase();
+
+badge.className="result-colour "+(s.resultColour||"");
+
+/*
+Display the actual chip reward.
+
+Bull reward is four times the original stake.
+*/
+
+$("value").textContent=
+s.result?s.reward:"—";
+
+$("stolen").textContent=s.stolen;
+
+$("dartSlots").innerHTML=
+Array.from({length:3},(_,i)=>{
+
+const d=s.darts[i];
+
+return `
+<div class="dart ${
+d
+?(d.hit?"hit":"missed")
+:s.phase==="darts"&&i===s.darts.length
+?"next"
+:""
+}">
+
+<b>${d?d.label:"—"}</b>
+
+<span>${
+d
+?(d.gain?"+"+d.gain+" CHIPS":"0 CHIPS")
+:"DART "+(i+1)
+}</span>
+
+</div>
+`;
+
+}).join("");
+
+$("status").textContent=
+s.message||(names(s.active)+" chooses red or black and a stake.");
+
+$("surfaceTitle").textContent=
+s.surface==="board"?"DARTS CHALLENGE":"ROULETTE WHEEL";
+
+$("surfaceDetail").textContent=
+s.surface==="board"&&s.result
+?"TARGET: "+targetName(s.result)
+:"60 TARGETS + GREEN 0";
+
+wheel.toggleAttribute("hidden",s.surface!=="wheel");
+dartboard.toggleAttribute("hidden",s.surface!=="board");
+
+if(s.surface==="board"&&s.result){
+buildDartboard();
+}
+
+}
+
+/* BETTING */
+
+function choose(i,c){
+
+if(
+state.phase!=="betting"
+||i!==state.active
+||spinning
+)return;
+
+state.colour=c;
+state.message="";
+render();
+
+}
+
+function bet(i,n){
+
+if(
+state.phase!=="betting"
+||i!==state.active
+||spinning
+||!BETS.includes(n)
+||n>state.balance[i]
+)return;
+
+state.stake=n;
+state.message="";
+render();
+
+}
+
+function clear(i){
+
+if(
+state.phase!=="betting"
+||i!==state.active
+||spinning
+)return;
+
+state.colour=null;
+state.stake=0;
+state.message="";
+render();
+
+}
+
+/* TRANSFER VIRTUAL CHIPS */
+
+function transfer(from,to,amount){
+
+const n=Math.min(amount,state.balance[from]);
+
+state.balance[from]-=n;
+state.balance[to]+=n;
+
+state.net[from]-=n;
+state.net[to]+=n;
+
+return n;
+
+}
+
+function winnerCheck(){
+
+const w=state.balance.findIndex(n=>n===TOTAL);
+
+if(w===-1)return false;
+
+state.winner=w;
+state.phase="over";
+
+state.message=
+names(w)+" WINS! All "+TOTAL+" chips collected.";
+
+return true;
+
+}
+
+function nextTurn(){
+
+const old=state.active;
+
+if(old===1)state.round++;
+
+state.active=1-old;
+state.phase="betting";
+state.surface="wheel";
+state.colour=null;
+state.stake=0;
+
+restoreZoom();
+
+}
+
+/* ROULETTE RESULT */
+
+function settle(index){
+
+if(state.phase!=="spinning")return;
+
+const s=state;
+const colour=pocketColour(index);
+const t=s.pockets[index];
+const i=s.active;
+
+s.result=t;
+s.resultColour=colour;
+
+/*
+SPECIAL BULL RULE
+
+Every bullseye pays four times the
+original stake.
+
+All other targets pay their dart value.
+
+The reward is stored for the complete
+three-dart challenge and undo history.
+*/
+
+s.reward=
+t.type==="BULL"
+?4*s.stake
+:t.value;
+
+s.lastPlayer=i;
+s.winningIndex=index;
+s.darts=[];
+s.stolen=0;
+s.net=[0,0];
+
+if(colour==="green"||colour===s.colour){
+
+s.phase="darts";
+s.surface="board";
+
+s.message=
+(colour==="green"?"GREEN ZERO BONUS! ":"COLOUR WON! ")+
+"No chips exchanged. "+
+names(i)+
+": three darts at "+
+targetName(t)+".";
+
+}else{
+
+const lost=transfer(i,1-i,s.stake);
+
+s.message=
+names(i)+" loses "+lost+
+" chips to "+names(1-i)+".";
+
+if(!winnerCheck()){
+
+nextTurn();
+
+s.message+=" "+names(s.active)+" to bet.";
+
+}
+
+}
+
+restoreZoom();
+render();
+
+}
+
+/* ACTUAL DART LANDING */
+
+function scoreAt(q){
+
+if(!q){
+return {label:"MISS",type:"MISS",n:0,value:0};
+}
+
+const r=Math.hypot(q.x-300,q.y-300);
+
+if(r>R.outer){
+return {label:"MISS",type:"MISS",n:0,value:0};
+}
+
+if(r<=R.bull){
+return {label:"BULL",type:"BULL",n:50,value:50};
+}
+
+if(r<=R.outerBull){
+return {label:"25",type:"OUTER",n:25,value:25};
+}
+
+let a=Math.atan2(q.x-300,300-q.y)*180/Math.PI;
+
+if(a<0)a+=360;
+
+const n=ORDER[Math.floor((a+9)/18)%20];
+
+const type=
+r>=R.doubleInner
+?"D"
+:r>=R.trebleInner&&r<=R.trebleOuter
+?"T"
+:"S";
+
+return {
+label:type+n,
+type,
+n,
+value:n*(type==="D"?2:type==="T"?3:1)
+};
+
+}
+
+/* THREE-DART CHALLENGE */
+
+function recordDart(q){
+
+const s=state;
+
+if(
+s.phase!=="darts"
+||s.darts.length>=3
+||spinning
+)return;
+
+save();
+
+const hit=scoreAt(q);
+const t=s.result;
+const i=s.active;
+
+const matched=
+hit.type===t.type&&hit.n===t.n;
+
+/*
+STEAL THE STORED REWARD
+
+Bull:
+1 stake = 4 chips per hit
+5 stake = 20 chips per hit
+10 stake = 40 chips per hit
+20 stake = 80 chips per hit
+
+Other targets:
+Actual scoring value.
+*/
+
+const gain=
+matched
+?transfer(1-i,i,s.reward)
+:0;
+
+s.darts.push({
+label:hit.label,
+hit:matched,
+gain,
+point:q&&hit.type!=="MISS"?{x:q.x,y:q.y}:null
+});
+
+s.stolen+=gain;
+
+s.message=
+matched
+?hit.label+" HIT! "+names(i)+" steals "+gain+" chips."
+:hit.label+" — no chips stolen.";
+
+if(!winnerCheck()){
+
+if(s.darts.length===3){
+
+s.message=names(i)+" stole "+s.stolen+" chips. ";
+
+nextTurn();
+
+s.message+=names(s.active)+" to bet.";
+
+}else{
+
+s.message+=" "+(3-s.darts.length)+" darts remaining.";
+
+}
+
+}
+
+restoreZoom();
+render();
+
+}
+
+/* UNDO */
+
+function undo(){
+
+if(spinning)return;
+
+if(zoomed){
+
+restoreZoom();
+render();
+return;
+
+}
+
+if(!history.length)return;
+
+state=history.pop();
+
+restoreZoom();
+buildWheel();
+render();
+
+}
+
+function shuffle(){
+
+if(spinning||state.phase!=="betting"||state.stake)return;
+
+state.pockets=[ZERO,...shuffleList(targets)];
+state.rotation=0;
+state.ballAngle=0;
+state.ballRadius=283;
+state.winningIndex=null;
+state.result=null;
+state.resultColour=null;
+state.reward=0;
+state.darts=[];
+state.stolen=0;
+state.net=[0,0];
+state.lastPlayer=null;
+state.message="Wheel shuffled.";
+
+restoreZoom();
+buildWheel();
+render();
+
+}
+
+function resetGame(){
+
+if(spinning)return;
+
+state=fresh();
+history=[];
+
+restoreZoom();
+buildWheel();
+render();
+
+}
+
+/* SVG GEOMETRY */
+
+function polar(r,a){
+
+const t=a*Math.PI/180;
+
+return {
+x:300+r*Math.sin(t),
+y:300-r*Math.cos(t)
+};
+
+}
+
+function wedge(inner,outer,a,b){
+
+const p=polar(outer,a);
+const q=polar(outer,b);
+const r=polar(inner,b);
+const s=polar(inner,a);
+
+return `M ${p.x} ${p.y}
+A ${outer} ${outer} 0 0 1 ${q.x} ${q.y}
+L ${r.x} ${r.y}
+A ${inner} ${inner} 0 0 0 ${s.x} ${s.y}
+Z`;
+
+}
+
+function make(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+Object.entries(attrs).forEach(([k,v])=>
+e.setAttribute(k,v)
+);
+
+parent.appendChild(e);
+
+return e;
+
+}
+
+function circle(parent,r,fill,stroke,width=1){
+
+return make("circle",{
+cx:300,
+cy:300,
+r,
+fill,
+stroke,
+"stroke-width":width
+},parent);
+
+}
+
+/* BUILD ROULETTE WHEEL */
+
+function buildWheel(){
+
+rotor.replaceChildren();
+
+pocketNodes=[];
+
+circle(rotor,263,"#151410","#d2aa62",2);
+
+state.pockets.forEach((t,i)=>{
+
+const angle=i*STEP;
+const a=angle-STEP/2;
+const b=angle+STEP/2;
+
+const g=i===0;
+const red=i%2===1;
+const won=state.winningIndex===i;
+
+pocketNodes.push(
+make("path",{
+d:wedge(163,262,a,b),
+fill:g?"#168448":red?"#9c1428":"#121719",
+stroke:won?"#fff3b9":"#d1ad64",
+"stroke-width":won?3:.85
+},rotor)
+);
+
+make("path",{
+d:wedge(163,220,a,b),
+fill:g?"#0b5c2d":red?"#700d1c":"#080e10",
+stroke:"#856638",
+"stroke-width":.8
+},rotor);
+
+const q=polar(242,angle);
+
+const e=make("text",{
+x:q.x,
+y:q.y,
+fill:"#fff7dc",
+"font-size":14.6,
+"font-weight":900,
+"text-anchor":"middle",
+"dominant-baseline":"central",
+transform:`rotate(${angle-90+(angle>180?180:0)} ${q.x} ${q.y})`
+},rotor);
+
+e.textContent=t.label;
+
+});
+
+for(const [r,f,stroke,width] of [
+
+[220,"none","#cfab65",1.5],
+[162,"url(#bowl)","url(#brass)",4],
+[148,"none","#937342",1.2],
+[127,"none","#54744f",1],
+[100,"url(#bowl)","#9a7e44",1.5],
+[70,"url(#hub)","#efd69a",2],
+[59,"#815925","#f2d394",2],
+[36,"url(#hub)","#ffe4a0",2],
+[15,"#fff0bd","#c69649",1.3]
+
+]){
+
+circle(rotor,r,f,stroke,width);
+
+}
+
+setRotation(state.rotation);
+setBall(state.ballAngle,state.ballRadius);
+
+}
+
+function setRotation(a){
+
+rotor.setAttribute(
+"transform",
+`rotate(${a} 300 300)`
+);
+
+}
+
+function setBall(a,r){
+
+const p=polar(r,a);
+
+ball.setAttribute(
+"transform",
+`translate(${p.x} ${p.y})`
+);
+
+}
+
+/* DRAW DARTBOARD */
+
+function buildDartboard(){
+
+const t=state.result;
+
+dartboard.replaceChildren();
+
+circle(dartboard,298,"#101417","#675837",2);
+
+const rings=[
+
+["S",R.outerBull,R.trebleInner],
+["T",R.trebleInner,R.trebleOuter],
+["S",R.trebleOuter,R.doubleInner],
+["D",R.doubleInner,R.outer]
+
+];
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18-9;
+const b=a+18;
+
+for(const [kind,inner,outer] of rings){
+
+const fill=
+kind==="S"
+?(i%2===0?"#171717":"#e9e7dd")
+:(i%2===0?"#c72c32":"#218b50");
+
+const selected=
+t.type===kind&&t.n===n;
+
+make("path",{
+
+d:wedge(inner,outer,a,b),
+
+fill:selected?TARGET_COLOUR:fill,
+
+stroke:selected?"#00252b":"#aaaaaa",
+
+"stroke-width":selected?1.8:.9
+
+},dartboard);
+
+}
+
+const q=polar(273,i*18);
+
+const e=make("text",{
+x:q.x,
+y:q.y,
+fill:"#f4f7fa",
+"font-size":23,
+"font-weight":900,
+"text-anchor":"middle",
+"dominant-baseline":"central"
+},dartboard);
+
+e.textContent=n;
+
+});
+
+circle(
+dartboard,
+R.outerBull,
+"#c72c32",
+"#aaaaaa",
+.9
+);
+
+circle(
+dartboard,
+R.bull,
+t.type==="BULL"?TARGET_COLOUR:"#218b50",
+t.type==="BULL"?"#00252b":"#aaaaaa",
+t.type==="BULL"?1.8:.9
+);
+
+state.darts.forEach(d=>{
+
+if(d.point){
+
+make("circle",{
+cx:d.point.x,
+cy:d.point.y,
+r:5,
+fill:PC[state.lastPlayer],
+stroke:"#fff",
+"stroke-width":1.5,
+"pointer-events":"none"
+},dartboard);
+
+}
+
+});
+
+}
+
+/* REALISTIC ROULETTE ANIMATION */
+
+const clamp=(x,min=0,max=1)=>
+Math.max(min,Math.min(max,x));
+
+const ease=x=>1-Math.pow(1-clamp(x),3);
+
+const smooth=x=>{
+x=clamp(x);
+return x*x*(3-2*x);
+};
+
+function spin(){
+
+if(!canSpin())return;
+
+save();
+restoreZoom();
+
+spinning=true;
+state.phase="spinning";
+state.message="Ball in motion…";
+state.darts=[];
+state.stolen=0;
+state.net=[0,0];
+state.result=null;
+state.resultColour=null;
+state.reward=0;
+state.winningIndex=null;
+
+render();
+
+pocketNodes.forEach(n=>{
+n.setAttribute("stroke","#d1ad64");
+n.setAttribute("stroke-width",".85");
+});
+
+const winner=random(61);
+
+const initialRotation=state.rotation;
+const initialBall=state.ballAngle;
+const initialRadius=state.ballRadius;
+
+const duration=7200+random(1000);
+
+const landing=.86;
+
+const finalRotation=initialRotation+1080+random(360);
+
+const wheelAt=t=>
+initialRotation+
+(finalRotation-initialRotation)*ease(t);
+
+const landingAngle=winner*STEP+wheelAt(landing);
+
+const ballEnd=
+landingAngle-
+360*Math.ceil((landingAngle-initialBall+1440)/360);
+
+let start=null;
+
+function frame(now){
+
+if(start===null)start=now;
+
+const t=clamp((now-start)/duration);
+
+const rotation=wheelAt(t);
+
+setRotation(rotation);
+
+let angle,r;
+
+if(t<landing){
+
+const u=t/landing;
+
+angle=
+initialBall+
+(ballEnd-initialBall)*
+(1-Math.pow(1-u,2.15));
+
+if(t<.12){
+
+r=initialRadius+
+(283-initialRadius)*smooth(t/.12);
+
+}else if(t<.48){
+
+r=283+1.2*Math.sin(t*95);
+
+}else{
+
+const d=clamp((t-.48)/(landing-.48));
+
+r=283-(283-191)*smooth(d)+
+Math.sin(d*7*Math.PI)*13*(1-d);
+
+angle+=Math.sin(d*8*Math.PI)*4*(1-d);
+
+}
+
+}else{
+
+angle=ballEnd+rotation-wheelAt(landing);
+r=191;
+
+}
+
+setBall(angle,r);
+
+if(t<1){
+
+requestAnimationFrame(frame);
+return;
+
+}
+
+state.rotation=((rotation%360)+360)%360;
+
+state.ballAngle=winner*STEP+state.rotation;
+
+state.ballRadius=191;
+
+setRotation(state.rotation);
+setBall(state.ballAngle,191);
+
+pocketNodes[winner].setAttribute("stroke","#fff3b9");
+pocketNodes[winner].setAttribute("stroke-width","3");
+
+spinning=false;
+
+settle(winner);
+
+}
+
+requestAnimationFrame(frame);
+
+}
+
+/* TWO-TAP MAGNIFICATION */
+
+function activeSurface(){
+
+return state.surface==="board"?dartboard:wheel;
+
+}
+
+function restoreZoom(){
+
+zoomed=false;
+view=[0,0,600,600];
+
+for(const el of [wheel,dartboard]){
+
+el.setAttribute("viewBox","0 0 600 600");
+
+}
+
+$("back").hidden=true;
+
+$("zoomHint").textContent=
+state.surface==="board"
+?(
+state.phase==="darts"
+?"Tap landing area, then select exact bed."
+:"Tap to magnify."
+)
+:"Tap the wheel to magnify.";
+
+}
+
+function boardPoint(e,svg){
+
+const m=svg.getScreenCTM();
+
+if(!m)return null;
+
+const p=svg.createSVGPoint();
+
+p.x=e.clientX;
+p.y=e.clientY;
+
+const q=p.matrixTransform(m.inverse());
+
+const [x,y,w,h]=view;
+
+if(
+q.x<x
+||q.x>x+w
+||q.y<y
+||q.y>y+h
+)return null;
+
+return q;
+
+}
+
+for(const svg of [wheel,dartboard]){
+
+svg.addEventListener("pointerdown",e=>{
+
+if(
+spinning
+||!e.isPrimary
+||e.button!==0
+||svg!==activeSurface()
+||!boardPoint(e,svg)
+)return;
+
+e.preventDefault();
+
+pointer={
+id:e.pointerId,
+x:e.clientX,
+y:e.clientY,
+svg
+};
+
+try{
+
+svg.setPointerCapture(e.pointerId);
+
+}catch{}
+
+});
+
+svg.addEventListener("pointerup",e=>{
+
+if(
+!pointer
+||pointer.id!==e.pointerId
+||pointer.svg!==svg
+||!e.isPrimary
+)return;
+
+const p=pointer;
+pointer=null;
+
+if(
+spinning
+||Math.hypot(e.clientX-p.x,e.clientY-p.y)>12
+)return;
+
+const q=boardPoint(e,svg);
+
+if(!q)return;
+
+e.preventDefault();
+
+if(zoomed){
+
+if(svg===dartboard&&state.phase==="darts"){
+
+recordDart({x:q.x,y:q.y});
+
+}else{
+
+restoreZoom();
+render();
+
+}
+
+return;
+
+}
+
+const size=190;
+
+const x=Math.max(
+0,
+Math.min(600-size,q.x-size/2)
+);
+
+const y=Math.max(
+0,
+Math.min(600-size,q.y-size/2)
+);
+
+view=[x,y,size,size];
+
+zoomed=true;
+
+svg.setAttribute("viewBox",view.join(" "));
+
+$("back").hidden=false;
+
+$("zoomHint").textContent=
+svg===dartboard&&state.phase==="darts"
+?"Tap the exact landing bed."
+:"Tap again or BACK to restore.";
+
+$("undo").disabled=spinning;
+
+});
+
+svg.addEventListener("pointercancel",()=>{
+
+pointer=null;
+
+});
+
+}
+
+$("back").onclick=()=>{
+
+restoreZoom();
+render();
+
+};
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"&&zoomed){
+
+restoreZoom();
+render();
+
+}
+
+});
+
+/* FULL SCREEN */
+
+let fitted=false;
+let native=false;
+
+const fullscreenElement=()=>
+document.fullscreenElement||
+document.webkitFullscreenElement;
+
+function fit(on){
+
+fitted=on;
+
+document.documentElement.classList.toggle(
+"fit-screen",
+on
+);
+
+$("fullscreen").setAttribute(
+"aria-pressed",
+String(on)
+);
+
+$("fullscreen").textContent=
+on?"⛶ EXIT FULL SCREEN":"⛶ FULL SCREEN";
+
+}
+
+$("fullscreen").onclick=async()=>{
+
+if(fitted){
+
+if(fullscreenElement()){
+
+const exit=
+document.exitFullscreen||
+document.webkitExitFullscreen;
+
+if(exit){
+
+try{
+await exit.call(document);
+}catch{}
+
+}
+
+}
+
+fit(false);
+
+}else{
+
+fit(true);
+
+const request=
+document.documentElement.requestFullscreen||
+document.documentElement.webkitRequestFullscreen;
+
+if(request){
+
+try{
+await request.call(document.documentElement);
+}catch{}
+
+}
+
+}
+
+};
+
+function changed(){
+
+if(fullscreenElement()){
+
+native=true;
+fit(true);
+
+}else if(native){
+
+native=false;
+fit(false);
+
+}
+
+}
+
+document.addEventListener("fullscreenchange",changed);
+document.addEventListener("webkitfullscreenchange",changed);
+
+/* BUTTON EVENTS */
+
+for(let i=0;i<2;i++){
+
+for(const c of ["red","black"]){
+
+$(c+i).onclick=()=>choose(i,c);
+
+}
+
+for(const n of BETS){
+
+$("bet"+i+"-"+n).onclick=()=>bet(i,n);
+
+}
+
+$("clear"+i).onclick=()=>clear(i);
+
+$("name"+i).addEventListener("input",render);
+
+}
+
+$("spin").onclick=spin;
+
+$("miss").onclick=()=>recordDart(null);
+
+$("undo").onclick=undo;
+
+$("shuffle").onclick=shuffle;
+
+$("newGame").onclick=()=>{
+
+$("newDialog").showModal();
+
+};
+
+$("cancelNew").onclick=()=>{
+
+$("newDialog").close();
+
+};
+
+$("confirmNew").onclick=()=>{
+
+$("newDialog").close();
+
+resetGame();
+
+};
+
+$("rules").onclick=()=>{
+
+$("rulesDialog").showModal();
+
+};
+
+$("closeRules").onclick=()=>{
+
+$("rulesDialog").close();
+
+};
+
+/* INITIALISE */
+
+restoreZoom();
+
+buildWheel();
+
+render();
+
+</script>
+</body>
+</html>
+
