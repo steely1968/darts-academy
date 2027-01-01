@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="Latest darts news, PDC World Darts Championship fixtures and free online darts games 01.01/27.">
+<title>Darts News | Darts Academy</title>
+<link rel="canonical" href="https://darts-academy.com/news/latest-jan-1.html">
+<link rel="icon" href="https://darts-academy.com/app-icon.svg" type="image/svg+xml">
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee;
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:20px;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:Arial,Helvetica,sans-serif;
+line-height:1.55;
+}
+
+a{
+color:var(--accent);
+text-decoration:none;
+touch-action:manipulation;
+}
+
+a:hover{text-decoration:underline}
+
+a:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:4px;
+}
+
+.wrap{
+width:min(1100px,100% - 32px);
+margin:auto;
+}
+
+header{
+border-bottom:1px solid var(--line);
+background:var(--panel);
+}
+
+.top{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:16px;
+padding:14px 0;
+flex-wrap:wrap;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+color:var(--text);
+font-weight:900;
+letter-spacing:1px;
+font-size:19px;
+line-height:1.1;
+}
+
+.brand img{
+width:48px;
+height:48px;
+object-fit:contain;
+border-radius:9px;
+}
+
+nav{
+display:flex;
+align-items:center;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.btn{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-height:44px;
+padding:10px 17px;
+border:1px solid var(--line);
+border-radius:8px;
+color:var(--text);
+background:var(--card);
+font-size:12px;
+font-weight:800;
+letter-spacing:.5px;
+text-align:center;
+}
+
+.btn:hover{
+text-decoration:none;
+border-color:var(--accent);
+}
+
+.btn.primary{
+background:var(--accent);
+color:#101419;
+border-color:var(--accent);
+}
+
+main{padding:30px 0 32px}
+
+.eyebrow{
+color:var(--accent);
+font-weight:800;
+font-size:12px;
+letter-spacing:1.8px;
+text-transform:uppercase;
+}
+
+.mast{
+display:flex;
+align-items:flex-end;
+justify-content:space-between;
+gap:14px;
+flex-wrap:wrap;
+margin-bottom:20px;
+}
+
+h1,h2,h3,p{margin:0}
+
+h1{
+font-size:clamp(32px,6vw,52px);
+line-height:1.05;
+letter-spacing:-1.5px;
+margin:5px 0 0;
+}
+
+h2{
+font-size:23px;
+line-height:1.2;
+}
+
+h3{
+font-size:19px;
+line-height:1.3;
+}
+
+.date,.muted{color:var(--muted)}
+.date{font-size:13px}
+
+.hero{
+border:1px solid var(--line);
+border-left:5px solid var(--accent);
+border-radius:12px;
+background:var(--panel);
+padding:clamp(20px,4vw,34px);
+margin-bottom:20px;
+}
+
+.hero h2{
+font-size:clamp(25px,4.5vw,39px);
+letter-spacing:-.7px;
+max-width:700px;
+margin:9px 0 12px;
+}
+
+.hero p{
+max-width:780px;
+color:var(--muted);
+font-size:16px;
+}
+
+.read{
+display:inline-block;
+margin-top:13px;
+font-size:13px;
+font-weight:800;
+}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);
+gap:20px;
+align-items:start;
+}
+
+.section-title{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px;
+margin:0 0 12px;
+}
+
+.panel,.story,.game{
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--panel);
+}
+
+.panel{padding:18px}
+
+.story-list{
+display:grid;
+gap:12px;
+}
+
+.story{padding:18px}
+.story h3{margin:6px 0 8px}
+
+.story p,.game p{
+color:var(--muted);
+font-size:14px;
+}
+
+.story .eyebrow{
+font-size:10px;
+letter-spacing:1px;
+}
+
+.session{
+padding:12px;
+border:1px solid var(--line);
+border-radius:8px;
+background:var(--card);
+margin-top:12px;
+}
+
+.session-title{
+font-size:12px;
+font-weight:800;
+color:var(--accent);
+letter-spacing:.5px;
+margin-bottom:6px;
+}
+
+.match{
+display:grid;
+grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+gap:7px;
+align-items:center;
+font-weight:800;
+font-size:14px;
+padding:12px 0;
+}
+
+.match+.match{
+border-top:1px solid var(--line);
+}
+
+.match span:last-child{text-align:right}
+
+.vs{
+color:var(--muted);
+font-size:10px;
+}
+
+.match-time{
+grid-column:1/-1;
+color:var(--green);
+font-size:12px;
+font-weight:800;
+}
+
+.tv{
+margin-top:12px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+padding:12px;
+color:var(--muted);
+font-size:13px;
+}
+
+.tv strong{
+display:block;
+color:var(--text);
+font-size:16px;
+}
+
+.follow{
+margin:14px 0 0;
+display:grid;
+gap:6px;
+}
+
+.schedule-row{
+display:flex;
+justify-content:space-between;
+gap:10px;
+padding:9px 0;
+border-bottom:1px solid var(--line);
+font-size:14px;
+}
+
+.schedule-row strong{font-size:13px}
+
+.prizes{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin:12px 0 0;
+}
+
+.prize{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+padding:13px 10px;
+}
+
+.prize small{
+display:block;
+color:var(--muted);
+font-size:11px;
+}
+
+.prize strong{
+font-size:22px;
+color:var(--green);
+line-height:1.3;
+}
+
+.games{margin-top:25px}
+
+.game-grid{
+display:grid;
+grid-template-columns:repeat(4,minmax(0,1fr));
+gap:12px;
+}
+
+.game{
+display:flex;
+flex-direction:column;
+gap:9px;
+padding:17px;
+min-width:0;
+}
+
+.game h3{font-size:17px}
+.game p{flex:1}
+.game .btn{width:100%}
+
+.game-intro{
+margin:0 0 14px;
+font-size:14px;
+color:var(--muted);
+}
+
+.practice{
+margin-top:20px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:20px;
+padding:18px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--card);
+}
+
+.practice h3{margin-bottom:5px}
+
+.practice p{
+font-size:14px;
+color:var(--muted);
+}
+
+footer{
+padding:24px 0 calc(24px + env(safe-area-inset-bottom));
+border-top:1px solid var(--line);
+color:var(--muted);
+font-size:12px;
+}
+
+.foot{
+display:flex;
+flex-wrap:wrap;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+}
+
+.sources{
+margin-top:18px;
+font-size:12px;
+color:var(--muted);
+}
+
+.sources a{
+display:inline-block;
+padding:6px 0;
+}
+
+@media(max-width:800px){
+.layout{grid-template-columns:1fr}
+.game-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+@media(max-width:480px){
+.wrap{width:calc(100% - 24px)}
+.top{gap:10px;padding:11px 0}
+.brand{font-size:16px}
+.brand img{width:38px;height:38px}
+nav{gap:6px}
+.btn{padding:9px 12px;font-size:11px}
+main{padding-top:20px}
+.story,.panel{padding:15px}
+.game{padding:13px}
+.practice{align-items:flex-start;flex-direction:column}
+.practice .btn{width:100%}
+.game-grid{gap:8px}
+.match{font-size:13px}
+.section-title{align-items:flex-start}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="wrap top">
+
+<a class="brand" href="https://darts-academy.com/">
+<img src="https://darts-academy.com/images/darts-logo.webp"
+alt="" onerror="this.hidden=true">
+<span>DARTS ACADEMY</span>
+</a>
+
+<nav aria-label="Main navigation">
+<a class="btn" href="https://darts-academy.com/">HOME</a>
+<a class="btn primary" href="#games">PLAY GAMES</a>
+</nav>
+
+</div>
+</header>
+
+<main class="wrap">
+
+<div class="mast">
+<div>
+<div class="eyebrow">World Championship · New Year's Day</div>
+<h1>Latest darts news</h1>
+</div>
+
+<time class="date" datetime="2027-01-01">
+Friday 1 January 2027 · Morning edition
+</time>
+</div>
+
+<article class="hero">
+
+<div class="eyebrow">Top story · PDC World Championship</div>
+
+<h2>Littler and Cross set for New Year's Day showdown</h2>
+
+<p>
+Luke Littler resumes his pursuit of a third successive world title
+tonight when he takes on former champion Rob Cross at Alexandra Palace.
+Littler defeated Cor Dekker 4–1 in round four, while Cross ended Beau
+Greaves' historic run with a 4–2 victory. The winner faces Luke Humphries
+or Andrew Gilding in tomorrow's semi-finals.
+</p>
+
+<a class="read"
+href="https://talksport.com/darts/4740283/luke-littler-next-match-pdc-world-championship-rob-cross/"
+target="_blank" rel="noopener noreferrer">
+Read the full story · talkSPORT ↗
+</a>
+
+</article>
+
+<div class="layout">
+
+<section aria-labelledby="headlines">
+
+<div class="section-title">
+<h2 id="headlines">Darts headlines</h2>
+</div>
+
+<div class="story-list">
+
+<article class="story">
+<div class="eyebrow">Women's darts · 31 December</div>
+<h3>Greaves makes history at Ally Pally</h3>
+<p>
+Beau Greaves became the first woman to reach the last 16 of the
+PDC World Championship. Although Rob Cross ended her tournament,
+her achievement has opened up new possibilities for women in the sport.
+</p>
+<a class="read"
+href="https://www.theguardian.com/sport/2026/dec/31/beau-greaves-on-becoming-female-darts-trailblazer"
+target="_blank" rel="noopener noreferrer">
+Full interview · The Guardian ↗
+</a>
+</article>
+
+<article class="story">
+<div class="eyebrow">World Championship · 31 December</div>
+<h3>Smith lands the big fish to reach his first quarter-final</h3>
+<p>
+Ross Smith finished a 4–2 victory over Stephen Bunting with a
+spectacular 170 checkout. His prize is a New Year's Day meeting
+with two-time world champion Gary Anderson.
+</p>
+<a class="read"
+href="https://dartsnews.com/pdc/im-going-to-want-to-bash-him-up-thats-what-sport-is-ross-smith-excited-for-new-years-day-showdown-with-gary-anderson"
+target="_blank" rel="noopener noreferrer">
+Read more · DartsNews ↗
+</a>
+</article>
+
+<article class="story">
+<div class="eyebrow">World Championship · 30 December</div>
+<h3>Anderson storms into the last eight</h3>
+<p>
+Gary Anderson brushed aside Daryl Gurney 4–0, recording a 100.82
+three-dart average. The Scotsman is aiming to claim another world title.
+</p>
+<a class="read"
+href="https://dartsworld.com/2026/12/anderson-crushes-gurney-to-march-into-ally-pally-last-eight/"
+target="_blank" rel="noopener noreferrer">
+Read more · Darts World ↗
+</a>
+</article>
+
+<article class="story">
+<div class="eyebrow">Round four · 30 December</div>
+<h3>Humphries, Joyce, Gilding and Soutar advance</h3>
+<p>
+Humphries beat Jermaine Wattimena 4–1, Joyce edged Dave Chisnall
+4–3, Gilding defeated Martin Schindler 4–3 and Soutar overcame
+Cam Crabtree by the same score.
+</p>
+<a class="read"
+href="https://www.pdc.tv/news/2026/december/30/Humphries-anderson-smith-complete-quarter-final-line-up"
+target="_blank" rel="noopener noreferrer">
+Official match report · PDC ↗
+</a>
+</article>
+
+</div>
+</section>
+
+<aside aria-labelledby="fixtures">
+
+<div class="section-title">
+<h2 id="fixtures">Today's quarter-finals</h2>
+</div>
+
+<div class="panel">
+
+<p class="muted" style="font-size:13px">
+Friday 1 January · Best of nine sets · UK time (GMT)
+</p>
+
+<div class="session">
+
+<div class="session-title">
+AFTERNOON · FROM 12:30 PM
+</div>
+
+<div class="match">
+<time class="match-time" datetime="2027-01-01T12:45:00+00:00">
+Approx. 12:45pm
+</time>
+<span>Alan Soutar</span>
+<span class="vs">VS</span>
+<span>Ryan Joyce</span>
+</div>
+
+<div class="match">
+<time class="match-time" datetime="2027-01-01T14:15:00+00:00">
+Approx. 2:15pm
+</time>
+<span>Gary Anderson</span>
+<span class="vs">VS</span>
+<span>Ross Smith</span>
+</div>
+
+</div>
+
+<div class="session">
+
+<div class="session-title">
+EVENING · FROM 7:00 PM
+</div>
+
+<div class="match">
+<time class="match-time" datetime="2027-01-01T19:15:00+00:00">
+Approx. 7:15pm
+</time>
+<span>Luke Humphries</span>
+<span class="vs">VS</span>
+<span>Andrew Gilding</span>
+</div>
+
+<div class="match">
+<time class="match-time" datetime="2027-01-01T20:45:00+00:00">
+Approx. 8:45pm
+</time>
+<span>Luke Littler</span>
+<span class="vs">VS</span>
+<span>Rob Cross</span>
+</div>
+
+</div>
+
+<div class="tv">
+
+<div class="eyebrow">WATCH LIVE IN THE UK</div>
+
+<strong>Sky Sports Darts · Channel 407</strong>
+
+Coverage begins at 12:30pm and 7:00pm.
+<br>
+Also available on Sky Go and NOW (subscription required).
+
+</div>
+
+<p class="date" style="margin-top:12px">
+Individual match times are estimates and may move depending on
+preceding matches.
+</p>
+
+<a class="read"
+href="https://dartsnews.com/pdc/pdc-world-darts-championship-202627-what-time-does-it-start-and-how-can-you-watch-in-the-uk"
+target="_blank" rel="noopener noreferrer">
+Estimated match times · DartsNews ↗
+</a>
+
+<a class="read"
+href="https://www.skysports.com/darts/news/13622245/world-darts-championship-2027-schedule-fixtures-results-and-order-of-play-from-alexandra-palace-as-luke-littler-defends-title8"
+target="_blank" rel="noopener noreferrer">
+Latest fixtures &amp; results · Sky Sports ↗
+</a>
+
+<div class="follow">
+
+<div class="schedule-row">
+<span>Semi-finals · 2 Jan</span>
+<strong>7:30 PM</strong>
+</div>
+
+<div class="schedule-row">
+<span>Final · 3 Jan</span>
+<strong>8:00 PM</strong>
+</div>
+
+</div>
+
+<div class="prizes">
+
+<div class="prize">
+<small>Winner's prize</small>
+<strong>£1m</strong>
+</div>
+
+<div class="prize">
+<small>Total prize fund</small>
+<strong>£5m</strong>
+</div>
+
+</div>
+
+<p class="date" style="margin-top:12px">
+All times are UK time (GMT). TV schedules may change.
+</p>
+
+</div>
+</aside>
+
+</div>
+
+<section class="games" id="games" aria-labelledby="games-title">
+
+<div class="section-title">
+<h2 id="games-title">Play darts online</h2>
+
+<a class="read" style="margin:0" href="https://darts-academy.com/">
+All games →
+</a>
+</div>
+
+<p class="game-intro">
+Put your own darts skills to the test with free Darts Academy games.
+</p>
+
+<div class="game-grid">
+
+<article class="game">
+<div class="eyebrow">Solo training</div>
+<h3>501 Accuracy</h3>
+<p>Practise your finishes and measure how close every dart lands to your target.</p>
+<a class="btn primary" href="https://darts-academy.com/accuracy-501.html">
+START TRAINING →
+</a>
+</article>
+
+<article class="game">
+<div class="eyebrow">2 players</div>
+<h3>Split 501</h3>
+<p>Race to a double-out using your own half of the board. Swap sides next leg.</p>
+<a class="btn primary" href="https://darts-academy.com/half-board-501.html">
+PLAY GAME →
+</a>
+</article>
+
+<article class="game">
+<div class="eyebrow">2 players</div>
+<h3>Lockout 501</h3>
+<p>Every scoring hit removes that exact scoring bed for both players.</p>
+<a class="btn primary" href="https://darts-academy.com/lockout-501.html">
+PLAY GAME →
+</a>
+</article>
+
+<article class="game">
+<div class="eyebrow">2–4 players</div>
+<h3>Dartopoly</h3>
+<p>Claim dartboard territories, build houses and manage your virtual cash.</p>
+<a class="btn primary" href="https://darts-academy.com/dartopoly.html">
+PLAY GAME →
+</a>
+</article>
+
+</div>
+
+<div class="practice">
+
+<div>
+<h3>Try the 170 checkout challenge</h3>
+<p>
+Inspired by Ross Smith: aim for treble 20, treble 20 and bull.
+See how many attempts it takes to finish the big fish.
+</p>
+</div>
+
+<a class="btn" href="https://darts-academy.com/">
+EXPLORE ALL GAMES
+</a>
+
+</div>
+
+</section>
+
+<div class="sources">
+
+This is a dated editorial roundup, not a live score feed.
+Reports are summarised in our own words. For ongoing coverage visit
+
+<a href="https://www.pdc.tv/" target="_blank" rel="noopener noreferrer">
+PDC
+</a>
+
+or
+
+<a href="https://www.skysports.com/darts" target="_blank" rel="noopener noreferrer">
+Sky Sports Darts
+</a>.
+
+</div>
+
+</main>
+
+<footer>
+
+<div class="wrap foot">
+
+<span>© Darts Academy 2027 · Play · Practise · Improve</span>
+
+<a href="https://darts-academy.com/">
+darts-academy.com
+</a>
+
+</div>
+
+</footer>
+
+</body>
+</html>
+
