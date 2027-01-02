@@ -1,0 +1,1685 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>Around the Clock Darts | Free 1 to 20 Darts Game | Darts Academy</title>
+<meta name="description" content="Play Around the Clock darts for one or two players. Hit 1 to 20 in order, choose singles, doubles or trebles, and track your progress with a free interactive dartboard.">
+<link rel="canonical" href="https://darts-academy.com/games/around-the-clock-darts.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Around the Clock Darts">
+<meta property="og:description" content="Race around the dartboard from 1 to 20 or practise solo. Includes four target modes and an optional bullseye finish.">
+<meta property="og:url" content="https://darts-academy.com/games/around-the-clock-darts.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Play Around the Clock Darts">
+<meta name="twitter:description" content="Free solo and two-player darts game with progressive targets.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/around-the-clock-darts.html#page","url":"https://darts-academy.com/games/around-the-clock-darts.html","name":"Around the Clock Darts","description":"Interactive round-the-clock darts game and rules guide for solo and two-player practice.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/around-the-clock-darts.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/around-the-clock-darts.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/around-the-clock-darts.html#app","name":"Around the Clock Darts","url":"https://darts-academy.com/games/around-the-clock-darts.html","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isAccessibleForFree":true},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/around-the-clock-darts.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"Around the Clock Darts","item":"https://darts-academy.com/games/around-the-clock-darts.html"}]}
+]}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee;
+--p1:#2584ee;
+--p2:#ffd400
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent);text-underline-offset:4px}
+
+button,select,input{
+font:inherit;
+touch-action:manipulation
+}
+
+button,select{
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:8px;
+padding:8px 12px;
+min-height:44px;
+font-weight:700
+}
+
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled,select:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+
+header{
+background:var(--panel);
+border-bottom:1px solid var(--line)
+}
+
+.top{
+max-width:1140px;
+margin:auto;
+padding:12px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+color:var(--text);
+text-decoration:none;
+font-size:15px;
+font-weight:850;
+letter-spacing:.5px
+}
+
+.brand img{width:38px;height:38px;object-fit:contain}
+.home{font-size:13px}
+
+main{
+max-width:1140px;
+margin:auto;
+padding:24px 18px 48px
+}
+
+.crumb{font-size:13px;color:var(--muted)}
+
+h1,h2,h3,p{margin:0 0 12px}
+
+h1{
+font-size:clamp(28px,5vw,48px);
+line-height:1.1;
+letter-spacing:-1.4px;
+margin:20px 0 12px
+}
+
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:17px}
+
+.intro{
+max-width:800px;
+color:var(--muted);
+margin-bottom:22px
+}
+
+.game{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden
+}
+
+.gamehead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+padding:12px 16px;
+border-bottom:1px solid var(--line)
+}
+
+.gamehead h2{font-size:20px;margin:0}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+grid-template-areas:
+"players board"
+"turn board"
+"controls board"
+"settings board";
+align-items:start;
+gap:10px;
+padding:14px
+}
+
+.players{
+grid-area:players;
+display:grid;
+grid-template-columns:repeat(2,minmax(0,1fr));
+gap:8px
+}
+
+.players.solo{grid-template-columns:1fr}
+
+.player{
+min-width:0;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:10px;
+padding:10px;
+border-top:3px solid var(--colour)
+}
+
+.player.active{
+outline:1px solid var(--colour)
+}
+
+.player.winner{
+background:#20362b;
+border-color:var(--green);
+outline:1px solid var(--green)
+}
+
+.playerheader{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:5px;
+font-size:12px;
+color:var(--muted);
+font-weight:800
+}
+
+.dot{
+width:9px;
+height:9px;
+display:inline-block;
+border-radius:50%;
+background:var(--colour);
+margin-right:4px
+}
+
+.player strong.big{
+font-size:36px;
+color:var(--colour);
+line-height:1.15;
+font-weight:850;
+font-variant-numeric:tabular-nums;
+display:block;
+margin:5px 0
+}
+
+.track{
+height:6px;
+background:var(--line);
+border-radius:6px;
+overflow:hidden;
+margin:6px 0
+}
+
+.track span{
+display:block;
+height:100%;
+width:0;
+background:var(--colour)
+}
+
+.pstats{
+display:flex;
+justify-content:space-between;
+gap:5px;
+font-size:12px;
+color:var(--muted)
+}
+
+.turn{
+grid-area:turn;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:10px;
+padding:12px
+}
+
+.turntop{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.eyebrow{
+color:var(--muted);
+font-size:12px;
+font-weight:700
+}
+
+.turnname{font-weight:800;font-size:17px}
+
+.target{
+color:var(--accent);
+font-size:clamp(36px,6vw,62px);
+font-weight:850;
+letter-spacing:-1.5px;
+line-height:1.1
+}
+
+.targetbox{text-align:right}
+
+.status{
+font-size:13px;
+color:var(--muted);
+margin:8px 0 0
+}
+
+.dots{
+display:grid;
+grid-template-columns:repeat(7,1fr);
+gap:4px;
+margin-top:10px
+}
+
+.step{
+height:24px;
+display:grid;
+place-items:center;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:4px;
+font-size:11px;
+font-weight:750;
+color:var(--muted)
+}
+
+.step.done{
+background:#244236;
+color:var(--green);
+border-color:#488b68
+}
+
+.step.current{
+background:var(--accent);
+color:#172211;
+border-color:var(--accent)
+}
+
+.darts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+margin-top:9px
+}
+
+.dart{
+display:block;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:6px;
+text-align:center;
+padding:7px 3px;
+font-size:12px;
+font-weight:750
+}
+
+.dart.next{border-color:var(--accent)}
+
+.dart.hit{
+color:var(--green);
+background:#244236
+}
+
+.dart.miss{
+color:#ffb5b5;
+background:#422932
+}
+
+.controls{
+grid-area:controls;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:7px
+}
+
+.controls button{font-size:14px}
+
+.hit{
+color:#172211;
+background:var(--accent);
+border-color:var(--accent)
+}
+
+.settings{
+grid-area:settings;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:9px;
+padding:10px;
+display:grid;
+grid-template-columns:1fr 1.45fr;
+gap:8px
+}
+
+.settings label{
+display:grid;
+gap:3px;
+color:var(--muted);
+font-size:12px;
+font-weight:700;
+min-width:0
+}
+
+.settings select{
+width:100%;
+font-size:13px;
+min-width:0
+}
+
+.settings .check{
+grid-column:1/-1;
+display:flex;
+align-items:center;
+gap:8px;
+font-size:13px;
+cursor:pointer
+}
+
+.check input{
+accent-color:var(--accent);
+height:20px;
+width:20px;
+flex:none
+}
+
+.check input:disabled{opacity:.5}
+
+.boardpanel{
+grid-area:board;
+min-width:0;
+display:grid;
+justify-items:center;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:6px;
+overflow:hidden
+}
+
+.boardpanel svg{
+display:block;
+width:100%;
+max-width:620px;
+height:auto;
+aspect-ratio:1;
+touch-action:manipulation;
+cursor:crosshair;
+user-select:none;
+-webkit-user-select:none
+}
+
+.boardhelp{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:6px;
+text-align:center;
+flex-wrap:wrap;
+font-size:12px;
+color:var(--muted);
+padding:4px
+}
+
+.boardhelp button{min-height:34px;font-size:12px}
+
+.guide{max-width:850px;margin-top:36px}
+.guide ol{padding-left:24px}
+.guide li{margin:8px 0}
+
+.tablewrap{
+overflow:auto;
+border:1px solid var(--line);
+border-radius:9px
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+text-align:left
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid var(--line)
+}
+
+th{
+background:var(--panel);
+color:var(--muted);
+font-size:13px
+}
+
+td{font-size:14px}
+
+.callout{
+padding:14px;
+background:var(--panel);
+border-left:4px solid var(--accent);
+margin:14px 0
+}
+
+.guide details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px 15px;
+margin:8px 0
+}
+
+summary{cursor:pointer;font-weight:700}
+
+.guide details p{
+margin:10px 0 0;
+color:var(--muted)
+}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.link{
+display:block;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:14px;
+font-weight:750;
+text-decoration:none
+}
+
+.link span{
+font-size:13px;
+display:block;
+color:var(--muted);
+font-weight:400
+}
+
+footer{
+border-top:1px solid var(--line);
+padding:22px;
+text-align:center;
+font-size:13px;
+color:var(--muted)
+}
+
+/* FULL SCREEN */
+
+body.fit-screen{overflow:hidden}
+
+body.fit-screen .game{
+position:fixed;
+inset:0;
+z-index:1000;
+border:0;
+border-radius:0;
+overflow:auto;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+.game:fullscreen{
+width:100%;
+height:100%;
+background:var(--panel)
+}
+
+body.fit-screen .layout{
+max-width:1300px;
+margin:auto
+}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 110px))
+}
+
+/* MOBILE */
+
+@media(max-width:720px){
+
+main{padding:18px 12px 36px}
+.top{padding:10px 12px}
+.brand img{width:32px;height:32px}
+.gamehead{padding:10px}
+.gamehead h2{font-size:17px}
+.gamehead button{font-size:12px}
+
+.layout{
+grid-template-columns:1fr;
+grid-template-areas:"players" "turn" "board" "controls" "settings";
+gap:8px;
+padding:9px
+}
+
+.boardpanel{padding:3px}
+.target{font-size:40px}
+.links{grid-template-columns:1fr}
+.dots{grid-template-columns:repeat(10,1fr)}
+.player strong.big{font-size:30px}
+
+body.fit-screen .layout{padding:5px;gap:5px}
+body.fit-screen .turn,body.fit-screen .player{padding:6px}
+body.fit-screen .target{font-size:30px}
+body.fit-screen .player strong.big{font-size:25px;margin:1px 0}
+body.fit-screen .dots{margin-top:4px}
+body.fit-screen .step{height:19px}
+body.fit-screen .darts{margin-top:4px}
+body.fit-screen .dart{padding:4px 2px}
+body.fit-screen .track{margin:3px 0}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,max(190px,calc(100dvh - 440px)))
+}
+
+body.fit-screen .settings{padding:5px}
+}
+
+/* LANDSCAPE */
+
+@media(max-height:600px) and (min-width:600px){
+
+body.fit-screen .layout{
+grid-template-columns:1fr 1fr;
+grid-template-areas:
+"players board"
+"turn board"
+"controls board"
+"settings board";
+gap:5px;
+padding:6px
+}
+
+body.fit-screen .gamehead{padding:4px 10px}
+body.fit-screen .turn,body.fit-screen .player{padding:6px}
+body.fit-screen .player strong.big{font-size:25px;margin:1px 0}
+body.fit-screen .target{font-size:30px}
+
+body.fit-screen .dots{
+margin-top:4px;
+grid-template-columns:repeat(10,1fr)
+}
+
+body.fit-screen .step{height:18px}
+body.fit-screen .darts{margin-top:4px}
+body.fit-screen .dart{padding:3px}
+body.fit-screen .controls button{min-height:35px;padding:4px}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 95px))
+}
+
+body.fit-screen .settings{padding:5px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" alt="" width="38" height="38" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+<a class="home" href="/">Home</a>
+</div>
+</header>
+
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / Around the Clock
+</nav>
+
+<h1>Around the Clock Darts</h1>
+
+<p class="intro">Race around the dartboard from 1 to 20 in order. Play against a friend or challenge yourself to finish in fewer darts. Choose any segment, singles, doubles or trebles and optionally finish on the bullseye.</p>
+
+<section id="game" class="game" aria-labelledby="game-title">
+
+<div class="gamehead">
+<h2 id="game-title">Around the Clock</h2>
+<button id="full" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="layout">
+
+<div id="players" class="players solo" aria-live="polite"></div>
+
+<div class="turn" aria-live="polite">
+
+<div class="turntop">
+
+<div>
+<div class="eyebrow" id="turnlabel">YOUR TURN</div>
+<div id="turnname" class="turnname">Player 1</div>
+<div id="remaining" class="eyebrow">3 darts remaining</div>
+</div>
+
+<div class="targetbox">
+<div class="eyebrow">Target</div>
+<div class="target" id="target">1</div>
+</div>
+
+</div>
+
+<div class="dots" id="steps" aria-label="Current player's progress"></div>
+
+<div class="darts">
+<div class="dart" id="d0">Dart 1</div>
+<div class="dart" id="d1">Dart 2</div>
+<div class="dart" id="d2">Dart 3</div>
+</div>
+
+<p class="status" id="status">Hit number 1 to begin.</p>
+
+</div>
+
+<div class="boardpanel">
+
+<svg id="board" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive dartboard, highlighted current target. Use the hit and miss buttons as another way to score.">
+
+<circle cx="300" cy="300" r="289" fill="#080a0b" stroke="#343e49" stroke-width="2"/>
+
+<g id="segments"></g>
+<g id="numberlabels" pointer-events="none"></g>
+<g id="marks" pointer-events="none"></g>
+
+</svg>
+
+<div class="boardhelp">
+<span id="boardhelp">Tap to magnify, then tap to score. Mouse: single click.</span>
+<button id="unzoom" type="button" hidden>Cancel zoom</button>
+</div>
+
+</div>
+
+<div class="controls">
+<button class="hit" id="hit" type="button">✓ Hit target</button>
+<button id="miss" type="button">✕ Miss</button>
+<button id="undo" type="button">↶ Undo dart</button>
+<button id="new" type="button">New game</button>
+</div>
+
+<div class="settings">
+
+<label>
+Players
+
+<select id="count">
+<option value="1">Solo practice</option>
+<option value="2">Two players</option>
+</select>
+
+</label>
+
+<label>
+Target mode
+
+<select id="mode">
+<option value="any">Any segment</option>
+<option value="single">Singles only</option>
+<option value="double">Doubles only</option>
+<option value="treble">Trebles only</option>
+</select>
+
+</label>
+
+<label class="check">
+<input type="checkbox" id="bullfinish">
+Include an inner-bull finish
+</label>
+
+</div>
+
+</div>
+</section>
+
+<noscript>
+<p>Enable JavaScript to use the interactive scorekeeper, or follow the rules below.</p>
+</noscript>
+
+<section class="guide">
+
+<h2>How to play Around the Clock darts</h2>
+
+<p>Also known as Around the World or Round the Clock, this game challenges you to hit the numbered sections in numerical order rather than the order in which they appear on the board. It works for individual accuracy training as well as a friendly race.</p>
+
+<ol>
+<li>Start by aiming for number 1.</li>
+
+<li>Each successful dart advances you to the next number immediately.</li>
+
+<li>In the standard mode, a single, double or treble of the required number counts as one successful hit. A double does not skip a number.</li>
+
+<li>Each player has up to three darts per visit. If the required number is missed, try again with the next dart.</li>
+
+<li>Complete 1–20 to win, or include the optional inner bull as the final target.</li>
+</ol>
+
+<div class="callout">
+<strong>Example:</strong> You hit single 1, treble 2 and single 3 in your first visit. In any-segment mode, your next target is 4. If your first dart instead hits 19, your target remains 1.
+</div>
+
+</section>
+
+<section class="guide">
+
+<h2>Four ways to play Round the Clock</h2>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th scope="col">Mode</th>
+<th scope="col">What counts as a hit?</th>
+<th scope="col">Best for</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Any segment</td>
+<td>Single, double or treble of the current number</td>
+<td>Beginners</td>
+</tr>
+
+<tr>
+<td>Singles only</td>
+<td>Either single scoring area</td>
+<td>Board accuracy</td>
+</tr>
+
+<tr>
+<td>Doubles only</td>
+<td>The outer double ring</td>
+<td>Checkout practice</td>
+</tr>
+
+<tr>
+<td>Trebles only</td>
+<td>The inner treble ring</td>
+<td>Advanced scoring</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<p>With the optional bull finish enabled, the final target is always the inner bull regardless of the target mode selected.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>How to improve your accuracy with Around the Clock</h2>
+
+<p>In solo play, aim to finish the sequence using fewer darts each time. Your hit percentage shows how consistently you find the required segment. The minimum possible is 20 darts without the bull finish, or 21 with it. Record the total after a session and compare it with later runs in the same mode.</p>
+
+<p>Beginners can start with the any-segment game. When that feels comfortable, restrict the targets to singles or doubles. Practising numbers across the whole board helps you adjust your aim rather than concentrating on treble 20 alone.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Around the Clock darts FAQs</h2>
+
+<details>
+<summary>Can you play Around the Clock on your own?</summary>
+<p>Yes. Choose solo practice and keep track of your darts thrown and hit percentage until you finish the sequence.</p>
+</details>
+
+<details>
+<summary>Do doubles and trebles count in Around the Clock?</summary>
+<p>In any-segment mode both count as one hit on the correct number. You can also select a doubles-only or trebles-only variation.</p>
+</details>
+
+<details>
+<summary>Do you skip numbers after hitting a treble?</summary>
+<p>No, not in this version. Every successful dart advances by exactly one number.</p>
+</details>
+
+<details>
+<summary>Does Around the Clock finish on the bull?</summary>
+<p>The standard setting ends at 20. Turn on the optional inner-bull finish if you want a final extra target.</p>
+</details>
+
+<details>
+<summary>Can I play this using my real dartboard?</summary>
+<p>Yes. Throw your darts physically and enter the landing position on the on-screen dartboard, or use the quick hit and miss buttons.</p>
+</details>
+
+</section>
+
+<section class="guide">
+
+<h2>More games and accuracy practice</h2>
+
+<div class="links">
+
+<a class="link" href="/games/bobs-27.html">
+Bob's 27 doubles trainer
+<span>Practise the entire double ring.</span>
+</a>
+
+<a class="link" href="/games/121-checkout-challenge.html">
+121 checkout challenge
+<span>Train finishing under a dart limit.</span>
+</a>
+
+<a class="link" href="/games/darts-games-for-two-players.html">
+Darts games for two players
+<span>Discover more competitive games.</span>
+</a>
+
+<a class="link" href="/games/darts-practice-games.html">
+Darts practice games
+<span>Build a routine to improve accuracy.</span>
+</a>
+
+<a class="link" href="/games/darts-games-other-than-501.html">
+Darts games other than 501
+<span>Explore different darts rules and challenges.</span>
+</a>
+
+<a class="link" href="/games/2player.html">
+Play classic 501
+<span>Test your skills in a match.</span>
+</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="/">Darts Academy</a> · Free darts games and training tools
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const COLOURS=["#2584ee","#ffd400"];
+
+const copy=o=>JSON.parse(JSON.stringify(o));
+
+const prefix={
+any:"",
+single:"S",
+double:"D",
+treble:"T"
+};
+
+function targetName(index,mode){
+
+return index===20?
+"BULL":
+prefix[mode]+(index+1);
+}
+
+/* GAME STATE */
+
+function fresh(count=1,mode="any",bull=false){
+
+return {
+
+count,
+mode,
+bull,
+total:bull?21:20,
+
+players:Array.from(
+{length:count},
+()=>({done:0,darts:0})
+),
+
+active:0,
+turnDarts:0,
+shots:[],
+marks:[],
+winner:null,
+
+message:"Hit "+targetName(0,mode)+" to begin."
+};
+}
+
+/* DARTBOARD SCORING */
+
+function classify(x,y){
+
+const dx=x-300;
+const dy=y-300;
+
+const r=Math.hypot(dx,dy);
+
+if(r<=9.34){
+return {kind:"bull",number:25,label:"BULL"};
+}
+
+if(r<=23.38){
+return {kind:"outerBull",number:25,label:"25"};
+}
+
+if(r>250){
+return {kind:"miss",number:0,label:"MISS"};
+}
+
+const a=(Math.atan2(dx,-dy)*180/Math.PI+360)%360;
+
+const n=ORDER[Math.floor((a+9)/18)%20];
+
+const kind=r>=230?
+"double":
+r>=135&&r<=157.35?
+"treble":
+"single";
+
+return {
+kind,
+number:n,
+label:prefix[kind]+n
+};
+}
+
+function matches(area,index,mode){
+
+if(index===20){
+return area.kind==="bull";
+}
+
+return area.number===index+1&&
+(mode==="any"||area.kind===mode);
+}
+
+/* GAME ENGINE */
+
+function applyDart(prev,hit,mark=null){
+
+if(prev.winner!==null)return prev;
+
+const s=copy(prev);
+const p=s.players[s.active];
+
+const target=targetName(p.done,s.mode);
+
+if(s.turnDarts===0){
+
+s.shots=[];
+s.marks=[];
+}
+
+p.darts++;
+
+s.turnDarts++;
+
+s.shots.push(!!hit);
+
+if(mark){
+
+s.marks.push({
+...mark,
+player:s.active,
+hit:!!hit
+});
+}
+
+if(hit)p.done++;
+
+/* WINNER */
+
+if(p.done===s.total){
+
+s.winner=s.active;
+
+s.message=
+(s.count===1?
+"Challenge complete!":
+"Player "+(s.active+1)+" wins!"
+)+
+" "+p.darts+" darts thrown.";
+
+return s;
+}
+
+const result=hit?
+"Hit "+target+".":
+"Missed "+target+".";
+
+/* AUTOMATIC TURN CHANGE */
+
+if(s.turnDarts===3){
+
+s.active=(s.active+1)%s.count;
+
+s.turnDarts=0;
+
+s.message=
+result+" "+
+(s.count===1?
+"Next visit.":
+"Player "+(s.active+1)+" to throw."
+)+
+" Aim for "+
+targetName(s.players[s.active].done,s.mode)+".";
+
+}else{
+
+s.message=
+result+" Next target: "+
+targetName(p.done,s.mode)+".";
+}
+
+return s;
+}
+
+let s=fresh();
+let undos=[];
+let zoomed=false;
+
+const svg=$("board");
+
+const NS="http://www.w3.org/2000/svg";
+
+const shapes=[];
+const numberLabels=new Map();
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+Object.entries(attrs).forEach(([k,v])=>{
+e.setAttribute(k,v);
+});
+
+parent.append(e);
+
+return e;
+}
+
+function xy(r,a){
+
+const t=a*Math.PI/180;
+
+return [
+300+r*Math.sin(t),
+300-r*Math.cos(t)
+];
+}
+
+function wedge(r1,r2,a,b){
+
+const p=xy(r2,a);
+const q=xy(r2,b);
+const u=xy(r1,b);
+const v=xy(r1,a);
+
+return "M"+p.join(",")+
+"A"+r2+","+r2+" 0 0 1 "+q.join(",")+
+"L"+u.join(",")+
+"A"+r1+","+r1+" 0 0 0 "+v.join(",")+
+"Z";
+}
+
+/* STANDARD DARTBOARD GEOMETRY */
+
+function buildBoard(){
+
+const g=$("segments");
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18-9;
+const b=i*18+9;
+
+const single=i%2?
+"#e9e7dd":
+"#171717";
+
+const ring=i%2?
+"#218b50":
+"#c72c32";
+
+[
+[23.38,135,single,"single"],
+[135,157.35,ring,"treble"],
+[157.35,230,single,"single"],
+[230,250,ring,"double"]
+].forEach(([l,r,fill,kind])=>{
+
+const el=node("path",{
+d:wedge(l,r,a,b),
+fill,
+stroke:"#a7a39a",
+"stroke-width":1.4
+},g);
+
+shapes.push({
+el,
+fill,
+kind,
+number:n
+});
+
+});
+
+const pos=xy(270,i*18);
+
+const t=node("text",{
+
+x:pos[0],
+y:pos[1],
+fill:"#f4f7fa",
+"font-size":24,
+"font-weight":750,
+"text-anchor":"middle",
+"dominant-baseline":"central"
+
+},$("numberlabels"));
+
+t.textContent=n;
+
+numberLabels.set(n,t);
+
+});
+
+[
+[23.38,"#218b50","outerBull"],
+[9.34,"#c72c32","bull"]
+].forEach(([r,fill,kind])=>{
+
+const el=node("circle",{
+
+cx:300,
+cy:300,
+r,
+fill,
+stroke:"#a7a39a",
+"stroke-width":1.3
+
+},g);
+
+shapes.push({
+el,
+fill,
+kind,
+number:25
+});
+
+});
+}
+
+/* TWO-TAP MAGNIFICATION */
+
+function resetZoom(){
+
+zoomed=false;
+
+svg.setAttribute(
+"viewBox",
+"0 0 600 600"
+);
+
+$("unzoom").hidden=true;
+
+$("boardhelp").textContent=
+"Tap to magnify, then tap to score. Mouse: single click.";
+}
+
+function zoom(x,y){
+
+const size=175;
+
+const l=Math.max(
+0,
+Math.min(600-size,x-size/2)
+);
+
+const t=Math.max(
+0,
+Math.min(600-size,y-size/2)
+);
+
+svg.setAttribute(
+"viewBox",
+[l,t,size,size].join(" ")
+);
+
+zoomed=true;
+
+$("unzoom").hidden=false;
+
+$("boardhelp").textContent=
+"Tap the exact dart landing position.";
+}
+
+/* DYNAMIC TARGET HIGHLIGHTING */
+
+function drawBoard(){
+
+const index=s.players[s.active].done;
+
+const active=s.winner===null;
+
+shapes.forEach(q=>{
+
+const lit=active&&matches(q,index,s.mode);
+
+q.el.setAttribute(
+"fill",
+lit?"#d9ff74":q.fill
+);
+
+q.el.setAttribute(
+"stroke",
+lit?"#f3ffe3":"#a7a39a"
+);
+
+});
+
+numberLabels.forEach((el,n)=>{
+
+el.setAttribute(
+"fill",
+active&&n===index+1?
+"#d9ff74":
+"#f4f7fa"
+);
+
+});
+
+$("marks").replaceChildren();
+
+s.marks.forEach(m=>{
+
+node("circle",{
+
+cx:m.x,
+cy:m.y,
+r:6,
+fill:COLOURS[m.player],
+stroke:m.hit?"#ffffff":"#ff7777",
+"stroke-width":2
+
+},$("marks"));
+
+});
+}
+
+function pct(p){
+
+return p.darts?
+(100*p.done/p.darts).toFixed(1)+"%":
+"—";
+}
+
+/* DISPLAY UPDATE */
+
+function render(){
+
+const finished=s.winner!==null;
+
+const p=s.players[s.active];
+
+const target=targetName(p.done,s.mode);
+
+$("players").className="players"+
+(s.count===1?" solo":"");
+
+$("players").innerHTML=s.players.map((q,i)=>
+
+'<div class="player '+
+
+(s.winner===i?
+"winner":
+!finished&&s.active===i?
+"active":"")+
+
+'" style="--colour:'+COLOURS[i]+'">'+
+
+'<div class="playerheader">'+
+
+'<span><span class="dot"></span>PLAYER '+
+
+(i+1)+'</span><span>'+
+
+(s.winner===i?
+"WINNER":
+!finished&&s.active===i?
+"THROWING":"")+
+
+'</span></div>'+
+
+'<strong class="big">'+
+q.done+' / '+s.total+
+'</strong>'+
+
+'<div class="track"><span style="width:'+
+(100*q.done/s.total)+
+'%"></span></div>'+
+
+'<div class="pstats"><span>'+
+q.darts+' darts</span><span>'+
+pct(q)+' hits</span></div></div>'
+
+).join("");
+
+$("turnlabel").textContent=finished?
+"RESULT":
+s.count===1?
+"YOUR TURN":
+"CURRENT PLAYER";
+
+$("turnname").textContent=finished?
+
+(s.count===1?
+"Challenge complete":
+"Player "+(s.winner+1)+" wins!"):
+
+"Player "+(s.active+1);
+
+$("remaining").textContent=finished?
+
+p.darts+" darts thrown":
+
+(3-s.turnDarts)+" darts remaining";
+
+$("target").textContent=finished?
+"DONE":
+target;
+
+$("status").textContent=s.message;
+
+$("steps").innerHTML=Array.from(
+{length:s.total},
+
+(_,i)=>
+
+'<span class="step '+
+
+(i<p.done?
+"done":
+i===p.done&&!finished?
+"current":"")+
+
+'">'+
+
+(i===20?"B":i+1)+
+
+'</span>'
+
+).join("");
+
+const shots=finished||s.turnDarts!==0?
+s.shots:[];
+
+for(let i=0;i<3;i++){
+
+const el=$("d"+i);
+
+el.className="dart"+
+
+(i<shots.length?
+(shots[i]?" hit":" miss"):
+!finished&&i===shots.length?
+" next":"");
+
+el.textContent=i<shots.length?
+
+(shots[i]?"✓ HIT":"✕ MISS"):
+
+"Dart "+(i+1);
+}
+
+$("hit").textContent=finished?
+"✓ Hit target":
+"✓ Hit "+target;
+
+$("hit").disabled=
+$("miss").disabled=finished;
+
+$("undo").disabled=!undos.length;
+
+const started=s.players.some(q=>q.darts>0);
+
+["count","mode","bullfinish"].forEach(id=>{
+
+$(id).disabled=started;
+
+});
+
+$("count").value=String(s.count);
+$("mode").value=s.mode;
+$("bullfinish").checked=s.bull;
+
+drawBoard();
+}
+
+/* REGISTER DART */
+
+function record(hit,mark=null){
+
+if(s.winner!==null)return;
+
+undos.push(copy(s));
+
+s=applyDart(s,hit,mark);
+
+resetZoom();
+
+render();
+}
+
+$("hit").onclick=()=>record(true);
+
+$("miss").onclick=()=>record(false);
+
+/* UNDO */
+
+$("undo").onclick=()=>{
+
+if(undos.length){
+
+s=undos.pop();
+
+resetZoom();
+
+render();
+}
+
+};
+
+/* NEW GAME AND SETTINGS */
+
+function resetGame(){
+
+s=fresh(
+
+Number($("count").value),
+
+$("mode").value,
+
+$("bullfinish").checked
+
+);
+
+undos=[];
+
+resetZoom();
+
+render();
+}
+
+$("new").onclick=resetGame;
+
+["count","mode","bullfinish"].forEach(id=>{
+
+$(id).addEventListener(
+"change",
+resetGame
+);
+
+});
+
+$("unzoom").onclick=resetZoom;
+
+/* INTERACTIVE DARTBOARD */
+
+svg.addEventListener("pointerup",e=>{
+
+if(s.winner!==null||e.button!==0)return;
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return;
+
+const pt=svg.createSVGPoint();
+
+pt.x=e.clientX;
+pt.y=e.clientY;
+
+const p=pt.matrixTransform(
+matrix.inverse()
+);
+
+if(
+
+(e.pointerType==="touch"||
+e.pointerType==="pen")&&
+!zoomed
+
+){
+
+zoom(p.x,p.y);
+
+return;
+}
+
+record(
+
+matches(
+classify(p.x,p.y),
+s.players[s.active].done,
+s.mode
+),
+
+{x:p.x,y:p.y}
+
+);
+
+});
+
+/* FULL SCREEN AND IPHONE FALLBACK */
+
+const game=$("game");
+const full=$("full");
+
+function setFit(on){
+
+document.body.classList.toggle(
+"fit-screen",
+on
+);
+
+full.textContent=on?
+"✕ Exit full screen":
+"⛶ Full screen";
+
+full.setAttribute(
+"aria-pressed",
+String(on)
+);
+}
+
+full.onclick=async()=>{
+
+if(document.body.classList.contains("fit-screen")){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+
+try{
+
+await document.exitFullscreen();
+
+}catch(e){}
+}
+
+setFit(false);
+
+return;
+}
+
+setFit(true);
+
+if(game.requestFullscreen){
+
+try{
+
+await game.requestFullscreen();
+
+}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+
+if(!document.fullscreenElement){
+
+setFit(false);
+}
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+
+if(zoomed){
+
+resetZoom();
+
+}else if(!document.fullscreenElement){
+
+setFit(false);
+}
+}
+});
+
+/* START */
+
+buildBoard();
+render();
+
+</script>
+</body>
+</html>
+
