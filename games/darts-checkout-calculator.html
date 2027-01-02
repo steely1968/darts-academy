@@ -1,0 +1,1601 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+
+<title>Darts Checkout Calculator &amp; Chart (2–170) | Darts Academy</title>
+
+<meta name="description" content="Find a legal darts checkout in 1, 2 or 3 darts. Free calculator with alternative routes, preferred doubles and a printable checkout chart from 170 to 2.">
+<link rel="canonical" href="https://darts-academy.com/games/darts-checkout-calculator.html">
+<link rel="icon" href="https://darts-academy.com/app-icon.svg" type="image/svg+xml">
+<meta name="robots" content="index, follow, max-image-preview:large">
+
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_GB">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Darts Checkout Calculator &amp; Chart (2–170)">
+<meta property="og:description" content="Calculate your finish in one, two or three darts, choose your favourite double and print a complete checkout chart.">
+<meta property="og:url" content="https://darts-academy.com/games/darts-checkout-calculator.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta property="og:image:alt" content="Darts Academy logo">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Darts Checkout Calculator &amp; Chart">
+<meta name="twitter:description" content="Find double-out finishes, alternative routes and bogey numbers, with a printable 170 to 2 checkout chart.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{
+"@context":"https://schema.org",
+"@graph":[
+{
+"@type":"Organization",
+"@id":"https://darts-academy.com/#organization",
+"name":"Darts Academy",
+"url":"https://darts-academy.com/",
+"logo":"https://darts-academy.com/images/darts-logo.webp"
+},
+{
+"@type":"WebSite",
+"@id":"https://darts-academy.com/#website",
+"url":"https://darts-academy.com/",
+"name":"Darts Academy",
+"publisher":{"@id":"https://darts-academy.com/#organization"},
+"inLanguage":"en-GB"
+},
+{
+"@type":"WebPage",
+"@id":"https://darts-academy.com/games/darts-checkout-calculator.html#page",
+"url":"https://darts-academy.com/games/darts-checkout-calculator.html",
+"name":"Darts Checkout Calculator and Chart",
+"isPartOf":{"@id":"https://darts-academy.com/#website"},
+"description":"Free double-out checkout calculator with alternative routes and a printable chart for every score from 170 to 2.",
+"breadcrumb":{"@id":"https://darts-academy.com/games/darts-checkout-calculator.html#breadcrumb"},
+"mainEntity":{"@id":"https://darts-academy.com/games/darts-checkout-calculator.html#tool"},
+"inLanguage":"en-GB"
+},
+{
+"@type":"BreadcrumbList",
+"@id":"https://darts-academy.com/games/darts-checkout-calculator.html#breadcrumb",
+"itemListElement":[
+{
+"@type":"ListItem",
+"position":1,
+"name":"Home",
+"item":"https://darts-academy.com/"
+},
+{
+"@type":"ListItem",
+"position":2,
+"name":"Darts Checkout Calculator",
+"item":"https://darts-academy.com/games/darts-checkout-calculator.html"
+}
+]
+},
+{
+"@type":"WebApplication",
+"@id":"https://darts-academy.com/games/darts-checkout-calculator.html#tool",
+"name":"Darts Academy Checkout Calculator",
+"url":"https://darts-academy.com/games/darts-checkout-calculator.html",
+"applicationCategory":"SportsApplication",
+"operatingSystem":"Any operating system with a modern web browser",
+"browserRequirements":"JavaScript enabled",
+"isAccessibleForFree":true,
+"offers":{
+"@type":"Offer",
+"price":"0",
+"priceCurrency":"GBP"
+},
+"publisher":{"@id":"https://darts-academy.com/#organization"}
+}
+]
+}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee;
+}
+
+*{box-sizing:border-box}
+
+html{
+scroll-behavior:smooth;
+scroll-padding-top:16px;
+}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+
+a{
+color:var(--accent);
+text-underline-offset:3px;
+}
+
+button,a,select,input{
+touch-action:manipulation;
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+summary:focus-visible{
+outline:3px solid var(--accent);
+outline-offset:3px;
+}
+
+.wrap{
+width:min(1100px,calc(100% - 32px));
+margin:auto;
+}
+
+.skip{
+position:absolute;
+left:10px;
+top:-100px;
+background:var(--accent);
+color:var(--bg);
+padding:10px;
+z-index:20;
+}
+
+.skip:focus{top:10px}
+
+header{
+border-bottom:1px solid var(--line);
+background:var(--panel);
+}
+
+.header{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:12px 0;
+}
+
+.brand{
+display:flex;
+gap:10px;
+align-items:center;
+color:var(--text);
+font-weight:850;
+text-decoration:none;
+letter-spacing:.045em;
+}
+
+.brand img{
+width:44px;
+height:44px;
+object-fit:contain;
+border-radius:7px;
+}
+
+.nav{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.button,.nav a{
+display:inline-flex;
+align-items:center;
+justify-content:center;
+min-height:42px;
+padding:9px 13px;
+color:var(--text);
+border:1px solid var(--line);
+background:var(--card);
+border-radius:8px;
+text-decoration:none;
+font-size:.88rem;
+font-weight:750;
+}
+
+.button:hover,.nav a:hover{
+border-color:var(--accent);
+}
+
+.primary{
+background:var(--accent);
+color:var(--bg);
+border-color:var(--accent);
+}
+
+.crumb{
+margin:18px 0;
+color:var(--muted);
+font-size:.85rem;
+}
+
+.crumb a{color:var(--muted)}
+
+h1,h2,h3,p{margin-top:0}
+
+h1{
+font-size:clamp(2rem,5vw,3.15rem);
+line-height:1.1;
+letter-spacing:-.04em;
+margin-bottom:12px;
+}
+
+h2{
+font-size:clamp(1.35rem,3vw,1.9rem);
+line-height:1.2;
+margin-bottom:10px;
+}
+
+h3{
+font-size:1.12rem;
+line-height:1.3;
+}
+
+.intro{
+color:var(--muted);
+max-width:780px;
+}
+
+.pagehead{margin-bottom:22px}
+.pagehead p{margin-bottom:0}
+
+.tool{
+display:grid;
+grid-template-columns:minmax(260px,.78fr) minmax(0,1.22fr);
+gap:12px;
+align-items:stretch;
+}
+
+.panel{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:14px;
+padding:20px;
+min-width:0;
+}
+
+.controls h2{font-size:1.15rem}
+
+.field{
+display:block;
+color:var(--muted);
+font-size:.8rem;
+font-weight:750;
+letter-spacing:.03em;
+margin-bottom:5px;
+}
+
+.scoreinput{
+display:flex;
+align-items:center;
+gap:7px;
+margin:0 0 12px;
+}
+
+.scoreinput input{
+width:100%;
+min-width:0;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:10px;
+color:var(--text);
+font-size:3rem;
+font-weight:850;
+text-align:center;
+padding:7px;
+height:78px;
+font-variant-numeric:tabular-nums;
+}
+
+.quick{
+display:grid;
+grid-template-columns:repeat(5,minmax(0,1fr));
+gap:6px;
+margin-bottom:17px;
+}
+
+.quick button,.darts button{
+min-height:41px;
+padding:5px;
+border:1px solid var(--line);
+border-radius:7px;
+background:var(--card);
+color:var(--text);
+font-weight:750;
+}
+
+.quick button:hover,.darts button:hover{
+border-color:var(--accent);
+}
+
+.darts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+margin-bottom:16px;
+}
+
+.darts button[aria-pressed=true]{
+background:var(--active);
+color:white;
+border-color:var(--active);
+}
+
+select{
+width:100%;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+padding:10px;
+color:var(--text);
+min-height:44px;
+}
+
+.hint{
+color:var(--muted);
+font-size:.8rem;
+margin:9px 0 0;
+}
+
+.result{
+border-top:3px solid var(--accent);
+display:flex;
+flex-direction:column;
+justify-content:center;
+}
+
+.result .result-label{
+font-size:.76rem;
+font-weight:800;
+color:var(--green);
+letter-spacing:.06em;
+text-transform:uppercase;
+margin-bottom:4px;
+}
+
+.result h2{
+font-size:1.55rem;
+margin-bottom:10px;
+}
+
+.route{
+display:flex;
+gap:8px;
+margin:10px 0 16px;
+flex-wrap:wrap;
+}
+
+.dart{
+flex:1 1 0;
+min-width:72px;
+border:1px solid var(--line);
+border-radius:10px;
+background:var(--card);
+padding:14px 8px;
+text-align:center;
+}
+
+.dart.finish{
+border-color:var(--accent);
+color:var(--accent);
+}
+
+.dart b{
+display:block;
+font-size:clamp(1.6rem,4vw,2.5rem);
+letter-spacing:-.035em;
+line-height:1.1;
+}
+
+.dart span{
+display:block;
+font-size:.76rem;
+color:var(--muted);
+margin-top:7px;
+}
+
+.status{
+color:var(--muted);
+margin:0 0 14px;
+}
+
+.alt{
+border-top:1px solid var(--line);
+padding-top:13px;
+}
+
+.alt h3{margin:0 0 7px}
+
+.alternatives{
+list-style:none;
+margin:0;
+padding:0;
+display:grid;
+gap:6px;
+}
+
+.alternatives li{
+background:var(--card);
+border-radius:6px;
+padding:7px 10px;
+font-weight:650;
+font-variant-numeric:tabular-nums;
+}
+
+.after{margin:36px 0}
+
+.section-head{
+display:flex;
+justify-content:space-between;
+align-items:flex-start;
+gap:12px;
+flex-wrap:wrap;
+}
+
+.section-head p{margin-bottom:12px}
+
+.chart-filter{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+margin:6px 0 13px;
+align-items:center;
+}
+
+.chart-filter input{
+width:145px;
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:8px;
+min-height:42px;
+padding:8px 10px;
+}
+
+.chartgrid{
+display:grid;
+grid-template-columns:repeat(3,minmax(0,1fr));
+gap:11px;
+align-items:start;
+}
+
+.chartgrid table{
+width:100%;
+border-collapse:collapse;
+border:1px solid var(--line);
+font-size:.89rem;
+font-variant-numeric:tabular-nums;
+background:var(--panel);
+}
+
+caption{
+text-align:left;
+font-weight:750;
+color:var(--muted);
+padding:7px 0;
+}
+
+thead{background:var(--card)}
+
+th,td{
+padding:5px 9px;
+text-align:left;
+border-bottom:1px solid var(--line);
+}
+
+tbody th{
+width:56px;
+color:var(--accent);
+}
+
+td{white-space:nowrap}
+.bogey td{color:#ffacac}
+.chartgrid tr:nth-child(even){background:#151c22}
+tr[hidden],table[hidden]{display:none!important}
+
+.legend{
+margin-bottom:12px;
+color:var(--muted);
+font-size:.88rem;
+}
+
+.guide{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+}
+
+.guide p:last-child{margin-bottom:0}
+.guide p,.guide li{color:#d5dce4}
+
+.bogeys{
+display:flex;
+flex-wrap:wrap;
+gap:7px;
+margin:6px 0 13px;
+}
+
+.bogeys span{
+border:1px solid #854949;
+color:#ffb4b4;
+padding:5px 8px;
+border-radius:6px;
+font-weight:750;
+background:#271b20;
+}
+
+.faq details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+margin:8px 0;
+padding:0 14px;
+}
+
+summary{
+cursor:pointer;
+font-weight:750;
+padding:13px 0;
+}
+
+details p{
+margin:0 0 14px;
+color:var(--muted);
+}
+
+footer{
+border-top:1px solid var(--line);
+padding:20px 0;
+color:var(--muted);
+font-size:.86rem;
+}
+
+.related{
+display:flex;
+flex-wrap:wrap;
+gap:12px;
+}
+
+.related a{
+flex:1 1 175px;
+padding:11px 14px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+text-decoration:none;
+font-weight:750;
+}
+
+/* FULL SCREEN MODE */
+
+.fit-screen .after,
+.fit-screen footer,
+.fit-screen .crumb,
+.fit-screen .pagehead p,
+.fit-screen #chartLink,
+.fit-screen #homeLink{
+display:none;
+}
+
+.fit-screen .pagehead{
+margin:10px 0 12px;
+}
+
+.fit-screen h1{
+font-size:clamp(1.2rem,3vw,2rem);
+}
+
+.fit-screen .wrap{
+width:min(1150px,calc(100% - 20px));
+}
+
+.fit-screen .panel{
+padding:clamp(12px,2vw,20px);
+}
+
+.fit-screen .tool{
+min-height:min(420px,calc(100dvh - 118px));
+}
+
+.fit-screen{
+min-height:100vh;
+min-height:100dvh;
+}
+
+.fit-screen .header{padding:8px 0}
+
+/* RESPONSIVE LAYOUT */
+
+@media(max-width:760px){
+.tool,.guide{grid-template-columns:1fr}
+.chartgrid{grid-template-columns:1fr 1fr}
+.header{flex-wrap:wrap}
+.wrap{width:calc(100% - 22px)}
+.panel{padding:15px}
+.nav a,.button{padding:8px 10px;font-size:.8rem}
+.brand img{width:38px;height:38px}
+}
+
+@media(max-width:480px){
+.chartgrid{grid-template-columns:1fr}
+.quick{grid-template-columns:repeat(5,minmax(0,1fr))}
+.route{gap:5px}
+.dart{padding:12px 4px}
+.fit-screen .scoreinput input{height:60px;font-size:2.2rem}
+.fit-screen .controls h2{display:none}
+.fit-screen .quick{margin-bottom:9px}
+.fit-screen .darts{margin-bottom:9px}
+.fit-screen .dart{padding:10px 3px}
+}
+
+@media(orientation:landscape) and (max-height:530px){
+.fit-screen .tool{
+grid-template-columns:1fr 1fr;
+min-height:0;
+}
+.fit-screen .header{padding:4px 0}
+.fit-screen .brand img{height:28px;width:28px}
+.fit-screen .panel{padding:10px}
+.fit-screen .pagehead{margin:5px 0}
+.fit-screen .scoreinput input{height:48px;font-size:2rem}
+.fit-screen .controls h2{display:none}
+.fit-screen .quick,.fit-screen .darts{margin-bottom:7px}
+.fit-screen .quick button,.fit-screen .darts button{min-height:32px}
+.fit-screen .dart{padding:7px 2px}
+.fit-screen .hint{font-size:.7rem}
+.fit-screen .alternatives{grid-template-columns:1fr 1fr}
+.fit-screen .alternatives li{padding:4px 6px;font-size:.78rem}
+}
+
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+}
+
+/* PRINTABLE CHECKOUT CHART */
+
+@media print{
+.fit-screen .after{display:block!important}
+body{
+background:white;
+color:black;
+font:10pt/1.25 Arial,sans-serif;
+}
+header,.crumb,.pagehead,.tool,.guide,#help,#faq,#more,footer,.chart-filter,.print-button{
+display:none!important;
+}
+.wrap{width:100%}
+#chart{margin:0}
+.chartgrid{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:10px;
+}
+.chartgrid table,.chartgrid tr:nth-child(even),thead{
+background:white;
+color:black;
+}
+.chartgrid table[hidden]{display:table!important}
+.chartgrid tr[hidden]{display:table-row!important}
+.chartgrid table,.chartgrid td,.chartgrid th{
+border-color:#bbb;
+color:black;
+}
+.chartgrid .bogey td{color:#555}
+.legend,caption{color:#333}
+th,td{padding:2px 5px}
+h2{font-size:18pt}
+tr{break-inside:avoid}
+}
+</style>
+</head>
+
+<body>
+
+<a class="skip" href="#main">Skip to calculator</a>
+
+<header>
+<div class="wrap header">
+<a class="brand" href="https://darts-academy.com/">
+<img src="https://darts-academy.com/images/darts-logo.webp" width="44" height="44" alt="">
+DARTS ACADEMY
+</a>
+
+<nav class="nav" aria-label="Main navigation">
+<a id="homeLink" href="https://darts-academy.com/">Home</a>
+<a id="chartLink" href="#chart">Checkout chart</a>
+<button class="button" id="fullscreen" aria-pressed="false" type="button">Full screen</button>
+</nav>
+</div>
+</header>
+
+<main class="wrap" id="main">
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="https://darts-academy.com/">Home</a> /
+<span aria-current="page">Darts checkout calculator</span>
+</nav>
+
+<div class="pagehead">
+<h1>Darts checkout calculator</h1>
+
+<p class="intro">
+Find a legal double-out finish with one, two or three darts left.
+Choose your preferred double, explore alternative routes or scroll down
+for the complete printable checkout chart from 170 to 2.
+</p>
+</div>
+
+<section class="tool" aria-label="Interactive darts checkout calculator">
+
+<div class="panel controls">
+
+<h2>Find your finish</h2>
+
+<label class="field" for="score">REMAINING SCORE</label>
+
+<div class="scoreinput">
+<input type="number" id="score" value="170" min="0" max="501" step="1" inputmode="numeric" aria-describedby="inputhelp">
+</div>
+
+<div class="quick" aria-label="Common remaining scores">
+<button type="button" data-score="170">170</button>
+<button type="button" data-score="121">121</button>
+<button type="button" data-score="100">100</button>
+<button type="button" data-score="40">40</button>
+<button type="button" data-score="32">32</button>
+</div>
+
+<div class="field" id="dartslabel">DARTS IN HAND</div>
+
+<div class="darts" role="group" aria-labelledby="dartslabel">
+<button type="button" data-darts="1" aria-pressed="false">1 dart</button>
+<button type="button" data-darts="2" aria-pressed="false">2 darts</button>
+<button type="button" data-darts="3" aria-pressed="true">3 darts</button>
+</div>
+
+<label class="field" for="preferred">PREFERRED FINISH</label>
+
+<select id="preferred">
+<option value="">Any — common doubles</option>
+<option value="D1">Double 1</option>
+<option value="D2">Double 2</option>
+<option value="D3">Double 3</option>
+<option value="D4">Double 4</option>
+<option value="D5">Double 5</option>
+<option value="D6">Double 6</option>
+<option value="D7">Double 7</option>
+<option value="D8">Double 8</option>
+<option value="D9">Double 9</option>
+<option value="D10">Double 10</option>
+<option value="D11">Double 11</option>
+<option value="D12">Double 12</option>
+<option value="D13">Double 13</option>
+<option value="D14">Double 14</option>
+<option value="D15">Double 15</option>
+<option value="D16">Double 16</option>
+<option value="D17">Double 17</option>
+<option value="D18">Double 18</option>
+<option value="D19">Double 19</option>
+<option value="D20">Double 20</option>
+<option value="Bull">Bull (50)</option>
+</select>
+
+<p id="inputhelp" class="hint">
+Enter your new remaining score and darts in hand after each throw.
+The shortest legal routes come first.
+</p>
+</div>
+
+<div class="panel result" aria-live="polite" aria-atomic="true">
+
+<div class="result-label" id="resultlabel">Suggested checkout</div>
+
+<h2 id="resultTitle">170 remaining</h2>
+
+<div class="route" id="route">
+<div class="dart">
+<b>T20</b>
+<span>Dart 1 · 60</span>
+</div>
+<div class="dart">
+<b>T20</b>
+<span>Dart 2 · 60</span>
+</div>
+<div class="dart finish">
+<b>Bull</b>
+<span>Dart 3 · 50</span>
+</div>
+</div>
+
+<p class="status" id="resultStatus">Three darts, finishing on the bullseye.</p>
+
+<div class="alt" id="alternativesPanel" hidden>
+<h3>Alternative checkouts</h3>
+<ul class="alternatives" id="alternatives"></ul>
+</div>
+
+</div>
+
+</section>
+
+<noscript>
+<p class="hint">
+Enable JavaScript for the interactive calculator.
+The complete checkout chart below is available without JavaScript.
+</p>
+</noscript>
+
+<section class="after" id="chart" aria-labelledby="chartheading">
+
+<div class="section-head">
+<div>
+<h2 id="chartheading">Complete darts checkout chart: 170 to 2</h2>
+<p class="intro">Every remaining score in the three-dart finishing range, including numbers that cannot be finished. The chart shows one legal route for each possible checkout.</p>
+</div>
+
+<button type="button" class="button primary print-button" id="print">Print full chart</button>
+</div>
+
+<div class="chart-filter">
+<label for="filter">Find score:</label>
+<input type="number" min="2" max="170" step="1" id="filter" inputmode="numeric" placeholder="2–170">
+<button class="button" type="button" id="clear">Show all</button>
+</div>
+
+<p class="legend">
+<strong>T</strong> = treble,
+<strong>D</strong> = double,
+plain number = single,
+<strong>25</strong> = outer bull,
+<strong>Bull</strong> = inner bull (50).
+</p>
+
+<div class="chartgrid" id="chartgrid">
+
+<table>
+<caption>170–111</caption>
+<thead><tr><th scope="col">Score</th><th scope="col">Checkout</th></tr></thead>
+<tbody>
+<tr><th scope="row">170</th><td>T20 · T20 · Bull</td></tr>
+<tr class="bogey"><th scope="row">169</th><td>No finish</td></tr>
+<tr class="bogey"><th scope="row">168</th><td>No finish</td></tr>
+<tr><th scope="row">167</th><td>T20 · T19 · Bull</td></tr>
+<tr class="bogey"><th scope="row">166</th><td>No finish</td></tr>
+<tr class="bogey"><th scope="row">165</th><td>No finish</td></tr>
+<tr><th scope="row">164</th><td>T20 · T18 · Bull</td></tr>
+<tr class="bogey"><th scope="row">163</th><td>No finish</td></tr>
+<tr class="bogey"><th scope="row">162</th><td>No finish</td></tr>
+<tr><th scope="row">161</th><td>T20 · T17 · Bull</td></tr>
+<tr><th scope="row">160</th><td>T20 · T20 · D20</td></tr>
+<tr class="bogey"><th scope="row">159</th><td>No finish</td></tr>
+<tr><th scope="row">158</th><td>T20 · T20 · D19</td></tr>
+<tr><th scope="row">157</th><td>T20 · T19 · D20</td></tr>
+<tr><th scope="row">156</th><td>T20 · T20 · D18</td></tr>
+<tr><th scope="row">155</th><td>T20 · T19 · D19</td></tr>
+<tr><th scope="row">154</th><td>T20 · T18 · D20</td></tr>
+<tr><th scope="row">153</th><td>T20 · T19 · D18</td></tr>
+<tr><th scope="row">152</th><td>T20 · T20 · D16</td></tr>
+<tr><th scope="row">151</th><td>T20 · T17 · D20</td></tr>
+<tr><th scope="row">150</th><td>T20 · T18 · D18</td></tr>
+<tr><th scope="row">149</th><td>T20 · T19 · D16</td></tr>
+<tr><th scope="row">148</th><td>T20 · T16 · D20</td></tr>
+<tr><th scope="row">147</th><td>T20 · T17 · D18</td></tr>
+<tr><th scope="row">146</th><td>T20 · T18 · D16</td></tr>
+<tr><th scope="row">145</th><td>T20 · T15 · D20</td></tr>
+<tr><th scope="row">144</th><td>T20 · T16 · D18</td></tr>
+<tr><th scope="row">143</th><td>T20 · T17 · D16</td></tr>
+<tr><th scope="row">142</th><td>T20 · T14 · D20</td></tr>
+<tr><th scope="row">141</th><td>T20 · T15 · D18</td></tr>
+<tr><th scope="row">140</th><td>T20 · T16 · D16</td></tr>
+<tr><th scope="row">139</th><td>T20 · T13 · D20</td></tr>
+<tr><th scope="row">138</th><td>T20 · T14 · D18</td></tr>
+<tr><th scope="row">137</th><td>T20 · T15 · D16</td></tr>
+<tr><th scope="row">136</th><td>T20 · T12 · D20</td></tr>
+<tr><th scope="row">135</th><td>T20 · T13 · D18</td></tr>
+<tr><th scope="row">134</th><td>T20 · T14 · D16</td></tr>
+<tr><th scope="row">133</th><td>T20 · T11 · D20</td></tr>
+<tr><th scope="row">132</th><td>T20 · T12 · D18</td></tr>
+<tr><th scope="row">131</th><td>T20 · T13 · D16</td></tr>
+<tr><th scope="row">130</th><td>T20 · T10 · D20</td></tr>
+<tr><th scope="row">129</th><td>T20 · T11 · D18</td></tr>
+<tr><th scope="row">128</th><td>T20 · T12 · D16</td></tr>
+<tr><th scope="row">127</th><td>T20 · T9 · D20</td></tr>
+<tr><th scope="row">126</th><td>T20 · T10 · D18</td></tr>
+<tr><th scope="row">125</th><td>T20 · T11 · D16</td></tr>
+<tr><th scope="row">124</th><td>T20 · T8 · D20</td></tr>
+<tr><th scope="row">123</th><td>T20 · T9 · D18</td></tr>
+<tr><th scope="row">122</th><td>T20 · T10 · D16</td></tr>
+<tr><th scope="row">121</th><td>T20 · T7 · D20</td></tr>
+<tr><th scope="row">120</th><td>T20 · 20 · D20</td></tr>
+<tr><th scope="row">119</th><td>T20 · 19 · D20</td></tr>
+<tr><th scope="row">118</th><td>T20 · T6 · D20</td></tr>
+<tr><th scope="row">117</th><td>T20 · 17 · D20</td></tr>
+<tr><th scope="row">116</th><td>T20 · 16 · D20</td></tr>
+<tr><th scope="row">115</th><td>T20 · T5 · D20</td></tr>
+<tr><th scope="row">114</th><td>T20 · 14 · D20</td></tr>
+<tr><th scope="row">113</th><td>T20 · 13 · D20</td></tr>
+<tr><th scope="row">112</th><td>T20 · T4 · D20</td></tr>
+<tr><th scope="row">111</th><td>T20 · 11 · D20</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>110–51</caption>
+<thead><tr><th scope="col">Score</th><th scope="col">Checkout</th></tr></thead>
+<tbody>
+<tr><th scope="row">110</th><td>T20 · Bull</td></tr>
+<tr><th scope="row">109</th><td>T20 · T3 · D20</td></tr>
+<tr><th scope="row">108</th><td>T20 · 8 · D20</td></tr>
+<tr><th scope="row">107</th><td>T19 · Bull</td></tr>
+<tr><th scope="row">106</th><td>T20 · T2 · D20</td></tr>
+<tr><th scope="row">105</th><td>T20 · 5 · D20</td></tr>
+<tr><th scope="row">104</th><td>T18 · Bull</td></tr>
+<tr><th scope="row">103</th><td>T20 · T1 · D20</td></tr>
+<tr><th scope="row">102</th><td>T20 · 2 · D20</td></tr>
+<tr><th scope="row">101</th><td>T17 · Bull</td></tr>
+<tr><th scope="row">100</th><td>T20 · D20</td></tr>
+<tr><th scope="row">99</th><td>T19 · 2 · D20</td></tr>
+<tr><th scope="row">98</th><td>T20 · D19</td></tr>
+<tr><th scope="row">97</th><td>T19 · D20</td></tr>
+<tr><th scope="row">96</th><td>T20 · D18</td></tr>
+<tr><th scope="row">95</th><td>T19 · D19</td></tr>
+<tr><th scope="row">94</th><td>T18 · D20</td></tr>
+<tr><th scope="row">93</th><td>T19 · D18</td></tr>
+<tr><th scope="row">92</th><td>T20 · D16</td></tr>
+<tr><th scope="row">91</th><td>T17 · D20</td></tr>
+<tr><th scope="row">90</th><td>T18 · D18</td></tr>
+<tr><th scope="row">89</th><td>T19 · D16</td></tr>
+<tr><th scope="row">88</th><td>T16 · D20</td></tr>
+<tr><th scope="row">87</th><td>T17 · D18</td></tr>
+<tr><th scope="row">86</th><td>T18 · D16</td></tr>
+<tr><th scope="row">85</th><td>T15 · D20</td></tr>
+<tr><th scope="row">84</th><td>T16 · D18</td></tr>
+<tr><th scope="row">83</th><td>T17 · D16</td></tr>
+<tr><th scope="row">82</th><td>T14 · D20</td></tr>
+<tr><th scope="row">81</th><td>T15 · D18</td></tr>
+<tr><th scope="row">80</th><td>T16 · D16</td></tr>
+<tr><th scope="row">79</th><td>T13 · D20</td></tr>
+<tr><th scope="row">78</th><td>T14 · D18</td></tr>
+<tr><th scope="row">77</th><td>T15 · D16</td></tr>
+<tr><th scope="row">76</th><td>T12 · D20</td></tr>
+<tr><th scope="row">75</th><td>T13 · D18</td></tr>
+<tr><th scope="row">74</th><td>T14 · D16</td></tr>
+<tr><th scope="row">73</th><td>T11 · D20</td></tr>
+<tr><th scope="row">72</th><td>T12 · D18</td></tr>
+<tr><th scope="row">71</th><td>T13 · D16</td></tr>
+<tr><th scope="row">70</th><td>T10 · D20</td></tr>
+<tr><th scope="row">69</th><td>T11 · D18</td></tr>
+<tr><th scope="row">68</th><td>T12 · D16</td></tr>
+<tr><th scope="row">67</th><td>T9 · D20</td></tr>
+<tr><th scope="row">66</th><td>T10 · D18</td></tr>
+<tr><th scope="row">65</th><td>T11 · D16</td></tr>
+<tr><th scope="row">64</th><td>T8 · D20</td></tr>
+<tr><th scope="row">63</th><td>T9 · D18</td></tr>
+<tr><th scope="row">62</th><td>T10 · D16</td></tr>
+<tr><th scope="row">61</th><td>T7 · D20</td></tr>
+<tr><th scope="row">60</th><td>20 · D20</td></tr>
+<tr><th scope="row">59</th><td>19 · D20</td></tr>
+<tr><th scope="row">58</th><td>T6 · D20</td></tr>
+<tr><th scope="row">57</th><td>17 · D20</td></tr>
+<tr><th scope="row">56</th><td>16 · D20</td></tr>
+<tr><th scope="row">55</th><td>T5 · D20</td></tr>
+<tr><th scope="row">54</th><td>14 · D20</td></tr>
+<tr><th scope="row">53</th><td>13 · D20</td></tr>
+<tr><th scope="row">52</th><td>T4 · D20</td></tr>
+<tr><th scope="row">51</th><td>11 · D20</td></tr>
+</tbody>
+</table>
+
+<table>
+<caption>50–2</caption>
+<thead><tr><th scope="col">Score</th><th scope="col">Checkout</th></tr></thead>
+<tbody>
+<tr><th scope="row">50</th><td>Bull</td></tr>
+<tr><th scope="row">49</th><td>T3 · D20</td></tr>
+<tr><th scope="row">48</th><td>8 · D20</td></tr>
+<tr><th scope="row">47</th><td>7 · D20</td></tr>
+<tr><th scope="row">46</th><td>T2 · D20</td></tr>
+<tr><th scope="row">45</th><td>5 · D20</td></tr>
+<tr><th scope="row">44</th><td>4 · D20</td></tr>
+<tr><th scope="row">43</th><td>T1 · D20</td></tr>
+<tr><th scope="row">42</th><td>2 · D20</td></tr>
+<tr><th scope="row">41</th><td>1 · D20</td></tr>
+<tr><th scope="row">40</th><td>D20</td></tr>
+<tr><th scope="row">39</th><td>7 · D16</td></tr>
+<tr><th scope="row">38</th><td>D19</td></tr>
+<tr><th scope="row">37</th><td>5 · D16</td></tr>
+<tr><th scope="row">36</th><td>D18</td></tr>
+<tr><th scope="row">35</th><td>T1 · D16</td></tr>
+<tr><th scope="row">34</th><td>D17</td></tr>
+<tr><th scope="row">33</th><td>1 · D16</td></tr>
+<tr><th scope="row">32</th><td>D16</td></tr>
+<tr><th scope="row">31</th><td>7 · D12</td></tr>
+<tr><th scope="row">30</th><td>D15</td></tr>
+<tr><th scope="row">29</th><td>5 · D12</td></tr>
+<tr><th scope="row">28</th><td>D14</td></tr>
+<tr><th scope="row">27</th><td>T1 · D12</td></tr>
+<tr><th scope="row">26</th><td>D13</td></tr>
+<tr><th scope="row">25</th><td>1 · D12</td></tr>
+<tr><th scope="row">24</th><td>D12</td></tr>
+<tr><th scope="row">23</th><td>T1 · D10</td></tr>
+<tr><th scope="row">22</th><td>D11</td></tr>
+<tr><th scope="row">21</th><td>1 · D10</td></tr>
+<tr><th scope="row">20</th><td>D10</td></tr>
+<tr><th scope="row">19</th><td>T1 · D8</td></tr>
+<tr><th scope="row">18</th><td>D9</td></tr>
+<tr><th scope="row">17</th><td>1 · D8</td></tr>
+<tr><th scope="row">16</th><td>D8</td></tr>
+<tr><th scope="row">15</th><td>T1 · D6</td></tr>
+<tr><th scope="row">14</th><td>D7</td></tr>
+<tr><th scope="row">13</th><td>1 · D6</td></tr>
+<tr><th scope="row">12</th><td>D6</td></tr>
+<tr><th scope="row">11</th><td>T1 · D4</td></tr>
+<tr><th scope="row">10</th><td>D5</td></tr>
+<tr><th scope="row">9</th><td>1 · D4</td></tr>
+<tr><th scope="row">8</th><td>D4</td></tr>
+<tr><th scope="row">7</th><td>T1 · D2</td></tr>
+<tr><th scope="row">6</th><td>D3</td></tr>
+<tr><th scope="row">5</th><td>1 · D2</td></tr>
+<tr><th scope="row">4</th><td>D2</td></tr>
+<tr><th scope="row">3</th><td>1 · D1</td></tr>
+<tr><th scope="row">2</th><td>D1</td></tr>
+</tbody>
+</table>
+
+</div>
+
+<p class="hint" id="filterStatus" aria-live="polite"></p>
+
+</section>
+
+<section class="after" id="help">
+
+<h2>How to work out a darts checkout</h2>
+
+<div class="guide">
+
+<div class="panel">
+
+<h3>Finish exactly on zero</h3>
+
+<p>In standard double-out 501 or 301, the final dart must hit a double or the inner bull. A score that goes below zero, leaves one, or reaches zero without a double is a bust.</p>
+
+<p>For example, with 100 remaining, treble 20 (60) and double 20 (40) finish the leg in two darts.</p>
+
+</div>
+
+<div class="panel">
+
+<h3>Choose the right double</h3>
+
+<p>Double 20 and double 16 are common finishing targets. If you prefer a particular double, set it above. The calculator prioritises the fewest darts, then your preference when an equivalent-length route exists.</p>
+
+<p>These are mathematically legal suggestions, not a prediction of the best match-play route for every player.</p>
+
+</div>
+
+<div class="panel">
+
+<h3>What are bogey numbers?</h3>
+
+<div class="bogeys">
+<span>159</span>
+<span>162</span>
+<span>163</span>
+<span>165</span>
+<span>166</span>
+<span>168</span>
+<span>169</span>
+</div>
+
+<p>None of these scores can be finished with three darts under standard double-out rules. When you are setting up a checkout, try to leave a finishable number instead.</p>
+
+</div>
+
+<div class="panel">
+
+<h3>One, two and three-dart finishes</h3>
+
+<p>The highest one-dart finish is 50 (bull), the highest two-dart finish is 110 (T20, bull), and the highest three-dart finish is 170 (T20, T20, bull).</p>
+
+<p>For two darts left, enter the new score and select two darts. The tool only shows routes you can complete with the selected number of darts.</p>
+
+</div>
+
+</div>
+
+</section>
+
+<section class="after faq" id="faq">
+
+<h2>Darts checkout questions</h2>
+
+<details>
+<summary>What is the highest checkout in darts?</summary>
+<p>170, achieved with treble 20, treble 20 and the inner bullseye.</p>
+</details>
+
+<details>
+<summary>Can you check out on 25?</summary>
+<p>Not with a single dart under double-out rules. With two darts, you can hit single 9 and double 8, or single 5 and double 10.</p>
+</details>
+
+<details>
+<summary>Is 169 a possible checkout?</summary>
+<p>No. A 169 checkout is impossible with three darts in standard double-out darts.</p>
+</details>
+
+<details>
+<summary>What if I miss my first target?</summary>
+<p>Subtract what you actually scored, enter the new remaining total and select the number of darts you have left. The calculator will recalculate the available finishes.</p>
+</details>
+
+<details>
+<summary>Does the bull count as a double?</summary>
+<p>Yes. The inner bull scores 50 and counts as double 25 for a standard double-out finish. The outer bull scores 25 and is not a double.</p>
+</details>
+
+<details>
+<summary>Can I print the checkout chart?</summary>
+<p>Yes. Select Print full chart. A printer-friendly layout includes every score from 170 down to 2, even if you have filtered the on-screen chart.</p>
+</details>
+
+</section>
+
+<section class="after" id="more">
+
+<h2>Practise your checkouts with a game</h2>
+
+<div class="related">
+<a href="https://darts-academy.com/games/2player.html">Play Classic 501</a>
+<a href="https://darts-academy.com/games/v-computer-501.html">Play 501 against the computer</a>
+<a href="https://darts-academy.com/games/dart-accuracy.html">501 Accuracy training</a>
+<a href="https://darts-academy.com/games/darts-games-for-two-players.html">Darts games for two players</a>
+</div>
+
+</section>
+
+</main>
+
+<footer>
+<div class="wrap">
+© Darts Academy ·
+<a href="https://darts-academy.com/">All darts games</a>
+</div>
+</footer>
+
+<script>
+
+/* COMPLETE CHECKOUT CALCULATION ENGINE */
+
+const hits=[];
+
+for(let n=1;n<=20;n++){
+hits.push({name:'S'+n,v:n,m:'S',n});
+hits.push({name:'D'+n,v:2*n,m:'D',n});
+hits.push({name:'T'+n,v:3*n,m:'T',n});
+}
+
+hits.push(
+{name:'25',v:25,m:'O',n:25},
+{name:'Bull',v:50,m:'D',n:25}
+);
+
+const ends=hits.filter(x=>x.m==='D');
+
+const routes=Array.from({length:171},()=>[]);
+
+function add(r){
+const v=r.reduce((s,d)=>s+d.v,0);
+if(v<=170)routes[v].push(r);
+}
+
+for(const end of ends){
+
+add([end]);
+
+for(const a of hits){
+
+add([a,end]);
+
+for(const b of hits){
+add([a,b,end]);
+}
+
+}
+
+}
+
+const order=[
+'D20','D16','D18','D12','D10',
+'D8','D14','D6','D4','D2',
+'D19','D17','D15','D13','D11',
+'D9','D7','D5','D3','D1','Bull'
+];
+
+function rank(r,pref){
+
+const end=r[r.length-1].name;
+const setup=r.slice(0,-1);
+
+return [
+r.length,
+pref&&end===pref?0:1,
+setup.filter(x=>x.m==='D').length,
+setup.filter(x=>x.m==='O').length,
+order.indexOf(end),
+-setup.filter(x=>x.m==='T').length,
+-(setup[0]?.v||0),
+-(setup[1]?.v||0),
+setup[0]?.name||'',
+setup[1]?.name||''
+];
+
+}
+
+function compare(a,b,pref){
+
+const x=rank(a,pref);
+const y=rank(b,pref);
+
+for(let i=0;i<x.length;i++){
+if(x[i]<y[i])return -1;
+if(x[i]>y[i])return 1;
+}
+
+return 0;
+
+}
+
+function suggestions(score,darts=3,pref=''){
+
+if(
+!Number.isInteger(score)||
+score<2||
+score>170||
+![1,2,3].includes(darts)
+)return [];
+
+return routes[score]
+.filter(r=>r.length<=darts)
+.sort((a,b)=>compare(a,b,pref));
+
+}
+
+const label=r=>r
+.map(h=>h.m==='S'?String(h.n):h.name)
+.join(' · ');
+
+function alternatives(list,n=5){
+
+const seen=new Set();
+const out=[];
+
+for(const r of list){
+
+const key=
+r.slice(0,-1)
+.map(x=>x.name)
+.sort()
+.join(',')+
+'|'+r[r.length-1].name;
+
+if(seen.has(key))continue;
+
+seen.add(key);
+out.push(r);
+
+if(out.length>=n)break;
+
+}
+
+return out;
+
+}
+
+/* CALCULATOR INTERFACE */
+
+const $=id=>document.getElementById(id);
+
+let darts=3;
+let focusMode=false;
+
+function render(){
+
+const raw=$('score').value.trim();
+const s=Number(raw);
+
+const valid=
+raw!==''&&
+Number.isInteger(s)&&
+s>=0&&
+s<=501;
+
+const list=valid?
+alternatives(suggestions(s,darts,$('preferred').value)):
+[];
+
+const r=list[0];
+
+$('route').replaceChildren();
+$('alternatives').replaceChildren();
+$('alternativesPanel').hidden=true;
+
+$('resultTitle').textContent=
+valid?s+' remaining':'Enter a whole score';
+
+$('resultlabel').textContent=
+r?'Suggested checkout':'Checkout status';
+
+if(!valid){
+
+$('resultStatus').textContent=
+'Enter a whole number between 0 and 501.';
+
+return;
+
+}
+
+if(!r){
+
+$('resultStatus').textContent=
+s===0?
+'Zero remaining. A valid leg must have ended on a double.':
+s===1?
+'One remaining is a bust in double-out darts.':
+s>170?
+'Above the three-dart checkout limit of 170.':
+suggestions(s,3).length?
+'No legal finish with '+darts+' dart'+(darts===1?'':'s')+' in hand.':
+'No possible three-dart checkout. Aim to leave a finishable score.';
+
+return;
+
+}
+
+r.forEach((h,i)=>{
+
+const d=document.createElement('div');
+
+d.className=
+'dart'+(i===r.length-1?' finish':'');
+
+const b=document.createElement('b');
+
+b.textContent=h.name;
+
+const t=document.createElement('span');
+
+t.textContent='Dart '+(i+1)+' · '+h.v+' pts';
+
+d.append(b,t);
+
+$('route').append(d);
+
+});
+
+const end=r.at(-1);
+const pref=$('preferred').value;
+
+$('resultStatus').textContent=
+r.length+
+' dart'+
+(r.length===1?'':'s')+
+' · Finish on '+
+(end.name==='Bull'?'the inner bull':end.name)+
+(pref&&pref!==end.name?
+' · Preferred finish not selected among the shortest routes.':'');
+
+if(list.length>1){
+
+for(const a of list.slice(1)){
+
+const li=document.createElement('li');
+
+li.textContent=label(a);
+
+$('alternatives').append(li);
+
+}
+
+$('alternativesPanel').hidden=false;
+
+}
+
+}
+
+$('score').addEventListener('input',render);
+
+$('preferred').addEventListener('change',render);
+
+document.querySelectorAll('[data-score]').forEach(b=>{
+
+b.addEventListener('click',()=>{
+
+$('score').value=b.dataset.score;
+
+render();
+
+});
+
+});
+
+document.querySelectorAll('[data-darts]').forEach(b=>{
+
+b.addEventListener('click',()=>{
+
+darts=Number(b.dataset.darts);
+
+document.querySelectorAll('[data-darts]').forEach(x=>{
+
+x.setAttribute('aria-pressed',String(x===b));
+
+});
+
+render();
+
+});
+
+});
+
+/* SEARCHABLE CHECKOUT CHART */
+
+function filterChart(){
+
+const raw=$('filter').value.trim();
+const score=Number(raw);
+
+let shown=0;
+
+document.querySelectorAll('#chartgrid table').forEach(t=>{
+
+let count=0;
+
+t.querySelectorAll('tbody tr').forEach(r=>{
+
+r.hidden=
+raw!==''&&
+Number(r.cells[0].textContent)!==score;
+
+if(!r.hidden){
+count++;
+shown++;
+}
+
+});
+
+t.hidden=count===0;
+
+});
+
+$('filterStatus').textContent=
+raw===''?
+'':
+shown?
+'Showing score '+score+'.':
+'No matching score. Enter a whole number from 2 to 170.';
+
+}
+
+$('filter').addEventListener('input',filterChart);
+
+$('clear').addEventListener('click',()=>{
+
+$('filter').value='';
+
+filterChart();
+
+});
+
+$('print').addEventListener('click',()=>{
+
+window.print();
+
+});
+
+/* FULL SCREEN AND IPHONE FALLBACK */
+
+function setFocus(on){
+
+focusMode=on;
+
+document.body.classList.toggle('fit-screen',on);
+
+$('fullscreen').textContent=
+on?'Exit full screen':'Full screen';
+
+$('fullscreen').setAttribute(
+'aria-pressed',
+String(on)
+);
+
+if(on)window.scrollTo(0,0);
+
+}
+
+$('fullscreen').addEventListener('click',async()=>{
+
+if(focusMode){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+
+try{
+await document.exitFullscreen();
+}catch(e){}
+
+}
+
+setFocus(false);
+
+return;
+
+}
+
+setFocus(true);
+
+if(document.documentElement.requestFullscreen){
+
+try{
+
+await document.documentElement.requestFullscreen();
+
+}catch(e){
+
+/* CSS focus mode remains active on iPhone
+or browsers that block native fullscreen. */
+
+}
+
+}
+
+});
+
+document.addEventListener('fullscreenchange',()=>{
+
+if(!document.fullscreenElement&&focusMode){
+
+setFocus(false);
+
+}
+
+});
+
+document.addEventListener('keydown',e=>{
+
+if(
+e.key==='Escape'&&
+focusMode&&
+!document.fullscreenElement
+){
+
+setFocus(false);
+
+}
+
+});
+
+render();
+
+</script>
+
+</body>
+</html>
+
