@@ -1,0 +1,1322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<meta name="description" content="City Stakes: a property trading game for up to six players. Use your TV and phones.">
+<title>City Stakes — TV Party Game</title>
+
+<style>
+:root{color-scheme:dark;--bg:#101419;--panel:#1a2027;--card:#12181e;--line:#343e49;--text:#f4f7fa;--muted:#a4b1bf;--accent:#d9ff74;--green:#70e4ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px Arial,Helvetica,sans-serif}
+button,input,select{font:inherit;touch-action:manipulation}
+button{cursor:pointer;border:1px solid var(--line);background:var(--panel);color:var(--text);border-radius:8px;padding:10px 13px;font-weight:800}
+button:disabled{opacity:.4;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.primary{background:var(--accent);color:#101419;border:0;min-height:46px;width:100%}
+h1,h2,h3,p{margin:0}
+p{line-height:1.4}
+header{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-shrink:0}
+.brand{font-weight:950;font-size:clamp(20px,2.2vw,36px);letter-spacing:-1px;white-space:nowrap}
+.brand span{color:var(--accent)}
+nav{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+nav button{padding:8px 12px;font-size:13px}
+.tv{height:100dvh;min-height:460px;padding:12px;display:flex;flex-direction:column;gap:12px;overflow:hidden}
+.status{font-size:13px;color:var(--muted);font-weight:800;white-space:nowrap}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(255px,27vw);gap:12px;flex:1;min-height:0}
+.board{display:grid;grid-template-columns:1.1fr repeat(7,1fr) 1.1fr;grid-template-rows:1.1fr repeat(7,1fr) 1.1fr;gap:2px;background:#66747a;border:3px solid #66747a;border-radius:10px;overflow:hidden;min-height:0}
+.tile{background:#e8ece6;color:#101419;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;position:relative;padding:0 2px 4px;min-width:0;min-height:0;overflow:hidden}
+.band{background:var(--district);width:calc(100% + 4px);height:clamp(10px,1.6vh,20px);font-size:clamp(7px,.7vw,12px);font-weight:900;display:grid;place-items:center;flex:none}
+.tile strong{font-size:clamp(8px,1vw,17px);line-height:1.04;text-transform:uppercase;overflow-wrap:break-word;max-width:100%}
+.tile small{font-weight:900;font-size:clamp(8px,.83vw,13px);white-space:nowrap;max-width:100%;text-overflow:ellipsis;overflow:hidden}
+.corner{background:#20383c;color:#e8ece6}
+.corner .band{background:#8de1cb;font-size:clamp(13px,1.5vw,24px);color:#122a32;height:24%}
+.owned{box-shadow:inset 0 0 0 4px var(--owner);background:color-mix(in srgb,var(--owner) 25%,#e8ece6)}
+.current{outline:3px solid #fff;outline-offset:-3px;z-index:1}
+.pieces{display:flex;justify-content:center;gap:1px;flex-wrap:wrap;min-height:0}
+.piece{width:clamp(11px,1.1vw,19px);height:clamp(11px,1.1vw,19px);display:grid;place-items:center;border-radius:50%;border:1px solid #182327;font-size:10px;font-weight:900;color:#111}
+.center{grid-row:2/9;grid-column:2/9;background:radial-gradient(ellipse at center,#25464c,#12262b 80%);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:clamp(5px,1.1vh,14px);padding:10px;overflow:hidden}
+.center h1{font-size:clamp(26px,4.4vw,72px);line-height:1}
+.center h2{font-size:clamp(18px,2.4vw,35px)}
+.center p{font-size:clamp(12px,1.3vw,22px);max-width:90%;color:#c8dbd9}
+.center .primary{width:min(75%,280px)}
+.eyebrow{font-weight:900;color:var(--green);letter-spacing:2px;font-size:clamp(10px,1vw,14px)}
+.roomcode{font-size:clamp(24px,3vw,42px);letter-spacing:4px;color:var(--accent);font-weight:900}
+.qr{height:min(31vh,52%);max-width:80%;aspect-ratio:1;border-radius:8px;background:white;flex-shrink:1}
+.dice{display:flex;gap:14px;padding:6px}
+.die{width:clamp(45px,6.7vw,96px);aspect-ratio:1;background:#fff6e6;border-radius:15%;padding:clamp(6px,.9vw,13px);display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(3,1fr);gap:3px;box-shadow:0 5px #a0aaa2;transform:rotate(-4deg)}
+.die:nth-child(2){transform:rotate(4deg)}
+.pip{background:#152027;border-radius:50%}
+.turntag{border-radius:99px;padding:8px 18px;color:#111;font-weight:900;font-size:clamp(13px,1.4vw,23px)}
+.big{font-size:clamp(23px,3vw,43px);font-weight:900;color:var(--accent)}
+.sidebar{display:flex;flex-direction:column;gap:9px;min-height:0;overflow:auto;scrollbar-width:thin}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:10px}
+.panel h2{font-size:clamp(18px,1.8vw,28px)}
+.panel h3{font-size:clamp(15px,1.3vw,21px)}
+.muted{color:var(--muted);font-size:13px}
+.player{background:var(--card);display:flex;align-items:center;gap:8px;padding:9px;border-radius:8px;border:1px solid transparent}
+.player.active{border-color:var(--pc);box-shadow:inset 4px 0 var(--pc)}
+.player.out{opacity:.45}
+.avatar{width:clamp(27px,3vw,43px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:var(--pc);color:#111;font-weight:900;flex:none}
+.pinfo{flex:1;min-width:0;display:grid;gap:2px}
+.pinfo strong,.pinfo small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo small,.balance small{font-size:11px;color:var(--muted)}
+.balance{text-align:right;display:grid;gap:2px}
+.balance b{color:var(--pc);font-size:clamp(15px,1.5vw,24px)}
+.log p{font-size:clamp(11px,1vw,15px);border-bottom:1px solid var(--line);padding-bottom:6px;color:var(--muted)}
+.log p:first-of-type{color:var(--green);font-weight:800}
+label{color:var(--muted);font-size:13px;font-weight:800;display:grid;gap:6px}
+input,select{width:100%;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:8px;padding:10px;min-height:43px}
+.error{background:#422a1e;border:1px solid #c88a56;padding:10px;color:#ffdfb5;border-radius:8px;font-size:14px}
+.phone{max-width:530px;margin:auto;padding:16px;min-height:100dvh;display:flex;flex-direction:column;gap:13px}
+.phone h1{font-size:30px}
+.phone label{font-size:15px}
+.phone input{min-height:50px}
+.phone .primary{font-size:17px;min-height:53px}
+.phonecash{font-size:48px;font-weight:900;color:var(--pc)}
+.yourcard{border-top:4px solid var(--pc)}
+.row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.controls{display:grid;gap:10px}
+.controls .two button{font-size:14px}
+details{background:var(--card);border:1px solid var(--line);padding:13px;border-radius:10px}
+summary{cursor:pointer;color:var(--green);font-weight:800}
+details[open]>*{margin-top:10px}
+.own{display:flex;justify-content:space-between;gap:8px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.message{border-left:4px solid var(--green);padding:10px;background:var(--card);border-radius:7px}
+.smallDice .die{width:35px;padding:5px;gap:2px}
+.overlay{position:fixed;inset:0;background:#000b;display:grid;place-items:center;padding:18px;z-index:50}
+.overlay[hidden]{display:none}
+.rules{width:min(550px,100%);max-height:86vh;overflow:auto}
+
+@media(max-height:690px) and (min-width:800px){
+.tv{padding:6px;gap:6px}
+.panel{padding:8px;gap:6px}
+.player{padding:5px}
+.balance b{font-size:15px}
+.pinfo small,.balance small{font-size:9px}
+.brand{font-size:23px}
+.tile strong{font-size:clamp(8px,1vw,13px)}
+.tile small{font-size:10px}
+.sidebar button{padding:7px;font-size:12px}
+.center .die{width:50px}
+}
+
+@media(max-width:780px) and (orientation:portrait){
+.tv{height:auto;min-height:100dvh;overflow:visible;padding:8px}
+.layout{display:flex;flex-direction:column}
+.board{aspect-ratio:1;width:100%;gap:1px;border-width:1px}
+.status{display:none}
+header{flex-wrap:wrap}
+nav button{font-size:11px;padding:7px}
+.brand{font-size:24px}
+.band{font-size:6px;height:9px}
+.tile strong,.tile small{font-size:7px}
+.center h1{font-size:27px}
+.center h2{font-size:17px}
+.center p{font-size:11px}
+.center .primary{font-size:12px;min-height:34px;padding:6px}
+.center .eyebrow{font-size:9px}
+.qr{height:45%;max-height:140px}
+.roomcode{font-size:20px}
+.center .dice .die{width:35px;padding:5px}
+.sidebar{overflow:visible}
+}
+</style>
+</head>
+<body>
+
+<div id="app"></div>
+
+<div class="overlay" id="rules" hidden>
+<section class="panel rules">
+<h2>How to play</h2>
+<p>2–6 players start with £1,400. Roll dice, move around the city and collect £180 when you pass City Gate.</p>
+<p>Buy properties or send them to auction. Owners collect rent. Own a full district to double base rent and unlock upgrades.</p>
+<p>Terminals earn more rent when you own more of them. City events and levies change cash. Inspection skips a roll.</p>
+<p>Sell properties to the bank or offer trades to other players. Unpaid debts liquidate assets; players unable to pay are bankrupt.</p>
+<p>The last player standing wins, or the highest net worth at the chosen round limit.</p>
+<button class="primary" data-do="close-rules">Close rules</button>
+</section>
+</div>
+
+<script>
+"use strict";
+
+const HOST="https://city-stakes-tv-party.lucidchili1024.chatgpt.site";
+const API=HOST+"/api/game";
+
+const DIST=[
+["OLD","#c69363"],
+["CANAL","#5db8cb"],
+["MARKET","#b58be7"],
+["GARDEN","#71c693"],
+["HARBOUR","#ee8d7c"],
+["CENTRAL","#e4c35a"]
+];
+
+const property=(name,d,cost,rent)=>({
+name,type:"property",d,cost,rent
+});
+
+const terminal=name=>({
+name,type:"hub",cost:175,rent:25,icon:"↗"
+});
+
+const special=(name,type,icon)=>({
+name,type,icon
+});
+
+const BOARD=[
+special("CITY GATE","start","↻"),
+property("Copper Lane",0,70,10),
+property("Foundry Row",0,90,14),
+special("CITY EVENT","event","✦"),
+property("Brickworks",0,110,18),
+terminal("North Terminal"),
+property("Canal Walk",1,130,20),
+property("Lockside Quay",1,145,24),
+special("CITY PARK","rest","◇"),
+property("Waterside",1,160,28),
+property("Baker Street Market",2,175,30),
+special("CIVIC LEVY","tax","£"),
+property("Festival Square",2,190,34),
+terminal("East Terminal"),
+property("Merchant Row",2,205,38),
+property("Rose Garden",3,220,42),
+special("INSPECTION","inspection","⚑"),
+property("Orchard Grove",3,235,46),
+property("Greenwood",3,250,50),
+special("CITY EVENT","event","✦"),
+property("Pier View",4,265,55),
+terminal("South Terminal"),
+property("Marina Court",4,280,60),
+property("Ocean Terrace",4,295,66),
+special("COUNCIL PLAZA","rest","◇"),
+property("Grand Avenue",5,320,72),
+special("CITY EVENT","event","✦"),
+property("Skyline Tower",5,350,80),
+terminal("West Terminal"),
+property("Crown Heights",5,400,95),
+special("CITY EVENT","event","✦"),
+special("CITY SERVICES","tax","£")
+];
+
+const $=s=>document.querySelector(s);
+const money=n=>"£"+Number(n||0).toLocaleString("en-GB");
+
+const esc=v=>String(v??"").replace(
+/[&<>"']/g,c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c]));
+
+const get=(k,d=null)=>{
+try{return JSON.parse(localStorage.getItem(k))??d}
+catch{return d}
+};
+
+const put=(k,v)=>{
+try{localStorage.setItem(k,JSON.stringify(v))}
+catch{}
+};
+
+const del=k=>{
+try{localStorage.removeItem(k)}
+catch{}
+};
+
+const qp=new URLSearchParams(location.search);
+
+let code=(qp.get("room")||"").toUpperCase(),
+mode=code?"phone":"home",
+key="",
+me="",
+state=null,
+busy=false,
+error="",
+rounds=20,
+muted=get("cs-html-mute",false),
+local=false,
+joinName="",
+joinCode=code,
+lastSeq=-1;
+
+if(code){
+const saved=get("cs-html-player-"+code);
+if(saved){key=saved.key;me=saved.id}
+}else{
+const saved=get("cs-html-host");
+if(saved){
+code=saved.code;
+key=saved.key;
+mode="tv"
+}
+}
+
+let audio;
+
+// GAME SOUND EFFECTS
+function sound(event){
+if(muted||mode!=="tv")return;
+try{
+const Audio=window.AudioContext||window.webkitAudioContext;
+audio=audio||new Audio();
+if(audio.state==="suspended")audio.resume();
+
+const notes={
+roll:[160,220,140,280,180,330],
+buy:[520,680,880],
+rent:[380,250],
+win:[440,550,660,880],
+bankrupt:[260,160],
+join:[520,700]
+};
+
+(notes[event]||[420,530]).forEach((f,i)=>{
+const t=audio.currentTime+i*(event==="roll"?.055:.11),
+o=audio.createOscillator(),
+g=audio.createGain();
+
+o.type=event==="roll"?"triangle":"sine";
+o.frequency.value=f;
+g.gain.setValueAtTime(.001,t);
+g.gain.exponentialRampToValueAtTime(.075,t+.012);
+g.gain.exponentialRampToValueAtTime(.001,t+.13);
+o.connect(g);
+g.connect(audio.destination);
+o.start(t);
+o.stop(t+.16);
+});
+}catch{}
+}
+
+const player=id=>state?.players.find(p=>p.id===id);
+const active=()=>state?.players[state.turn];
+
+const own=p=>Object.entries(state?.lands||{}).filter(
+([,l])=>l.owner===p.id
+);
+
+const upgradeCost=i=>Math.ceil((BOARD[i].cost||0)/20)*10;
+
+const net=p=>p.cash+own(p).reduce(
+(a,[i,l])=>a+BOARD[i].cost+l.level*upgradeCost(i),0
+);
+
+const fullDistrict=(i,p)=>BOARD.every(
+(b,j)=>b.d!==BOARD[i].d||state.lands[j]?.owner===p.id
+);
+
+function rent(i){
+const b=BOARD[i],l=state.lands[i];
+if(!l)return b.rent||0;
+if(b.type==="hub"){
+return 25*2**(
+Object.keys(state.lands).filter(
+k=>state.lands[k].owner===l.owner&&BOARD[k].type==="hub"
+).length-1
+);
+}
+
+return b.rent*(
+l.level?2+l.level*2:
+fullDistrict(i,player(l.owner))?2:1
+);
+}
+
+const button=(label,action,disabled=false,primary=false,attrs="")=>
+'<button '+(primary?'class="primary" ':'')+
+'data-do="'+action+'" '+(disabled?'disabled ':'')+
+attrs+'>'+esc(label)+'</button>';
+
+const brand='<div class="brand">CITY<span>STAKES</span></div>';
+
+const coord=i=>i<=8?[9-i,1]:
+i<=16?[1,i-7]:
+i<=24?[i-15,9]:[9,33-i];
+
+const dicePips={
+1:[4],
+2:[0,8],
+3:[0,4,8],
+4:[0,2,6,8],
+5:[0,2,4,6,8],
+6:[0,2,3,5,6,8]
+};
+
+const dice=(small=false)=>
+'<div class="dice '+(small?"smallDice":"")+'">'+
+(state?.dice||[1,1]).map(n=>
+'<div class="die" aria-label="Dice '+n+'">'+
+Array.from({length:9},(_,i)=>
+'<span class="'+(dicePips[n].includes(i)?"pip":"")+'"></span>'
+).join("")+
+'</div>'
+).join("")+'</div>';
+
+function joinURL(){
+const base=location.protocol.startsWith("http")?
+location.origin+location.pathname:
+HOST+"/city-stakes.html";
+
+const u=base+"?room="+code;
+return new TextEncoder().encode(u).length<=106?
+u:HOST+"/?room="+code;
+}
+
+// BUILT-IN QR CODE GENERATOR
+function qr(input){
+const bytes=new TextEncoder().encode(input),bits=[];
+if(bytes.length>106)return '<p>Enter room code manually.</p>';
+
+const push=(n,k)=>{
+for(let i=k-1;i>=0;i--)bits.push(n>>i&1)
+};
+
+push(4,4);
+push(bytes.length,8);
+bytes.forEach(b=>push(b,8));
+push(0,Math.min(4,864-bits.length));
+while(bits.length%8)push(0,1);
+
+const data=[];
+for(let i=0;i<bits.length;i+=8){
+data.push(bits.slice(i,i+8).reduce((a,b)=>a*2+b,0))
+}
+for(let p=0;data.length<108;p++)data.push(p%2?17:236);
+
+function mul(a,b){
+let r=0;
+while(b){
+if(b&1)r^=a;
+b>>=1;
+a<<=1;
+if(a&256)a^=285
+}
+return r
+}
+
+let poly=[1],root=1;
+
+for(let i=0;i<26;i++){
+let next=Array(poly.length+1).fill(0);
+poly.forEach((v,j)=>{
+next[j]^=v;
+next[j+1]^=mul(v,root)
+});
+poly=next;
+root=mul(root,2)
+}
+
+const ec=Array(26).fill(0);
+
+data.forEach(d=>{
+const f=d^ec.shift();
+ec.push(0);
+for(let j=0;j<26;j++)ec[j]^=mul(poly[j+1],f)
+});
+
+const all=[...data,...ec].flatMap(v=>
+Array.from({length:8},(_,i)=>v>>(7-i)&1)
+);
+
+const n=37,
+m=Array.from({length:n},()=>Array(n).fill(false)),
+fixed=Array.from({length:n},()=>Array(n).fill(false));
+
+const set=(x,y,v)=>{
+if(x>=0&&y>=0&&x<n&&y<n){
+m[y][x]=v;
+fixed[y][x]=true
+}
+};
+
+const finder=(cx,cy)=>{
+for(let y=-4;y<=4;y++){
+for(let x=-4;x<=4;x++){
+let d=Math.max(Math.abs(x),Math.abs(y));
+set(cx+x,cy+y,d!==2&&d!==4)
+}
+}
+};
+
+finder(3,3);
+finder(n-4,3);
+finder(3,n-4);
+
+for(let i=8;i<n-8;i++){
+set(i,6,i%2===0);
+set(6,i,i%2===0)
+}
+
+for(let y=-2;y<=2;y++){
+for(let x=-2;x<=2;x++){
+set(30+x,30+y,Math.max(Math.abs(x),Math.abs(y))!==1)
+}
+}
+
+const bit=i=>Boolean(0x77c4>>i&1);
+
+for(let i=0;i<=5;i++)set(8,i,bit(i));
+set(8,7,bit(6));
+set(8,8,bit(7));
+set(7,8,bit(8));
+
+for(let i=9;i<15;i++)set(14-i,8,bit(i));
+for(let i=0;i<8;i++)set(n-1-i,8,bit(i));
+for(let i=8;i<15;i++)set(8,n-15+i,bit(i));
+
+set(8,n-8,true);
+
+let k=0;
+
+for(let x=n-1;x>=1;x-=2){
+if(x===6)x--;
+let up=((x+1)&2)===0;
+
+for(let a=0;a<n;a++){
+let y=up?n-1-a:a;
+
+for(let j=0;j<2;j++){
+let xx=x-j;
+if(!fixed[y][xx]){
+m[y][xx]=Boolean(
+(all[k++]||0)^((xx+y)%2===0?1:0)
+)
+}
+}
+}
+}
+
+return '<svg class="qr" viewBox="-4 -4 45 45" shape-rendering="crispEdges" aria-label="Scan to join">'+
+'<rect x="-4" y="-4" width="45" height="45" fill="white"/>'+
+m.flatMap((r,y)=>r.map((v,x)=>
+v?'<rect x="'+x+'" y="'+y+'" width="1" height="1" fill="#111827"/>':""
+)).join("")+'</svg>';
+}
+
+// TV BOARD
+function board(){
+
+const cells=BOARD.map((b,i)=>{
+const [r,c]=coord(i),
+land=state?.lands[i],
+o=player(land?.owner);
+
+const district=b.d===undefined?
+(b.type==="event"?"#9f86f5":
+b.type==="tax"?"#f18478":"#a7b8c8"):
+DIST[b.d][1];
+
+const band=land?.level?"◆".repeat(land.level):
+b.d!==undefined?DIST[b.d][0]:
+b.type==="hub"?"TRANSPORT":b.icon||"";
+
+const label=o?o.name:
+b.cost?money(b.cost):
+b.type==="start"?"+£180":
+b.type==="tax"?"£100":
+b.type==="inspection"?"MISS A TURN":"";
+
+const tokens=(state?.players||[]).map((p,j)=>
+!p.out&&p.position===i?
+'<span class="piece" style="background:'+esc(p.color)+'">'+
+(j+1)+'</span>':""
+).join("");
+
+return '<div class="tile '+
+(i%8===0?"corner ":"")+
+(o?"owned ":"")+
+(state?.status==="playing"&&active()?.position===i?"current":"")+
+'" style="grid-row:'+r+';grid-column:'+c+
+';--district:'+district+
+';--owner:'+esc(o?.color||"transparent")+'">'+
+'<div class="band">'+esc(band)+'</div>'+
+'<strong>'+esc(b.name)+'</strong>'+
+'<small>'+esc(label)+'</small>'+
+'<div class="pieces">'+tokens+'</div></div>';
+
+}).join("");
+
+let center;
+
+if(mode==="home"){
+center='<span class="eyebrow">PROPERTY TRADING</span>'+
+'<h1>Build your city<br>empire.</h1>'+
+'<p>Buy. Trade. Upgrade.<br>Up to six players.</p>'+
+button("Create TV game","create",busy,true)+
+button("Join from a phone","join-mode");
+
+}else if(!state){
+
+center='<h2>Connecting to game…</h2>';
+
+}else if(state.status==="lobby"){
+
+center='<span class="eyebrow">SCAN TO PLAY</span>'+
+'<h1>Join the city</h1>'+
+qr(joinURL())+
+'<div class="roomcode">'+esc(code)+'</div>'+
+'<p>Scan with your phone camera.<br>No app needed.</p>';
+
+}else if(state.status==="finished"){
+
+const winner=player(state.winner);
+center='<span class="eyebrow">CITY CHAMPION</span>'+
+'<h1 style="color:'+esc(winner?.color||"#fff")+'">'+
+esc(winner?.name||"Game over")+'</h1>'+
+'<p>Final net worth</p>'+
+'<div class="big">'+money(winner?net(winner):0)+'</div>'+
+button("New game","new",busy,true);
+
+}else{
+
+const p=active(),a=state.auction;
+
+center='<span class="eyebrow">ROUND '+
+state.round+' / '+state.maxRounds+'</span>'+
+'<span class="turntag" style="background:'+esc(p.color)+'">'+
+esc(p.name)+"’S TURN</span>"+
+dice()+
+'<h2>'+({
+auction:"PROPERTY AUCTION",
+buy:"PROPERTY AVAILABLE",
+end:"TURN COMPLETE",
+roll:"READY TO ROLL"
+}[state.phase]||"")+'</h2>'+
+'<p>'+esc(state.message)+'</p>'+
+(a?'<div class="big">'+money(a.bid)+'</div>':
+state.phase==="buy"?
+'<div class="big">'+money(BOARD[p.position].cost)+'</div>':"")+
+'<p class="muted">Use your phone to play.</p>';
+}
+
+return '<div class="board">'+cells+
+'<div class="center">'+center+'</div></div>';
+}
+
+// PLAYER BALANCES
+function players(){
+
+return '<section class="panel"><div class="row"><h2>Players</h2><b>'+
+state.players.length+'/6</b></div>'+
+
+(state.players.length?
+
+state.players.map((p,i)=>
+'<div class="player '+
+(state.status==="playing"&&i===state.turn?"active ":"")+
+(p.out?"out":"")+
+'" style="--pc:'+esc(p.color)+'">'+
+'<span class="avatar">'+(i+1)+'</span>'+
+'<div class="pinfo"><strong>'+esc(p.name)+'</strong>'+
+'<small>'+esc(
+p.out?"BANKRUPT":
+state.status==="lobby"?"Ready":BOARD[p.position].name
+)+'</small></div>'+
+'<div class="balance"><b>'+money(p.cash)+'</b>'+
+'<small>'+own(p).length+' properties</small></div>'+
+(mode==="tv"&&state.status==="lobby"?
+button("×","remove",busy,false,'data-id="'+esc(p.id)+'"'):"")+
+'</div>'
+).join(""):
+
+'<p class="muted">Waiting for phones to join…</p>')+
+
+'</section>';
+}
+
+// PLAYER CONTROLS
+function actions(p){
+
+if(!p||state.status!=="playing")return "";
+
+const a=state.auction,
+myTurn=p.id===active().id&&!p.out;
+
+let html="";
+
+if(state.trade?.to===p.id){
+const t=state.trade;
+
+html+='<div class="panel"><h3>Trade offer</h3><p>'+
+esc(player(t.from).name)+' offers '+
+esc(BOARD[t.tile].name)+' for '+money(t.price)+
+'</p><div class="two">'+
+button("Accept","accept",busy||p.cash<t.price,true)+
+button("Decline","reject",busy)+
+'</div></div>';
+}
+
+if(a&&state.phase==="auction"){
+
+html+='<div class="panel"><h3>Auction: '+
+esc(BOARD[a.tile].name)+'</h3>'+
+'<div class="big">'+money(a.bid)+'</div>';
+
+if(a.cursor===p.id){
+
+html+='<div class="two">'+
+[10,25,50,100].map(v=>
+button("+"+money(v),"bid",busy||p.cash<a.bid+v,true,
+'data-amount="'+v+'"')
+).join("")+
+'</div>'+button("Pass","pass",busy);
+
+}else{
+
+html+='<p>Waiting for '+esc(player(a.cursor)?.name)+'</p>';
+
+}
+
+html+='</div>';
+
+}else if(myTurn){
+
+if(state.phase==="roll"){
+html+=button(
+p.skip?"Serve inspection":"Roll dice",
+"roll",busy,true
+);
+}
+
+if(state.phase==="buy"){
+html+=button(
+"Buy "+BOARD[p.position].name+" · "+
+money(BOARD[p.position].cost),
+"buy",busy||p.cash<BOARD[p.position].cost,true
+)+button("Send to auction","auction",busy);
+}
+
+if(state.phase==="end"){
+html+=button("End turn","end",busy,true);
+}
+
+}else{
+
+html+='<p class="message">'+
+esc(p.out?"You are bankrupt":"Waiting for "+active().name)+
+'</p>';
+}
+
+const assets=own(p);
+
+if(assets.length){
+
+html+='<details id="properties"><summary>My properties ('+
+assets.length+')</summary>'+
+assets.map(([i,l])=>
+'<div class="own"><span>'+esc(BOARD[i].name)+
+(l.level?" ◆".repeat(l.level):"")+
+'</span><b>'+money(rent(i))+' rent</b></div>'
+).join("");
+
+if(myTurn&&state.phase!=="auction"){
+
+html+='<label>Manage property<select id="property">'+
+
+assets.map(([i])=>
+'<option value="'+i+'">'+esc(BOARD[i].name)+'</option>'
+).join("")+
+
+'</select></label><div class="two">'+
+button("Upgrade","upgrade",busy,true)+
+button("Sell to bank","sell",busy)+
+'</div><label>Offer to player<select id="tradeTo">'+
+'<option value="">Choose player</option>'+
+
+state.players.filter(q=>q.id!==p.id&&!q.out).map(q=>
+'<option value="'+esc(q.id)+'">'+esc(q.name)+'</option>'
+).join("")+
+
+'</select></label>'+
+'<label>Asking price (£)<input id="tradePrice" type="number" min="1" max="10000" value="100"></label>'+
+button("Offer trade","offer",busy||!!state.trade,true);
+
+}
+
+html+='</details>';
+
+}
+
+return '<div class="controls">'+html+'</div>';
+}
+
+// TV SIDEBAR
+function sidebar(){
+
+if(mode==="home"){
+return '<section class="panel">'+
+'<span class="eyebrow">GAME NIGHT</span>'+
+'<h2>One big screen.<br>Six phones.</h2>'+
+'<p>Host a room on your TV or desktop. Everyone scans the QR code to join.</p>'+
+button("Host game","create",busy,true)+
+button("Join a game","join-mode")+
+'<p class="muted">Live auctions · property trading · upgrades · sound effects</p></section>';
+}
+
+if(!state)return '<section class="panel">Connecting…</section>';
+
+let html=players();
+
+if(state.status==="lobby"){
+
+html+='<section class="panel"><label>Match length<select id="rounds">'+
+[[12,"Quick"],[20,"Standard"],[30,"Long"],[99,"Marathon"]].map(([r,n])=>
+'<option value="'+r+'" '+(rounds===r?"selected":"")+'>'+
+n+' · '+r+' rounds</option>'
+).join("")+
+
+'</select></label>'+
+button("Start game ("+state.players.length+"/6)",
+"start",busy||state.players.length<2,true)+
+button("Copy join link","copy")+
+'<p class="muted">Minimum 2 players. Maximum 6.</p></section>';
+
+}else if(state.status==="finished"){
+
+html+='<section class="panel"><h3>Final standings</h3>'+
+[...state.players].sort((a,b)=>net(b)-net(a)).map((p,i)=>
+'<div class="own"><span>'+(i+1)+'. '+esc(p.name)+
+'</span><b>'+money(net(p))+'</b></div>'
+).join("")+
+button("New game","new",busy,true)+'</section>';
+
+}else{
+
+html+='<section class="panel log"><h3>Activity</h3>'+
+state.log.slice(0,5).map(v=>'<p>'+esc(v)+'</p>').join("")+
+
+'</section><div class="two">'+
+button(local?"Hide TV controls":"TV controls","local")+
+button("Finish match","finish",busy)+'</div>';
+
+if(local){
+
+html+='<section class="panel">'+
+actions(state.phase==="auction"?
+player(state.auction.cursor):active())+
+'</section>';
+
+}
+
+}
+
+return html;
+}
+
+// PHONE VIEW
+function phone(){
+
+let p=player(me),
+html='<main class="phone"><header>'+
+brand+button("Leave","leave")+'</header>';
+
+if(error)html+='<div class="error">'+esc(error)+'</div>';
+
+if(!p){
+
+html+='<section class="panel"><h1>Join the game</h1>'+
+'<p>Enter your name. Your phone becomes your controller.</p>'+
+'<label>Room code<input id="joinCode" maxlength="8" value="'+
+esc(joinCode)+'" placeholder="Room code"></label>'+
+'<label>Your name<input id="joinName" maxlength="20" value="'+
+esc(joinName)+'" placeholder="Player name"></label>'+
+button("Join game","join",busy,true)+
+(state?'<p class="muted">'+state.players.length+
+'/6 players connected</p>':"")+
+'</section>';
+
+}else{
+
+html+='<section class="panel yourcard" style="--pc:'+esc(p.color)+'">'+
+'<div class="row"><h2>'+esc(p.name)+'</h2>'+
+'<span class="muted">● Connected</span></div>'+
+'<span class="muted">CASH BALANCE</span>'+
+'<div class="phonecash">'+money(p.cash)+'</div>'+
+'<p>'+esc(BOARD[p.position].name)+
+' · Net worth '+money(net(p))+'</p></section>';
+
+if(state.status==="lobby"){
+
+html+='<section class="panel"><h2>You’re in!</h2>'+
+'<p>Waiting for the TV host to start.</p></section>';
+
+}else if(state.status==="finished"){
+
+html+='<section class="panel"><h2>'+
+esc(state.winner===p.id?
+"You won!":player(state.winner)?.name+" wins!")+
+'</h2><p>Final net worth: '+money(net(p))+'</p></section>';
+
+}else{
+
+html+='<section class="panel row"><div><span class="muted">ROUND '+
+state.round+'/'+state.maxRounds+'</span><h2>'+
+esc(active().id===p.id?"Your turn":active().name+"’s turn")+
+'</h2></div>'+dice(true)+'</section>'+
+'<p class="message">'+esc(state.message)+'</p>'+
+actions(p);
+
+}
+
+html+=players();
+
+}
+
+return html+button("Game rules","rules")+'</main>';
+}
+
+// SCREEN RENDERING
+function render(){
+
+const propOpen=$("#properties")?.open,
+propValue=$("#property")?.value,
+to=$("#tradeTo")?.value,
+price=$("#tradePrice")?.value;
+
+$("#app").innerHTML=mode==="phone"?
+
+phone():
+
+'<main class="tv"><header>'+brand+
+
+'<span class="status">'+
+(code?"ROOM "+esc(code)+
+(state?" · "+state.players.length+"/6 PLAYERS":""):
+"TV PARTY GAME · 2–6 PLAYERS")+
+
+'</span><nav>'+
+button(muted?"Sound off":"Sound on","sound")+
+button("Rules","rules")+
+button("⛶ Full screen","full")+
+(mode==="tv"?button("Exit","leave"):"")+
+
+'</nav></header><div class="layout">'+board()+
+'<aside class="sidebar">'+
+(error?'<div class="error">'+esc(error)+'</div>':"")+
+sidebar()+'</aside></div></main>';
+
+if(propOpen&&$("#properties"))$("#properties").open=true;
+
+if(propValue&&$("#property")&&
+Array.from($("#property").options).some(o=>o.value===propValue)){
+$("#property").value=propValue;
+}
+
+if(to&&$("#tradeTo"))$("#tradeTo").value=to;
+if(price&&$("#tradePrice"))$("#tradePrice").value=price;
+
+}
+
+// LIVE MULTIPLAYER SYNCHRONISATION
+function setState(s){
+
+if(state?.code===s.code&&s.seq<state.seq)return;
+
+const changed=!state||
+state.code!==s.code||
+state.seq!==s.seq;
+
+state=s;
+
+if(changed){
+if(lastSeq>=0&&s.seq!==lastSeq)sound(s.event);
+lastSeq=s.seq;
+render();
+}
+
+}
+
+async function poll(){
+
+if(code.length!==8)return;
+
+const target=code;
+
+try{
+
+const r=await fetch(
+API+"?room="+encodeURIComponent(target),
+{cache:"no-store",credentials:"omit"}
+);
+
+const j=await r.json();
+
+if(target!==code)return;
+if(!r.ok)throw Error(j.error||"Room not found");
+
+if(error==="Connection lost — reconnecting…"){
+error="";
+render()
+}
+
+setState(j.state);
+
+}catch(e){
+
+if(target===code&&mode!=="home"&&state&&!error){
+error="Connection lost — reconnecting…";
+render()
+}
+
+}
+
+}
+
+async function post(action,args={},extra={}){
+
+if(busy)return null;
+
+busy=true;
+error="";
+render();
+
+try{
+
+const r=await fetch(API,{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+credentials:"omit",
+body:JSON.stringify({
+action,room:code,key,args,...extra
+})
+});
+
+const j=await r.json();
+
+if(!r.ok)throw Error(j.error||"Request failed");
+
+return j;
+
+}catch(e){
+
+error=e.message||"Could not connect to game server";
+return null
+
+}finally{
+
+busy=false;
+render()
+
+}
+
+}
+
+// CREATE A NEW TV ROOM
+async function create(){
+
+sound("join");
+
+const j=await post("create");
+if(!j)return;
+
+mode="tv";
+code=j.state.code;
+key=j.key;
+me="";
+local=false;
+lastSeq=-1;
+state=j.state;
+
+put("cs-html-host",{code,key});
+render();
+sound("join");
+
+}
+
+// JOIN FROM PHONE
+async function join(){
+
+joinCode=joinCode.trim().toUpperCase();
+
+if(joinCode.length!==8||!joinName.trim()){
+error="Enter a valid room code and your name.";
+render();
+return
+}
+
+const j=await post("join",{},{
+room:joinCode,name:joinName
+});
+
+if(!j)return;
+
+code=joinCode;
+key=j.key;
+me=j.id;
+state=j.state;
+lastSeq=state.seq;
+
+put("cs-html-player-"+code,{key,id:me});
+
+try{
+history.replaceState(
+null,"",location.pathname+"?room="+code
+)
+}catch{}
+
+render();
+
+}
+
+// PERFORM GAME ACTIONS
+async function gameAction(action,btn){
+
+let args={};
+
+if(mode==="tv"&&state?.status==="playing"&&action!=="finish"){
+args.as=state.phase==="auction"?
+state.auction?.cursor:active()?.id;
+}
+
+if(action==="start")args.rounds=rounds;
+if(action==="remove")args.id=btn.dataset.id;
+if(action==="bid")args.amount=Number(btn.dataset.amount);
+
+if(["sell","upgrade","offer"].includes(action)){
+
+args.tile=Number($("#property")?.value);
+
+const p=mode==="phone"?player(me):active(),
+land=state.lands[args.tile],
+b=BOARD[args.tile];
+
+if(!land||!b){
+error="Choose a property.";
+render();
+return
+}
+
+if(action==="upgrade"&&(
+b.type!=="property"||
+!fullDistrict(args.tile,p)||
+land.level>=3||
+p.cash<upgradeCost(args.tile)
+)){
+error="Own the complete district and have enough cash to upgrade.";
+render();
+return
+}
+
+if(action==="sell"&&!confirm(
+"Sell "+b.name+" for "+
+money(Math.floor(
+(b.cost+land.level*upgradeCost(args.tile))/2
+))+"?"
+))return;
+
+if(action==="offer"){
+
+args.to=$("#tradeTo")?.value;
+args.price=Number($("#tradePrice")?.value);
+
+if(!args.to||args.price<1){
+error="Choose a player and enter a price.";
+render();
+return
+}
+
+}
+
+}
+
+const j=await post(action,args);
+
+if(j)setState(j.state);
+
+}
+
+// LEAVE ROOM
+function leave(){
+
+if(mode==="tv"){
+
+if(!confirm("Return to the home screen?"))return;
+del("cs-html-host")
+
+}else if(me){
+
+if(!confirm("Leave this controller?"))return;
+del("cs-html-player-"+code)
+
+}
+
+mode="home";
+code="";
+state=null;
+key="";
+me="";
+joinCode="";
+joinName="";
+error="";
+lastSeq=-1;
+
+try{
+history.replaceState(null,"",location.pathname)
+}catch{}
+
+render();
+
+}
+
+// INPUT AND BUTTON HANDLING
+document.addEventListener("input",e=>{
+
+if(e.target.id==="joinName")joinName=e.target.value;
+
+if(e.target.id==="joinCode"){
+joinCode=e.target.value.toUpperCase();
+}
+
+});
+
+document.addEventListener("change",e=>{
+
+if(e.target.id==="rounds"){
+rounds=Number(e.target.value);
+}
+
+});
+
+document.addEventListener("click",async e=>{
+
+const b=e.target.closest("[data-do]");
+
+if(!b||b.disabled)return;
+
+const a=b.dataset.do;
+
+if(a==="rules"){
+$("#rules").hidden=false;
+return
+}
+
+if(a==="close-rules"){
+$("#rules").hidden=true;
+return
+}
+
+if(a==="sound"){
+
+muted=!muted;
+put("cs-html-mute",muted);
+if(!muted)sound("join");
+render();
+return
+
+}
+
+if(a==="full"){
+
+try{
+
+if(document.fullscreenElement){
+await document.exitFullscreen();
+
+}else if(document.documentElement.requestFullscreen){
+
+await document.documentElement.requestFullscreen();
+
+}else if(document.documentElement.webkitRequestFullscreen){
+
+document.documentElement.webkitRequestFullscreen();
+
+}else{
+
+error="Full-screen browser option is unavailable. The board already fits the screen.";
+render()
+
+}
+
+}catch{
+
+error="Use your TV browser’s full-screen setting.";
+render()
+
+}
+
+sound("join");
+return;
+
+}
+
+if(a==="create"||a==="new"){
+await create();
+return
+}
+
+if(a==="join-mode"){
+mode="phone";
+render();
+return
+}
+
+if(a==="join"){
+await join();
+return
+}
+
+if(a==="leave"){
+leave();
+return
+}
+
+if(a==="copy"){
+
+try{
+
+await navigator.clipboard.writeText(joinURL());
+error="Join link copied.";
+
+}catch{
+
+error=joinURL()
+
+}
+
+render();
+return
+
+}
+
+if(a==="local"){
+local=!local;
+render();
+return
+}
+
+if(a==="finish"&&!confirm(
+"Finish and rank players by net worth?"
+))return;
+
+await gameAction(a,b);
+
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Enter"&&
+mode==="phone"&&
+!me&&
+["joinName","joinCode"].includes(e.target.id)){
+join()
+}
+
+});
+
+// INITIALISE GAME
+render();
+poll();
+setInterval(poll,850);
+
+</script>
+</body>
+</html>
+
