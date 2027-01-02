@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>Darts Average Calculator | 3-Dart & First 9 Averages | Darts Academy</title>
+<meta name="description" content="Calculate your three-dart average, first-nine average and overall match average. Free darts calculator for 501, 301, practice sessions and multiple legs.">
+<link rel="canonical" href="https://darts-academy.com/games/darts-average-calculator.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Free Darts Average Calculator">
+<meta property="og:description" content="Enter your points and darts thrown to calculate leg, match and first-nine averages.">
+<meta property="og:url" content="https://darts-academy.com/games/darts-average-calculator.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Darts Average Calculator">
+<meta name="twitter:description" content="Free three-dart, match and first-nine darts average calculator.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/darts-average-calculator.html#page","url":"https://darts-academy.com/games/darts-average-calculator.html","name":"Darts Average Calculator","description":"Free calculator for three-dart, match and first-nine darts averages.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/darts-average-calculator.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/darts-average-calculator.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/darts-average-calculator.html#app","name":"Darts Average Calculator","url":"https://darts-academy.com/games/darts-average-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isAccessibleForFree":true},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/darts-average-calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"Darts Average Calculator","item":"https://darts-academy.com/games/darts-average-calculator.html"}]}
+]}
+</script>
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:var(--accent);text-underline-offset:4px}
+button,input,select{font:inherit;touch-action:manipulation}
+button{cursor:pointer;min-height:44px;border:1px solid var(--line);background:var(--card);color:var(--text);border-radius:8px;padding:8px 13px;font-weight:700}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.42;cursor:not-allowed}
+header{border-bottom:1px solid var(--line);background:var(--panel)}
+.top{max-width:1120px;margin:auto;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{color:var(--text);text-decoration:none;display:flex;align-items:center;gap:10px;font-weight:850;font-size:15px;letter-spacing:.6px}
+.brand img{width:38px;height:38px;object-fit:contain}
+.top nav{display:flex;align-items:center;gap:12px}
+.home{font-size:13px}
+.wrap{max-width:1120px;margin:auto;padding:24px 18px 48px}
+.crumb{font-size:13px;color:var(--muted)}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font-size:clamp(28px,5vw,48px);line-height:1.12;letter-spacing:-1.5px;margin-top:20px}
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:17px}
+.intro{max-width:740px;color:var(--muted);margin-bottom:22px}
+.calculator{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.calc-head{display:flex;gap:12px;justify-content:space-between;align-items:center;padding:16px;border-bottom:1px solid var(--line)}
+.calc-head h2{margin:0;font-size:20px}
+.workspace{display:grid;grid-template-columns:1fr .85fr;gap:18px;padding:18px}
+.editor{min-width:0}
+.editor>p,.note{font-size:13px;color:var(--muted)}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.presets button{font-size:13px}
+.leglist{display:grid;gap:8px;max-height:360px;overflow:auto;padding:3px}
+.leg{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:10px;display:grid;grid-template-columns:1fr 1fr 64px;gap:8px;align-items:end}
+.legline{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;font-weight:750;font-size:13px}
+.legline button{min-height:34px;padding:3px 10px;font-size:12px}
+.leg label,.field{font-size:12px;color:var(--muted);font-weight:650;display:grid;gap:4px;min-width:0}
+input{width:100%;min-width:0;padding:10px 8px;background:var(--bg);border:1px solid var(--line);border-radius:7px;color:var(--text);font-size:16px;font-variant-numeric:tabular-nums}
+input[aria-invalid="true"]{border-color:#ff8787}
+.legavg{text-align:right;font-weight:800;color:var(--green);font-size:16px;padding-bottom:8px;font-variant-numeric:tabular-nums}
+.legerr{grid-column:1/-1;color:#ffaaaa;font-size:12px;margin:0}
+.legerr:empty{display:none}
+.actions{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.primary{background:var(--accent);color:#142016;border-color:var(--accent)}
+.results{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+.results>p{color:var(--muted);font-size:13px}
+.big{font-size:clamp(54px,9vw,90px);letter-spacing:-5px;color:var(--accent);font-weight:850;line-height:1.1;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:16px 0}
+.stat{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:10px}
+.stat span{display:block;color:var(--muted);font-size:11px}
+.stat strong{display:block;font-size:20px;font-variant-numeric:tabular-nums}
+.first{border-top:1px solid var(--line);padding-top:14px}
+.first h3{margin-bottom:5px}
+.first-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:end}
+.first-result{font-size:24px;font-weight:800;color:var(--green);padding-bottom:5px}
+.first-result small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
+.status{font-size:13px;margin-top:8px;color:var(--muted)}
+.guide{margin:36px 0 0;max-width:850px}
+.formula{padding:16px;border-left:4px solid var(--accent);background:var(--panel);font-weight:700;margin:16px 0}
+.scrolltable{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;text-align:left}
+th,td{padding:10px;border-bottom:1px solid var(--line)}
+th{background:var(--panel);color:var(--muted)}
+td:last-child{color:var(--green);font-weight:700}
+details{background:var(--panel);border:1px solid var(--line);border-radius:9px;margin:9px 0;padding:12px 15px}
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+.links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.linkcard{display:block;padding:14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:700}
+.linkcard span{display:block;color:var(--muted);font-size:13px;font-weight:400}
+.footer{text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);padding:22px}
+
+body.fit-screen{overflow:hidden}
+body.fit-screen .calculator{
+position:fixed;
+inset:0;
+z-index:1000;
+border:0;
+border-radius:0;
+overflow:auto;
+padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)
+}
+body.fit-screen .workspace{max-width:1250px;margin:auto}
+body.fit-screen .leglist{max-height:55dvh}
+.calculator:fullscreen{width:100%;height:100%;background:var(--panel)}
+
+@media(max-width:700px){
+.workspace{grid-template-columns:1fr;padding:12px}
+.top{padding:10px 12px}
+.wrap{padding:18px 12px 32px}
+.links{grid-template-columns:1fr}
+.calc-head{padding:12px}
+.calc-head button{font-size:12px}
+.big{font-size:64px}
+.leglist{max-height:320px}
+body.fit-screen .leglist{max-height:36dvh}
+.brand img{width:32px;height:32px}
+.brand{font-size:13px}
+}
+@media(max-height:600px) and (min-width:600px){
+body.fit-screen .workspace{grid-template-columns:1fr 1fr;padding:8px 14px;gap:10px}
+body.fit-screen .calc-head{padding:6px 14px}
+body.fit-screen .results{padding:10px}
+body.fit-screen .big{font-size:48px}
+body.fit-screen .stats{margin:6px 0}
+body.fit-screen .stat{padding:4px 8px}
+body.fit-screen .leglist{max-height:45dvh}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div class="top">
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" alt="" width="38" height="38" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+<nav aria-label="Main navigation">
+<a class="home" href="/">Home</a>
+</nav>
+</div>
+</header>
+
+<main class="wrap">
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / Darts Average Calculator
+</nav>
+
+<h1>Darts Average Calculator</h1>
+<p class="intro">Find your three-dart average for a single leg or a whole match. Enter the points you scored and the number of darts you threw, then compare your scoring with your first-nine average.</p>
+
+<section class="calculator" id="calculator" aria-labelledby="calc-title">
+<div class="calc-head">
+<h2 id="calc-title">Calculate your average</h2>
+<button id="fullscreen" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="workspace">
+<div class="editor">
+<p>Start with one leg, or add more legs to calculate a weighted match average. Enter all darts thrown, including missed doubles and bust darts.</p>
+
+<div class="presets">
+<button type="button" data-score="501">New 501 leg</button>
+<button type="button" data-score="301">New 301 leg</button>
+<button type="button" id="example">Try 501 in 21 darts</button>
+</div>
+
+<div class="leglist" id="legs"></div>
+
+<div class="actions">
+<button class="primary" id="add" type="button">+ Add leg</button>
+<button id="clear" type="button">Reset</button>
+</div>
+
+<p class="status" id="inputstatus" role="status">Enter points and darts to begin.</p>
+</div>
+
+<div class="results" aria-live="polite">
+<p id="resultlabel">Three-dart average</p>
+<div id="average" class="big">—</div>
+
+<div class="stats">
+<div class="stat"><span>Points scored</span><strong id="points">—</strong></div>
+<div class="stat"><span>Darts thrown</span><strong id="darts">—</strong></div>
+<div class="stat"><span>One-dart average</span><strong id="one">—</strong></div>
+<div class="stat"><span>Legs included</span><strong id="count">0</strong></div>
+</div>
+
+<p id="resultnote">Your average will appear here.</p>
+
+<div class="first">
+<h3>First-nine darts average</h3>
+<p class="note">Enter the points scored with your first nine darts in one leg (0–540).</p>
+<div class="first-grid">
+<label class="field">
+First-nine points
+<input id="nine" type="number" inputmode="numeric" min="0" max="540" step="1" placeholder="e.g. 270">
+</label>
+<div class="first-result">
+<small>Three-dart avg.</small>
+<span id="nineaverage">—</span>
+</div>
+</div>
+<p id="nineerror" class="status"></p>
+</div>
+</div>
+</div>
+</section>
+
+<noscript>
+<p class="formula">Enable JavaScript to use the calculator. Three-dart average = total points scored ÷ darts thrown × 3.</p>
+</noscript>
+
+<section class="guide">
+<h2>How to calculate a darts average</h2>
+
+<p>A three-dart average measures how many points you score per three darts thrown. It includes every dart you actually throw, not just scoring darts. For a completed 501 leg, your points scored are 501. For an unfinished leg, subtract your remaining score from 501.</p>
+
+<div class="formula">
+Three-dart average = (points scored ÷ darts thrown) × 3
+</div>
+
+<p>For example, if you finish 501 in 21 darts, your average is 501 ÷ 21 × 3 = <strong>71.57</strong>. If you throw 24 darts and have 40 remaining, you scored 461 points and averaged 57.63. In a bust, the visit contributes zero points, but count the darts actually thrown.</p>
+</section>
+
+<section class="guide">
+<h2>501 darts averages by leg length</h2>
+<p>Use this table to see the average needed to finish a 501 leg in different numbers of darts.</p>
+
+<div class="scrolltable">
+<table>
+<thead>
+<tr>
+<th scope="col">Darts to finish</th>
+<th scope="col">3-dart average</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>9 darts</td><td>167.00</td></tr>
+<tr><td>12 darts</td><td>125.25</td></tr>
+<tr><td>15 darts</td><td>100.20</td></tr>
+<tr><td>18 darts</td><td>83.50</td></tr>
+<tr><td>21 darts</td><td>71.57</td></tr>
+<tr><td>24 darts</td><td>62.63</td></tr>
+<tr><td>27 darts</td><td>55.67</td></tr>
+<tr><td>30 darts</td><td>50.10</td></tr>
+<tr><td>36 darts</td><td>41.75</td></tr>
+<tr><td>45 darts</td><td>33.40</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section class="guide">
+<h2>How to work out your match average</h2>
+
+<p>Don't simply take the mean of your individual leg averages: shorter and longer legs contain different numbers of darts. Add all the points you scored, divide by all darts thrown and multiply by three.</p>
+
+<p>For example, completing 501 in 15 darts and another leg in 30 darts gives 1,002 points in 45 darts. Your combined average is 66.80, rather than 75.15 from averaging those two leg averages equally. Add each leg above, including unfinished legs you lost, to get the correct result.</p>
+</section>
+
+<section class="guide">
+<h2>What is a good darts average?</h2>
+
+<p>It depends on experience and the type of game. For a beginner, consistency and completing legs matter more than reaching a particular number. Regular players can use a rolling match average to track improvement. Compare similar sessions and use first-nine averages to distinguish scoring from the effect of finishing.</p>
+
+<p>Try recording ten legs of 501, practising doubles and then repeating the same test later. A higher average over several legs is more informative than one exceptional leg.</p>
+</section>
+
+<section class="guide">
+<h2>Darts average FAQs</h2>
+
+<details>
+<summary>What does a 60 average mean in darts?</summary>
+<p>It means you score an average of 60 points per three darts, or 20 points per dart.</p>
+</details>
+
+<details>
+<summary>Do missed doubles count towards a darts average?</summary>
+<p>Yes. Count every dart thrown, including misses and darts used during a busted visit. Only points that remain credited to your score count.</p>
+</details>
+
+<details>
+<summary>What is a first-nine average?</summary>
+<p>It is the average per three darts across the first nine darts of a leg. Divide those points by three. For example, 270 points gives a first-nine average of 90.</p>
+</details>
+
+<details>
+<summary>Can I calculate an average for a leg I lost?</summary>
+<p>Yes. Enter the difference between your starting and remaining score and the actual number of darts thrown.</p>
+</details>
+
+<details>
+<summary>Can this calculator be used for 301 or 701?</summary>
+<p>Yes. Enter the points actually scored and darts thrown. The formula is the same for any starting score.</p>
+</details>
+</section>
+
+<section class="guide">
+<h2>Put your darts average to the test</h2>
+
+<div class="links">
+
+<a class="linkcard" href="/games/2player.html">
+Play 501 darts
+<span>Challenge another player and compare scores.</span>
+</a>
+
+<a class="linkcard" href="/games/v-computer-501.html">
+501 against the computer
+<span>Practise match play on your own.</span>
+</a>
+
+<a class="linkcard" href="/games/darts-checkout-calculator.html">
+Darts checkout calculator
+<span>Find routes to finish your remaining score.</span>
+</a>
+
+<a class="linkcard" href="/games/darts-practice-games.html">
+Darts practice games
+<span>Plan a structured training session.</span>
+</a>
+
+<a class="linkcard" href="/games/how-to-improve-at-darts.html">
+How to improve at darts
+<span>Improve scoring, doubles and consistency.</span>
+</a>
+
+<a class="linkcard" href="/games/darts-games-for-two-players.html">
+Darts games for two players
+<span>Find your next head-to-head game.</span>
+</a>
+
+</div>
+</section>
+</main>
+
+<footer class="footer">
+<a href="/">Darts Academy</a> · Free darts games, practice and calculators
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+const legs=$("legs");
+const calculator=$("calculator");
+const full=$("fullscreen");
+
+const avg=(points,darts)=>points*3/darts;
+const format=n=>(Math.round((n+Number.EPSILON)*100)/100).toFixed(2);
+const integer=(v,min,max)=>v!==""&&Number.isInteger(Number(v))&&Number(v)>=min&&Number(v)<=max;
+
+let serial=0;
+
+function addLeg(points="",darts=""){
+if(legs.children.length>=50)return;
+
+const id=++serial;
+const row=document.createElement("div");
+row.className="leg";
+
+row.innerHTML=
+'<div class="legline">'+
+'<span class="legname"></span>'+
+'<button type="button" class="remove">Remove</button>'+
+'</div>'+
+'<label>Points scored<input id="p'+id+'" class="p" type="number" inputmode="numeric" min="0" max="100000" step="1" placeholder="501"></label>'+
+'<label>Darts thrown<input id="d'+id+'" class="d" type="number" inputmode="numeric" min="1" max="100000" step="1" placeholder="21"></label>'+
+'<div class="legavg">—</div>'+
+'<p class="legerr"></p>';
+
+row.querySelector(".p").value=points;
+row.querySelector(".d").value=darts;
+
+row.querySelector(".remove").onclick=()=>{
+row.remove();
+if(!legs.children.length)addLeg();
+else update();
+};
+
+row.addEventListener("input",update);
+legs.append(row);
+update();
+}
+
+function update(){
+let p=0,d=0,n=0,invalid=0,blank=0;
+const rows=[...legs.children];
+
+rows.forEach((row,i)=>{
+const pi=row.querySelector(".p");
+const di=row.querySelector(".d");
+const pv=pi.value;
+const dv=di.value;
+
+row.querySelector(".legname").textContent="Leg "+(i+1);
+row.querySelector(".remove").setAttribute("aria-label","Remove leg "+(i+1));
+
+let err="",badP=false,badD=false,complete=false;
+
+if(pv===""&&dv===""&&!pi.validity.badInput&&!di.validity.badInput){
+blank++;
+}else if(!integer(pv,0,100000)||!integer(dv,1,100000)){
+badP=!integer(pv,0,100000);
+badD=!integer(dv,1,100000);
+err="Enter whole points (0 or more) and at least one dart.";
+invalid++;
+}else if(Number(pv)>60*Number(dv)){
+badP=true;
+err="Points cannot exceed 60 per dart.";
+invalid++;
+}else{
+p+=Number(pv);
+d+=Number(dv);
+n++;
+complete=true;
+}
+
+pi.setAttribute("aria-invalid",String(badP));
+di.setAttribute("aria-invalid",String(badD));
+
+row.querySelector(".legerr").textContent=err;
+row.querySelector(".legavg").textContent=complete?format(avg(Number(pv),Number(dv))):"—";
+});
+
+$("resultlabel").textContent=rows.length>1?"Match three-dart average":"Three-dart average";
+$("average").textContent=d?format(avg(p,d)):"—";
+$("points").textContent=n?p.toLocaleString("en-GB"):"—";
+$("darts").textContent=n?d.toLocaleString("en-GB"):"—";
+$("one").textContent=d?format(p/d):"—";
+$("count").textContent=n+" / "+rows.length;
+
+$("inputstatus").textContent=invalid?
+invalid+" incomplete or invalid leg(s) excluded.":
+blank&&n?
+blank+" blank leg(s) excluded.":
+n?"All entered legs calculated.":
+"Enter points and darts to begin.";
+
+$("resultnote").textContent=n?
+(invalid||blank?"Provisional result · valid legs only.":"Calculated from total points and actual darts thrown."):
+"Your average will appear here.";
+
+$("add").disabled=rows.length>=50;
+}
+
+function newPreset(score,darts=""){
+const last=legs.lastElementChild;
+
+if(last&&last.querySelector(".p").value===""&&last.querySelector(".d").value===""){
+last.querySelector(".p").value=score;
+last.querySelector(".d").value=darts;
+update();
+}else{
+addLeg(score,darts);
+}
+
+legs.lastElementChild.querySelector(".d").focus();
+}
+
+document.querySelectorAll("[data-score]").forEach(b=>{
+b.onclick=()=>newPreset(b.dataset.score);
+});
+
+$("example").onclick=()=>newPreset(501,21);
+
+$("add").onclick=()=>{
+addLeg();
+legs.lastElementChild.querySelector(".p").focus();
+};
+
+$("clear").onclick=()=>{
+legs.replaceChildren();
+$("nine").value="";
+updateNine();
+addLeg();
+};
+
+function updateNine(){
+const v=$("nine").value;
+const valid=integer(v,0,540);
+
+$("nineaverage").textContent=valid?format(avg(Number(v),9)):"—";
+
+const bad=!valid&&(v!==""||$("nine").validity.badInput);
+
+$("nine").setAttribute("aria-invalid",String(bad));
+$("nineerror").textContent=bad?"Enter whole points from 0 to 540.":"";
+}
+
+$("nine").addEventListener("input",updateNine);
+
+function setFit(on){
+document.body.classList.toggle("fit-screen",on);
+full.textContent=on?"✕ Exit full screen":"⛶ Full screen";
+full.setAttribute("aria-pressed",String(on));
+}
+
+full.onclick=async()=>{
+if(document.body.classList.contains("fit-screen")){
+if(document.fullscreenElement&&document.exitFullscreen){
+try{await document.exitFullscreen()}catch(e){}
+}
+setFit(false);
+return;
+}
+
+setFit(true);
+
+if(calculator.requestFullscreen){
+try{await calculator.requestFullscreen()}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+if(!document.fullscreenElement)setFit(false);
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&!document.fullscreenElement)setFit(false);
+});
+
+addLeg();
+</script>
+</body>
+</html>
+
