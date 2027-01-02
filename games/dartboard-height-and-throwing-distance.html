@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>Dartboard Height and Throwing Distance | Darts Academy</title>
+<meta name="description" content="Find the correct dartboard height, oche distance and diagonal measurement for steel-tip and soft-tip darts. Includes a diagram, wall-to-oche calculator and setup checklist.">
+<link rel="canonical" href="https://darts-academy.com/games/dartboard-height-and-throwing-distance.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Dartboard Height and Throwing Distance">
+<meta property="og:description" content="Set up your darts board accurately with standard measurements, an interactive diagram and a wall-to-oche calculator.">
+<meta property="og:url" content="https://darts-academy.com/games/dartboard-height-and-throwing-distance.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Dartboard Measurements and Setup Guide">
+<meta name="twitter:description" content="Find the correct bull height, throw line distance and wall-to-oche measurement.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html#page","url":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html","name":"Dartboard Height and Throwing Distance","description":"Dartboard installation guide with a diagram and interactive wall-to-oche calculator.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html#app","name":"Dartboard Measurement Calculator","url":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isAccessibleForFree":true},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"Dartboard Height and Throwing Distance","item":"https://darts-academy.com/games/dartboard-height-and-throwing-distance.html"}]}
+]}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent);text-underline-offset:4px}
+
+button,input,select{
+font:inherit;
+touch-action:manipulation
+}
+
+button,select{
+min-height:44px;
+padding:8px 12px;
+border:1px solid var(--line);
+border-radius:8px;
+background:var(--card);
+color:var(--text);
+font-weight:700
+}
+
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+header{
+background:var(--panel);
+border-bottom:1px solid var(--line)
+}
+
+.top{
+display:flex;
+align-items:center;
+justify-content:space-between;
+max-width:1120px;
+margin:auto;
+padding:12px 18px;
+gap:12px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+color:var(--text);
+font-weight:850;
+font-size:15px;
+letter-spacing:.5px
+}
+
+.brand img{width:38px;height:38px;object-fit:contain}
+.home{font-size:13px}
+
+main{max-width:1120px;margin:auto;padding:24px 18px 48px}
+.crumb{color:var(--muted);font-size:13px}
+
+h1,h2,h3,p{margin:0 0 12px}
+
+h1{
+font-size:clamp(28px,5vw,48px);
+letter-spacing:-1.4px;
+line-height:1.14;
+margin:20px 0 12px
+}
+
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:18px}
+
+.intro{
+max-width:800px;
+color:var(--muted);
+margin-bottom:22px
+}
+
+.tool{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden
+}
+
+.toolhead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+padding:14px 18px;
+border-bottom:1px solid var(--line);
+gap:10px
+}
+
+.toolhead h2{margin:0;font-size:20px}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);
+gap:18px;
+padding:18px
+}
+
+.diagram,.controls{min-width:0}
+
+.diagram{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:12px;
+margin:0
+}
+
+.diagram svg{
+display:block;
+width:100%;
+height:auto;
+max-height:420px
+}
+
+.diagram figcaption{
+font-size:12px;
+color:var(--muted);
+text-align:center;
+margin-top:6px
+}
+
+.filters{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+margin-bottom:12px
+}
+
+.filters label,.field{
+display:grid;
+gap:4px;
+font-size:12px;
+font-weight:700;
+color:var(--muted);
+min-width:0
+}
+
+.filters select{
+width:100%;
+min-width:0;
+font-size:14px
+}
+
+.measurements{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
+}
+
+.measure{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px
+}
+
+.measure:last-child{grid-column:1/-1}
+
+.measure span{
+display:block;
+font-size:12px;
+color:var(--muted)
+}
+
+.measure strong{
+display:block;
+color:var(--accent);
+font-size:clamp(19px,3vw,30px);
+line-height:1.3;
+font-variant-numeric:tabular-nums
+}
+
+.offset{
+margin-top:12px;
+border:1px solid var(--line);
+border-radius:10px;
+padding:12px;
+background:var(--card)
+}
+
+.offset h3{margin:0 0 6px}
+
+.hint{
+font-size:12px;
+color:var(--muted);
+margin:6px 0
+}
+
+.field input{
+width:100%;
+background:var(--bg);
+border:1px solid var(--line);
+border-radius:7px;
+padding:10px;
+color:var(--text);
+font-size:16px;
+min-height:44px
+}
+
+.wallresult{
+background:#202b22;
+border:1px solid #405544;
+border-radius:8px;
+padding:10px;
+margin-top:10px
+}
+
+.wallresult span{
+display:block;
+font-size:12px;
+color:var(--green)
+}
+
+.wallresult strong{
+font-size:26px;
+line-height:1.2;
+color:var(--green)
+}
+
+.error{color:#ffaaaa;font-size:12px;min-height:0}
+.error:empty{display:none}
+
+.guide{margin-top:36px;max-width:850px}
+.tablewrap{overflow:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+text-align:left
+}
+
+th,td{
+padding:10px;
+border-bottom:1px solid var(--line)
+}
+
+th{
+background:var(--panel);
+color:var(--muted);
+font-size:13px
+}
+
+td:not(:first-child){
+font-variant-numeric:tabular-nums;
+color:var(--green)
+}
+
+.guide ol{padding-left:24px}
+.guide li{margin:10px 0}
+
+.checklist{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:12px;
+padding:16px
+}
+
+.checklist label{
+display:flex;
+align-items:center;
+gap:12px;
+padding:10px 0;
+border-bottom:1px solid var(--line);
+cursor:pointer
+}
+
+.checklist input{
+accent-color:var(--accent);
+width:22px;
+height:22px;
+flex:none
+}
+
+.checklist input:checked+span{color:var(--green)}
+
+.progress{
+color:var(--accent);
+font-weight:750;
+margin:12px 0 0
+}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.link{
+display:block;
+border:1px solid var(--line);
+background:var(--panel);
+border-radius:9px;
+padding:14px;
+text-decoration:none;
+font-weight:750
+}
+
+.link span{
+display:block;
+color:var(--muted);
+font-size:13px;
+font-weight:400
+}
+
+details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+margin:8px 0;
+padding:12px 15px
+}
+
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+.sources{font-size:13px;color:var(--muted)}
+
+footer{
+border-top:1px solid var(--line);
+padding:22px;
+text-align:center;
+color:var(--muted);
+font-size:13px
+}
+
+/* FULL SCREEN */
+
+body.fit-screen{overflow:hidden}
+
+body.fit-screen .tool{
+position:fixed;
+inset:0;
+z-index:1000;
+border:0;
+border-radius:0;
+overflow:auto;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+body.fit-screen .layout{
+max-width:1250px;
+margin:auto
+}
+
+.tool:fullscreen{
+width:100%;
+height:100%;
+background:var(--panel)
+}
+
+/* MOBILE DEVICES */
+
+@media(max-width:720px){
+main{padding:18px 12px 36px}
+.top{padding:10px 12px}
+.brand img{width:32px;height:32px}
+.toolhead{padding:12px}
+.toolhead h2{font-size:17px}
+.toolhead button{font-size:12px}
+.layout{grid-template-columns:1fr;padding:10px;gap:10px}
+.links{grid-template-columns:1fr}
+.diagram{padding:5px}
+.measure{padding:9px}
+.diagram svg{max-height:310px}
+}
+
+/* LANDSCAPE */
+
+@media(max-height:600px) and (min-width:600px){
+body.fit-screen .layout{grid-template-columns:1fr 1fr;padding:8px;gap:8px}
+body.fit-screen .toolhead{padding:6px 12px}
+body.fit-screen .diagram svg{max-height:78dvh}
+body.fit-screen .measure{padding:6px}
+body.fit-screen .offset{padding:8px}
+body.fit-screen .filters{margin-bottom:6px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" width="38" height="38" alt="" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+<a class="home" href="/">Home</a>
+</div>
+</header>
+
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / Dartboard setup
+</nav>
+
+<h1>Dartboard Height and Throwing Distance</h1>
+
+<p class="intro">For standard steel-tip darts, mount the bullseye 1.73 metres above the floor and mark the oche 2.37 metres from the playing face of the board. Use the interactive guide below to set up your dartboard in metric or imperial measurements.</p>
+
+<section class="tool" id="tool" aria-labelledby="tool-title">
+
+<div class="toolhead">
+<h2 id="tool-title">Dartboard setup calculator</h2>
+<button id="full" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="layout">
+
+<figure class="diagram">
+
+<svg viewBox="0 0 480 350" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="diagram-title diagram-desc">
+
+<title id="diagram-title">Dartboard installation side view</title>
+
+<desc id="diagram-desc">Measure the centre of the bull from floor level, the throw line from directly below the board face, and the diagonal from bull to throw line at floor level.</desc>
+
+<defs>
+<marker id="arrow" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+<path d="M1 1L9 5L1 9Z" fill="#d9ff74"/>
+</marker>
+</defs>
+
+<g fill="none" stroke="#343e49" stroke-width="1">
+<path d="M18 30V285H462"/>
+<path d="M18 48H60M18 68H60M18 88H60M18 108H60M18 128H60M18 148H60M18 168H60M18 188H60M18 208H60M18 228H60M18 248H60"/>
+</g>
+
+<path d="M60 22V285H460" fill="none" stroke="#a4b1bf" stroke-width="3"/>
+
+<rect x="60" y="49" width="25" height="74" rx="2" fill="#343e49" stroke="#a4b1bf"/>
+
+<path d="M85 49V123" stroke="#f4f7fa" stroke-width="4"/>
+
+<circle cx="85" cy="86" r="5" fill="#d9ff74"/>
+
+<path d="M85 129V285" stroke="#a4b1bf" stroke-width="1.6" stroke-dasharray="5 5"/>
+
+<path d="M30 86H79M30 285H60" stroke="#a4b1bf" stroke-dasharray="4 4"/>
+
+<path d="M35 88V282" stroke="#d9ff74" stroke-width="2.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+<text id="svg-height" x="23" y="189" fill="#d9ff74" font-size="15" font-weight="750" text-anchor="middle" transform="rotate(-90 23 189)">1.73 m</text>
+
+<path d="M85 86L358 285" fill="none" stroke="#70e4ad" stroke-width="2.3" stroke-dasharray="7 5"/>
+
+<rect x="166" y="153" width="124" height="27" rx="5" fill="#12181e"/>
+
+<text id="svg-diag" x="228" y="171" text-anchor="middle" fill="#70e4ad" font-size="14" font-weight="750">2.93 m</text>
+
+<rect x="349" y="273" width="9" height="12" fill="#d9ff74"/>
+
+<path d="M358 263V314M85 285V314" fill="none" stroke="#a4b1bf" stroke-dasharray="4 4"/>
+
+<path d="M88 308H355" stroke="#d9ff74" stroke-width="2.3" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+
+<text id="svg-distance" x="222" y="332" text-anchor="middle" font-size="16" font-weight="750" fill="#d9ff74">2.37 m</text>
+
+<g fill="#f4f7fa" font-size="13">
+<text x="98" y="45">Board face</text>
+<path d="M99 49L86 62" stroke="#a4b1bf"/>
+<text x="99" y="81">Bullseye</text>
+<text x="98" y="266">Plumb line</text>
+<text x="367" y="258">Oche</text>
+<text x="367" y="274" font-size="11" fill="#a4b1bf">Toe edge</text>
+<text x="403" y="303" font-size="11" fill="#a4b1bf">Floor</text>
+</g>
+
+</svg>
+
+<figcaption>Side view · schematic, not to scale. Measure from the board face, not the wall.</figcaption>
+
+</figure>
+
+<div class="controls">
+
+<div class="filters">
+
+<label>
+Board type
+
+<select id="type">
+<option value="steel" selected>Steel tip</option>
+<option value="soft">Soft tip (8 ft)</option>
+</select>
+
+</label>
+
+<label>
+Units
+
+<select id="units">
+<option value="metric" selected>Metres / cm</option>
+<option value="imperial">Feet / inches</option>
+</select>
+
+</label>
+
+</div>
+
+<div class="measurements" aria-live="polite">
+
+<div class="measure">
+<span>Floor to bullseye</span>
+<strong id="height">1.73 m</strong>
+</div>
+
+<div class="measure">
+<span>Board face to oche</span>
+<strong id="distance">2.37 m</strong>
+</div>
+
+<div class="measure">
+<span id="diagonal-label">Bullseye to oche (diagonal)</span>
+<strong id="diagonal">2.93 m</strong>
+</div>
+
+</div>
+
+<p class="hint" id="standard">Standard steel-tip dimensions (WDF).</p>
+
+<div class="offset">
+
+<h3>Measure from your wall</h3>
+
+<p class="hint">Enter the actual gap between your wall and the playing surface, including any mounting or cabinet. The default is an example.</p>
+
+<label class="field" id="offset-label" for="offset">Wall to board face (cm)</label>
+
+<input id="offset" type="number" min="0" max="100" step="any" inputmode="decimal" value="4" style="width:100%;border:1px solid var(--line);background:var(--bg);border-radius:7px;color:var(--text);padding:10px;font-size:16px">
+
+<p id="error" class="error" role="status"></p>
+
+<div class="wallresult" aria-live="polite">
+<span>Wall to oche toe edge</span>
+<strong id="wallresult">2.41 m (241 cm)</strong>
+</div>
+
+</div>
+</div>
+</div>
+</section>
+
+<section class="guide">
+
+<h2>Standard dartboard measurements</h2>
+
+<p>Use these reference measurements for a conventional board and a common eight-foot soft-tip setup. Metric and imperial figures are rounded equivalents.</p>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th scope="col">Measurement</th>
+<th scope="col">Steel tip</th>
+<th scope="col">Soft tip (8 ft setup)</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr>
+<td>Bullseye height</td>
+<td>1.73 m / 5 ft 8 in</td>
+<td>1.73 m / 5 ft 8 in</td>
+</tr>
+
+<tr>
+<td>Throwing distance</td>
+<td>2.37 m / 7 ft 9¼ in</td>
+<td>2.44 m / 8 ft</td>
+</tr>
+
+<tr>
+<td>Bull to oche at floor level</td>
+<td>2.93 m / 9 ft 7½ in</td>
+<td>Approx. 2.99 m (geometric estimate)</td>
+</tr>
+
+</tbody>
+</table>
+</div>
+
+<p class="hint">Soft-tip machines and competitions may specify their own measurements. Follow the instructions for your board or event. The soft-tip diagonal shown here is calculated from the stated height and horizontal distance, not a tournament rule.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>How to hang a dartboard correctly</h2>
+
+<ol>
+
+<li><strong>Choose a suitable wall.</strong> Use a secure mounting location with a clear throwing lane away from doorways, passers-by and fragile objects.</li>
+
+<li><strong>Mark the bullseye.</strong> Measure vertically from the playing floor to 173 cm and mark the centre of the board.</li>
+
+<li><strong>Fix the board securely.</strong> Follow the manufacturer's mounting instructions and rotate the board so the 20 is at the top.</li>
+
+<li><strong>Locate the board face on the floor.</strong> Use a plumb line from the playing surface, not the wall behind the board.</li>
+
+<li><strong>Mark the oche.</strong> Measure horizontally from that point to 237 cm for standard steel-tip play and mark the edge where your toes must remain behind.</li>
+
+<li><strong>Double-check the diagonal.</strong> Run a tape from the centre of the bull to the player's edge of the oche at floor level. For steel-tip play the reference is 293 cm.</li>
+
+</ol>
+
+</section>
+
+<section class="guide">
+
+<h2>Your dartboard installation checklist</h2>
+
+<div class="checklist" id="checklist">
+
+<label>
+<input type="checkbox">
+<span>Board securely mounted</span>
+</label>
+
+<label>
+<input type="checkbox">
+<span>Bullseye centre at the correct height</span>
+</label>
+
+<label>
+<input type="checkbox">
+<span>Number 20 at the top</span>
+</label>
+
+<label>
+<input type="checkbox">
+<span>Oche measured from the board face</span>
+</label>
+
+<label>
+<input type="checkbox">
+<span>Diagonal measurement checked</span>
+</label>
+
+<label>
+<input type="checkbox">
+<span>Clear lane, secure surroundings and adequate lighting</span>
+</label>
+
+<p class="progress" id="progress" role="status">0 of 6 checks complete</p>
+
+</div>
+</section>
+
+<section class="guide">
+
+<h2>Dartboard setup FAQs</h2>
+
+<details>
+<summary>Is dartboard height measured to the top of the board?</summary>
+<p>No. Measure from the floor to the centre of the bullseye, not to the top or bottom of the board.</p>
+</details>
+
+<details>
+<summary>Do you measure the oche from the wall or the dartboard?</summary>
+<p>Measure from the playing face of the board. If using your wall as the starting point, add the actual wall-to-face distance to the standard throwing distance.</p>
+</details>
+
+<details>
+<summary>How far is the oche in feet and inches?</summary>
+<p>For conventional steel-tip play, the distance is 7 feet 9¼ inches. A common soft-tip distance is 8 feet.</p>
+</details>
+
+<details>
+<summary>Why check the diagonal measurement?</summary>
+<p>It gives you a useful second check that the height and floor distance are consistent. Always check both the vertical and horizontal distances independently as well.</p>
+</details>
+
+<details>
+<summary>Are there adapted dartboard heights?</summary>
+<p>Yes. Some accessible formats and special events use different heights and distances. Check the relevant organiser's rules before setting up an adapted board.</p>
+</details>
+
+</section>
+
+<section class="guide sources">
+
+<h2>Measurement references</h2>
+
+<p>Steel-tip reference: <a href="https://site.dartswdf.com/wp-content/uploads/2020/05/2018-02-28_WDF_Playing_and_Tournament_Rules_rev20.pdf#page=7">WDF Playing and Tournament Rules, section 6</a>. Soft-tip reference: <a href="https://dl.cdn.dartslive.com/com/wp-content/uploads/2024/08/30174435/PRO-Tournament-Rules_30082024_fixed.pdf#page=1">DARTSLIVE Southeast Asia tournament rulebook, section 2</a> (height and floor distance).</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Start playing on your new dartboard</h2>
+
+<div class="links">
+
+<a class="link" href="/games/2player.html">
+Play 501 darts
+<span>Score a head-to-head match.</span>
+</a>
+
+<a class="link" href="/games/darts-practice-games.html">
+Darts practice games
+<span>Plan your first training session.</span>
+</a>
+
+<a class="link" href="/games/darts-average-calculator.html">
+Darts average calculator
+<span>Measure your scoring consistency.</span>
+</a>
+
+<a class="link" href="/games/darts-games-other-than-501.html">
+Games other than 501
+<span>Discover new ways to use your board.</span>
+</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="/">Darts Academy</a> · Darts games, guides and training tools
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const data={
+steel:{
+height:173,
+distance:237,
+diagonal:293,
+imperial:["5 ft 8 in","7 ft 9¼ in","9 ft 7½ in"]
+},
+soft:{
+height:173,
+distance:244,
+diagonal:Math.hypot(173,244),
+imperial:["5 ft 8 in","8 ft",""]
+}
+};
+
+function feet(cm){
+
+const quarters=Math.round(cm/2.54*4);
+const ft=Math.floor(quarters/48);
+const inches=Math.floor(quarters%48/4);
+const fraction=["","¼","½","¾"][quarters%4];
+
+return (ft?ft+" ft ":"")+
+(inches||fraction||!ft?inches+fraction+" in":"").trim();
+}
+
+function metres(cm){
+return (cm/100).toFixed(2)+" m";
+}
+
+function wallToOche(distance,offset){
+return distance+offset;
+}
+
+let previousUnits="metric";
+
+function update(){
+
+const type=$("type").value;
+const d=data[type];
+const imperial=$("units").value==="imperial";
+
+const values=imperial?
+[
+d.imperial[0],
+d.imperial[1],
+type==="steel"?d.imperial[2]:"≈ "+feet(d.diagonal)
+]:
+[
+metres(d.height),
+metres(d.distance),
+(type==="soft"?"≈ ":"")+metres(d.diagonal)
+];
+
+[
+["height","svg-height"],
+["distance","svg-distance"],
+["diagonal","svg-diag"]
+].forEach((ids,i)=>{
+ids.forEach(id=>{
+$(id).textContent=values[i];
+});
+});
+
+$("diagonal-label").textContent=type==="soft"?
+"Calculated diagonal (approx.)":
+"Bullseye to oche (diagonal)";
+
+$("standard").textContent=type==="steel"?
+"Standard steel-tip dimensions (WDF).":
+"Common 8 ft soft-tip setup. Follow your machine or event rules.";
+
+$("offset-label").textContent=
+"Wall to board face ("+
+(imperial?"inches":"cm")+
+")";
+
+$("offset").max=imperial?
+String(100/2.54):
+"100";
+
+const raw=$("offset").value;
+
+const cm=Number(raw)*(imperial?2.54:1);
+
+const valid=
+raw!==""&&
+Number.isFinite(cm)&&
+cm>=0&&
+cm<=100.000001;
+
+$("offset").setAttribute("aria-invalid",String(!valid));
+
+$("error").textContent=valid?
+"":
+"Enter a wall-to-face measurement between zero and "+
+(imperial?"39.37 inches.":"100 cm.");
+
+if(!valid){
+$("wallresult").textContent="—";
+return;
+}
+
+const result=wallToOche(d.distance,cm);
+
+$("wallresult").textContent=imperial?
+"≈ "+feet(result):
+metres(result)+" ("+Number(result.toFixed(2))+" cm)";
+}
+
+/* UNIT CONVERSION */
+
+$("units").addEventListener("change",()=>{
+
+const current=$("units").value;
+const raw=$("offset").value;
+
+if(raw!==""&&Number.isFinite(Number(raw))){
+
+const cm=Number(raw)*
+(previousUnits==="imperial"?2.54:1);
+
+$("offset").value=String(
+Number(
+(current==="imperial"?cm/2.54:cm).toFixed(6)
+)
+);
+}
+
+previousUnits=current;
+update();
+});
+
+$("type").addEventListener("change",update);
+$("offset").addEventListener("input",update);
+
+/* INSTALLATION CHECKLIST */
+
+$("checklist").addEventListener("change",()=>{
+
+const count=$("checklist")
+.querySelectorAll("input:checked").length;
+
+$("progress").textContent=count===6?
+"All 6 checks complete.":
+" "+count+" of 6 checks complete";
+});
+
+/* FULL SCREEN */
+
+const tool=$("tool");
+const full=$("full");
+
+function setFit(on){
+
+document.body.classList.toggle("fit-screen",on);
+
+full.textContent=on?
+"✕ Exit full screen":
+"⛶ Full screen";
+
+full.setAttribute("aria-pressed",String(on));
+}
+
+full.onclick=async()=>{
+
+if(document.body.classList.contains("fit-screen")){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+try{
+await document.exitFullscreen();
+}catch(e){}
+}
+
+setFit(false);
+return;
+}
+
+setFit(true);
+
+if(tool.requestFullscreen){
+try{
+await tool.requestFullscreen();
+}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+if(!document.fullscreenElement)setFit(false);
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&!document.fullscreenElement){
+setFit(false);
+}
+});
+
+update();
+
+</script>
+</body>
+</html>
+
