@@ -1,0 +1,2150 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>Cricket Darts | Free Two Player Scorekeeper & Rules | Darts Academy</title>
+<meta name="description" content="Play American Cricket darts with a free interactive dartboard and scorecard. Close 15–20 and bull, score extra marks and track legs. Includes standard and no-score Cricket.">
+<link rel="canonical" href="https://darts-academy.com/games/cricket-darts.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Cricket Darts – Free Scorekeeper">
+<meta property="og:description" content="Challenge a friend to Cricket darts, track closed numbers and points, and play standard or no-score games.">
+<meta property="og:url" content="https://darts-academy.com/games/cricket-darts.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Play Cricket Darts">
+<meta name="twitter:description" content="Free American Cricket darts scorekeeper with an interactive board and marks table.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/cricket-darts.html#page","url":"https://darts-academy.com/games/cricket-darts.html","name":"Cricket Darts","description":"Interactive American Cricket darts scorekeeper and game rules.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/cricket-darts.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/cricket-darts.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/cricket-darts.html#app","name":"Cricket Darts Scorekeeper","url":"https://darts-academy.com/games/cricket-darts.html","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isAccessibleForFree":true},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/cricket-darts.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"Cricket Darts","item":"https://darts-academy.com/games/cricket-darts.html"}]}
+]}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee;
+--p1:#2584ee;
+--p2:#ffd400
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent);text-underline-offset:4px}
+
+button,select,input{
+font:inherit;
+touch-action:manipulation
+}
+
+button,select,input[type=text]{
+min-height:44px;
+background:var(--card);
+color:var(--text);
+border:1px solid var(--line);
+border-radius:8px;
+padding:8px 12px;
+font-weight:700
+}
+
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled,select:disabled,input:disabled{opacity:.5;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+
+header{
+background:var(--panel);
+border-bottom:1px solid var(--line)
+}
+
+.top{
+max-width:1160px;
+margin:auto;
+padding:12px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+text-decoration:none;
+color:var(--text);
+font-size:15px;
+letter-spacing:.5px;
+font-weight:850
+}
+
+.brand img{width:38px;height:38px;object-fit:contain}
+.home{font-size:13px}
+
+main{
+max-width:1160px;
+margin:auto;
+padding:24px 18px 48px
+}
+
+.crumb{font-size:13px;color:var(--muted)}
+
+h1,h2,h3,p{margin:0 0 12px}
+
+h1{
+font-size:clamp(28px,5vw,48px);
+letter-spacing:-1.4px;
+line-height:1.1;
+margin:20px 0 12px
+}
+
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:17px}
+
+.intro{
+max-width:800px;
+color:var(--muted);
+margin-bottom:22px
+}
+
+.game{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden
+}
+
+.gamehead{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+padding:12px 16px;
+border-bottom:1px solid var(--line)
+}
+
+.gamehead h2{font-size:20px;margin:0}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1.22fr);
+grid-template-areas:
+"score board"
+"marks board"
+"turn board"
+"controls board"
+"settings board";
+gap:10px;
+padding:14px;
+align-items:start
+}
+
+.scores{
+grid-area:score;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
+}
+
+.player{
+min-width:0;
+background:var(--card);
+border:1px solid var(--line);
+border-top:3px solid var(--c);
+border-radius:9px;
+padding:10px
+}
+
+.player.active{outline:1px solid var(--c)}
+
+.player.winner{
+background:#20372b;
+outline:1px solid var(--green)
+}
+
+.pname{
+font-size:13px;
+font-weight:800;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap
+}
+
+.points{
+font-size:clamp(32px,5vw,50px);
+line-height:1.15;
+font-weight:850;
+color:var(--c);
+font-variant-numeric:tabular-nums;
+letter-spacing:-1px
+}
+
+.pointlabel{
+font-size:11px;
+color:var(--muted);
+margin-bottom:4px
+}
+
+.meta{
+display:flex;
+justify-content:space-between;
+gap:5px;
+flex-wrap:wrap;
+font-size:12px;
+color:var(--muted)
+}
+
+.meta b{color:var(--text)}
+
+.scorecard{
+grid-area:marks;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:10px;
+overflow:hidden;
+min-width:0
+}
+
+.scorecard table{
+width:100%;
+border-collapse:collapse;
+table-layout:fixed;
+text-align:center
+}
+
+.scorecard th{
+padding:6px;
+background:var(--panel);
+color:var(--muted);
+font-size:12px;
+overflow:hidden;
+text-overflow:ellipsis;
+white-space:nowrap
+}
+
+.scorecard th:nth-child(2){width:85px}
+
+.scorecard td{
+padding:3px 5px;
+border-top:1px solid var(--line);
+font-size:13px;
+height:36px
+}
+
+.scorecard td:first-child{color:var(--p1)}
+.scorecard td:last-child{color:var(--p2)}
+.scorecard .closedboth{opacity:.45}
+
+.mark{
+font-weight:850;
+font-size:25px;
+line-height:1;
+text-align:center;
+display:inline-grid;
+place-items:center;
+width:28px;
+height:28px
+}
+
+.mark.complete{
+border:2px solid currentColor;
+border-radius:50%;
+font-size:20px
+}
+
+.scorecard .targetcell{
+font-size:18px;
+font-weight:850;
+font-variant-numeric:tabular-nums
+}
+
+.scorecard .scoring{background:#1e2a24}
+
+.smallstatus{
+font-size:11px;
+color:var(--muted);
+display:block
+}
+
+.turn{
+grid-area:turn;
+min-width:0;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:9px;
+padding:10px
+}
+
+.turnhead{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px
+}
+
+.turnname{
+font-weight:850;
+font-size:17px;
+overflow-wrap:anywhere
+}
+
+.eyebrow{
+font-size:12px;
+color:var(--muted);
+font-weight:700
+}
+
+.darts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+margin-top:7px
+}
+
+.dart{
+display:block;
+text-align:center;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:6px;
+padding:5px 3px;
+font-size:12px;
+font-weight:750
+}
+
+.dart.next{border-color:var(--accent)}
+.dart.used{color:var(--green)}
+
+.status{
+color:var(--muted);
+font-size:13px;
+margin:6px 0 0
+}
+
+.controls{
+grid-area:controls;
+min-width:0
+}
+
+.actions{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px
+}
+
+.actions button{
+font-size:13px;
+padding:6px 3px
+}
+
+.next{
+background:var(--accent);
+color:#172211;
+border-color:var(--accent);
+width:100%;
+margin:0 0 7px
+}
+
+.manual{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+padding:8px;
+margin-top:6px
+}
+
+.manual summary{font-size:13px}
+
+.multipliers{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+margin:8px 0 5px
+}
+
+.multipliers button[aria-pressed=true]{
+background:var(--accent);
+color:#172211;
+border-color:var(--accent)
+}
+
+.pad{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:5px
+}
+
+.pad button{
+min-height:40px;
+padding:5px
+}
+
+.settings{
+grid-area:settings;
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:6px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:9px;
+padding:9px
+}
+
+.settings label{
+display:grid;
+gap:3px;
+font-size:12px;
+color:var(--muted);
+font-weight:700;
+min-width:0
+}
+
+.settings label:last-child{
+grid-column:1/-1
+}
+
+.settings input,.settings select{
+width:100%;
+min-width:0;
+font-size:16px;
+padding:6px
+}
+
+.settings select{font-size:13px}
+
+.boardpanel{
+grid-area:board;
+min-width:0;
+display:grid;
+justify-items:center;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:6px;
+overflow:hidden
+}
+
+.boardpanel svg{
+display:block;
+width:100%;
+max-width:620px;
+height:auto;
+aspect-ratio:1;
+touch-action:manipulation;
+cursor:crosshair;
+user-select:none;
+-webkit-user-select:none
+}
+
+.boardhelp{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:6px;
+flex-wrap:wrap;
+text-align:center;
+font-size:12px;
+color:var(--muted);
+padding:4px
+}
+
+.boardhelp button{
+min-height:34px;
+font-size:12px
+}
+
+.guide{max-width:850px;margin-top:36px}
+.guide ol{padding-left:24px}
+.guide li{margin:8px 0}
+
+.callout{
+background:var(--panel);
+border-left:4px solid var(--accent);
+padding:14px;
+margin:14px 0
+}
+
+.tablewrap{
+overflow:auto;
+border:1px solid var(--line);
+border-radius:9px
+}
+
+.guide table{
+width:100%;
+border-collapse:collapse;
+text-align:left
+}
+
+.guide th,.guide td{
+padding:10px;
+border-bottom:1px solid var(--line);
+font-size:14px
+}
+
+.guide th{
+background:var(--panel);
+color:var(--muted);
+font-size:13px
+}
+
+.guide details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px 15px;
+margin:8px 0
+}
+
+summary{cursor:pointer;font-weight:700}
+
+.guide details p{
+margin:10px 0 0;
+color:var(--muted)
+}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.link{
+display:block;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:14px;
+font-weight:750;
+text-decoration:none
+}
+
+.link span{
+display:block;
+color:var(--muted);
+font-size:13px;
+font-weight:400
+}
+
+footer{
+border-top:1px solid var(--line);
+padding:22px;
+text-align:center;
+color:var(--muted);
+font-size:13px
+}
+
+/* FULL SCREEN */
+
+body.fit-screen{overflow:hidden}
+
+body.fit-screen .game{
+position:fixed;
+inset:0;
+z-index:1000;
+border:0;
+border-radius:0;
+overflow:auto;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+.game:fullscreen{
+width:100%;
+height:100%;
+background:var(--panel)
+}
+
+body.fit-screen .layout{
+max-width:1300px;
+margin:auto
+}
+
+body.fit-screen .settings.started{display:none}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 105px))
+}
+
+/* MOBILE */
+
+@media(max-width:720px){
+
+main{padding:18px 12px 36px}
+.top{padding:10px 12px}
+.brand img{width:32px;height:32px}
+.gamehead{padding:10px}
+.gamehead h2{font-size:17px}
+.gamehead button{font-size:12px}
+
+.layout{
+grid-template-columns:1fr;
+grid-template-areas:
+"score"
+"marks"
+"turn"
+"board"
+"controls"
+"settings";
+gap:8px;
+padding:9px
+}
+
+.boardpanel{padding:3px}
+.links{grid-template-columns:1fr}
+.scorecard td{height:30px}
+.mark{width:23px;height:23px;font-size:21px}
+.mark.complete{font-size:17px}
+
+body.fit-screen .layout{gap:5px;padding:5px}
+body.fit-screen .player,body.fit-screen .turn{padding:5px}
+body.fit-screen .points{font-size:29px}
+
+body.fit-screen .scorecard td{
+height:24px;
+padding:1px 4px
+}
+
+body.fit-screen .mark{
+width:20px;
+height:20px;
+font-size:17px
+}
+
+body.fit-screen .mark.complete{font-size:14px}
+body.fit-screen .scorecard .targetcell{font-size:14px}
+body.fit-screen .darts{margin-top:3px}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,max(170px,calc(100dvh - 450px)))
+}
+}
+
+/* LANDSCAPE */
+
+@media(max-height:600px) and (min-width:600px){
+
+body.fit-screen .layout{
+grid-template-columns:1fr 1fr;
+grid-template-areas:
+"score board"
+"marks board"
+"turn board"
+"controls board"
+"settings board";
+gap:5px;
+padding:5px
+}
+
+body.fit-screen .gamehead{padding:4px 10px}
+body.fit-screen .player,body.fit-screen .turn{padding:5px}
+body.fit-screen .points{font-size:28px}
+
+body.fit-screen .scorecard td{
+height:21px;
+padding:0 4px
+}
+
+body.fit-screen .scorecard th{padding:2px}
+body.fit-screen .mark{height:19px;width:19px;font-size:17px}
+body.fit-screen .mark.complete{font-size:13px}
+body.fit-screen .scorecard .targetcell{font-size:14px}
+body.fit-screen .darts{margin-top:3px}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 90px))
+}
+
+body.fit-screen .actions button{
+min-height:34px;
+padding:3px
+}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" alt="" width="38" height="38" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+
+<a class="home" href="/">Home</a>
+
+</div>
+</header>
+
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / Cricket Darts
+</nav>
+
+<h1>Cricket Darts</h1>
+
+<p class="intro">Play American Cricket darts with a friend. Close numbers 20 through 15 and the bull, score on targets your opponent has not closed, and win by completing all seven targets with at least as many points as your opponent.</p>
+
+<section id="game" class="game" aria-labelledby="game-title">
+
+<div class="gamehead">
+<h2 id="game-title">Cricket · Two-player scorekeeper</h2>
+<button id="full" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="layout">
+
+<div class="scores" id="scores" aria-live="polite"></div>
+
+<div class="scorecard">
+
+<table aria-label="Cricket marks">
+
+<thead>
+<tr>
+<th scope="col" id="head0">Player 1</th>
+<th scope="col">Target</th>
+<th scope="col" id="head1">Player 2</th>
+</tr>
+</thead>
+
+<tbody id="card"></tbody>
+
+</table>
+</div>
+
+<div class="turn" aria-live="polite">
+
+<div class="turnhead">
+<div id="turnname" class="turnname">Player 1 to throw</div>
+<span id="remaining" class="eyebrow">3 darts left</span>
+</div>
+
+<div class="darts">
+<div class="dart" id="d0">Dart 1</div>
+<div class="dart" id="d1">Dart 2</div>
+<div class="dart" id="d2">Dart 3</div>
+</div>
+
+<p class="status" id="status">Hit any Cricket number: 15–20 or bull.</p>
+
+</div>
+
+<div class="boardpanel">
+
+<svg id="board" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive dartboard. Bright outlines indicate targets available to the current player. Manual entry buttons are also available.">
+
+<circle cx="300" cy="300" r="289" fill="#080a0b" stroke="#343e49" stroke-width="2"/>
+
+<g id="segments"></g>
+<g id="numbers" pointer-events="none"></g>
+<g id="marks" pointer-events="none"></g>
+
+</svg>
+
+<div class="boardhelp">
+<span id="boardhelp">Tap to magnify, then tap to score. Mouse: single click.</span>
+<button id="unzoom" type="button" hidden>Cancel zoom</button>
+</div>
+
+</div>
+
+<div class="controls">
+
+<button id="next" type="button" class="next" hidden>Next leg</button>
+
+<div class="actions">
+<button type="button" id="miss">✕ Miss</button>
+<button type="button" id="undo">↶ Undo</button>
+<button type="button" id="new">New match</button>
+</div>
+
+<details class="manual">
+
+<summary>Manual dart entry</summary>
+
+<div class="multipliers">
+
+<button type="button" data-m="1" aria-pressed="true">Single</button>
+<button type="button" data-m="2" aria-pressed="false">Double</button>
+<button type="button" data-m="3" aria-pressed="false">Treble</button>
+
+</div>
+
+<div class="pad" id="pad">
+
+<button type="button" data-number="20">20</button>
+<button type="button" data-number="19">19</button>
+<button type="button" data-number="18">18</button>
+<button type="button" data-number="17">17</button>
+<button type="button" data-number="16">16</button>
+<button type="button" data-number="15">15</button>
+<button type="button" id="ob">25</button>
+<button type="button" id="bull">Bull</button>
+
+</div>
+</details>
+
+</div>
+
+<div class="settings" id="settings">
+
+<label>
+Player 1
+<input id="name0" type="text" maxlength="20" value="Player 1">
+</label>
+
+<label>
+Player 2
+<input id="name1" type="text" maxlength="20" value="Player 2">
+</label>
+
+<label>
+Game mode
+
+<select id="mode">
+<option value="standard">Standard Cricket · points</option>
+<option value="noscore">No-score Cricket · closure only</option>
+</select>
+
+</label>
+
+</div>
+
+</div>
+</section>
+
+<noscript>
+<p>Enable JavaScript to use the scorekeeper. The rules are available below.</p>
+</noscript>
+
+<section class="guide">
+
+<h2>How to play Cricket darts</h2>
+
+<p>American Cricket is a two-player darts game that uses only 20, 19, 18, 17, 16, 15 and the bull. Instead of deducting from 501, players collect marks on these targets and can accumulate points after closing them.</p>
+
+<ol>
+
+<li>Each player begins with no marks and zero points.</li>
+
+<li>Throw three darts per visit. A single gives one mark, a double gives two, and a treble gives three.</li>
+
+<li>Once you collect three marks on a target, it is closed for you.</li>
+
+<li>Extra marks on a target you have closed score points while your opponent has not closed it.</li>
+
+<li>When both players close the same target, that target can no longer score.</li>
+
+<li>Close every target and have at least as many points as your opponent to win the leg.</li>
+
+</ol>
+
+<p>This scorekeeper uses an unlimited-round format and alternates the starting player on each new leg. Effective marks per round (Eff. MPR) counts useful closing and scoring marks per three darts, excluding marks that have no effect.</p>
+
+<div class="callout">
+<strong>Example:</strong> You already have one mark on 20. A treble 20 closes it with two of its marks, and the third mark scores 20 points if your opponent has not yet closed 20.
+</div>
+
+</section>
+
+<section class="guide">
+
+<h2>Cricket darts scoring chart</h2>
+
+<div class="tablewrap">
+
+<table>
+
+<thead>
+<tr>
+<th scope="col">Dart</th>
+<th scope="col">Marks</th>
+<th scope="col">Points if fully eligible</th>
+</tr>
+</thead>
+
+<tbody>
+
+<tr><td>Single 20</td><td>1</td><td>20</td></tr>
+
+<tr><td>Double 20</td><td>2</td><td>40</td></tr>
+
+<tr><td>Treble 20</td><td>3</td><td>60</td></tr>
+
+<tr><td>Outer bull (25)</td><td>1</td><td>25</td></tr>
+
+<tr><td>Inner bull (50)</td><td>2</td><td>50</td></tr>
+
+<tr><td>Numbers 1–14</td><td>0</td><td>0</td></tr>
+
+</tbody>
+</table>
+</div>
+
+<p>Points are earned only by marks beyond the three needed to close your target, and only if the opponent's target remains open.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Standard Cricket vs no-score Cricket</h2>
+
+<p>Standard Cricket requires balancing target closure with points. Closing 20 early can create scoring opportunities, while closing a target your opponent is using can prevent further points.</p>
+
+<p>No-score Cricket removes the points race. Both players focus on the seven targets, and the first to collect three marks on each wins. This makes it a useful introduction for beginners who want to practise the Cricket numbers.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Cricket darts FAQs</h2>
+
+<details>
+<summary>Is a treble enough to close a number in Cricket?</summary>
+<p>Yes. A treble provides three marks and closes an untouched number in one dart.</p>
+</details>
+
+<details>
+<summary>How do you close the bull in Cricket darts?</summary>
+<p>The outer bull counts as one mark and the inner bull as two. An inner bull and an outer bull give the three marks needed to close it.</p>
+</details>
+
+<details>
+<summary>Can you close all numbers and still lose?</summary>
+<p>Yes. In standard Cricket, if you are behind on points after closing all targets, you need to score enough to catch the opponent before you can win.</p>
+</details>
+
+<details>
+<summary>What happens if both players close the same number?</summary>
+<p>It cannot earn further points for either player. Focus on the targets that are still available.</p>
+</details>
+
+<details>
+<summary>What is the difference between American Cricket and English Cricket?</summary>
+<p>This page implements the American game of closing 15–20 and the bull. Traditional English Cricket is a separate batting and bowling game with different rules.</p>
+</details>
+
+<details>
+<summary>Can I use the game with a real dartboard?</summary>
+<p>Yes. Record darts using the on-screen board or the manual entry buttons. It is a scorekeeper rather than a camera-based dart detector.</p>
+</details>
+
+</section>
+
+<section class="guide">
+
+<h2>Try more darts games</h2>
+
+<div class="links">
+
+<a class="link" href="/games/killer-darts.html">
+Killer darts
+<span>Play a group elimination game.</span>
+</a>
+
+<a class="link" href="/games/around-the-clock-darts.html">
+Around the Clock
+<span>Race through the numbered targets.</span>
+</a>
+
+<a class="link" href="/games/darts-games-for-two-players.html">
+Two-player darts games
+<span>Choose your next head-to-head challenge.</span>
+</a>
+
+<a class="link" href="/games/darts-games-other-than-501.html">
+Games other than 501
+<span>Discover different darts games and rules.</span>
+</a>
+
+<a class="link" href="/games/bobs-27.html">
+Bob's 27
+<span>Practise doubles from 1 to 20.</span>
+</a>
+
+<a class="link" href="/games/2player.html">
+Classic 501
+<span>Play traditional double-out darts.</span>
+</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="/">Darts Academy</a> · Free darts games and training tools
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const TARGETS=[20,19,18,17,16,15,25];
+
+const COLOURS=["#2584ee","#ffd400"];
+
+const copy=o=>JSON.parse(JSON.stringify(o));
+
+const esc=v=>String(v).replace(
+/[&<>"']/g,
+c=>({
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+})[c]
+);
+
+function shot(n,m){
+
+return {
+number:n,
+marks:m,
+label:["","S","D","T"][m]+n
+};
+}
+
+const OB={
+number:25,
+marks:1,
+label:"25"
+};
+
+const BULL={
+number:25,
+marks:2,
+label:"BULL"
+};
+
+const MISS={
+number:0,
+marks:0,
+label:"MISS"
+};
+
+/* GAME STATE */
+
+function fresh(
+
+names=["Player 1","Player 2"],
+
+mode="standard",
+
+legs=[0,0],
+
+starter=0
+
+){
+
+return {
+
+names:[...names],
+
+mode,
+
+legs:[...legs],
+
+starter,
+
+active:starter,
+
+players:[0,1].map(()=>({
+
+marks:Array(7).fill(0),
+
+points:0,
+
+darts:0,
+
+effective:0
+
+})),
+
+turnDarts:0,
+
+shots:[],
+
+markers:[],
+
+winner:null,
+
+message:"Hit any Cricket number: 15–20 or bull."
+
+};
+}
+
+function closed(p){
+
+return p.marks.filter(x=>x===3).length;
+}
+
+/* MAIN CRICKET SCORING ENGINE */
+
+function applyDart(prev,a,mark=null){
+
+if(prev.winner!==null)return prev;
+
+const s=copy(prev);
+
+const p=s.players[s.active];
+
+const q=s.players[1-s.active];
+
+const idx=TARGETS.indexOf(a.number);
+
+if(s.turnDarts===0){
+
+s.shots=[];
+
+s.markers=[];
+}
+
+p.darts++;
+
+s.turnDarts++;
+
+s.shots.push(a.label);
+
+if(mark){
+
+s.markers.push({
+
+...mark,
+
+player:s.active
+
+});
+
+}
+
+let msg=a.label+": no score.";
+
+if(idx!==-1){
+
+/* MARKS TO CLOSE TARGET */
+
+const needed=3-p.marks[idx];
+
+const used=Math.min(needed,a.marks);
+
+const extra=a.marks-used;
+
+/* SURPLUS MARKS AND POINTS */
+
+const points=
+
+s.mode==="standard"&&q.marks[idx]<3?
+
+extra*a.number:
+
+0;
+
+p.marks[idx]+=used;
+
+p.points+=points;
+
+p.effective+=used+(points?extra:0);
+
+msg=
+
+a.label+": "+
+
+(used?
+
+used+" mark"+(used===1?"":"s"):
+
+"no new marks")+
+
+(points?", +"+points+" points":"")+
+
+".";
+
+if(needed>0&&p.marks[idx]===3){
+
+msg+=" "+
+
+(a.number===25?"Bull":a.number)+
+
+" closed.";
+}
+}
+
+/* WIN CONDITION */
+
+if(
+
+closed(p)===7&&
+
+(s.mode==="noscore"||p.points>=q.points)
+
+){
+
+s.winner=s.active;
+
+s.legs[s.active]++;
+
+s.message=
+
+msg+" "+s.names[s.active]+" wins the leg!";
+
+return s;
+}
+
+/* AUTO TURN CHANGE */
+
+if(s.turnDarts===3){
+
+s.active=1-s.active;
+
+s.turnDarts=0;
+
+msg+=" "+s.names[s.active]+" to throw.";
+
+}
+
+s.message=msg;
+
+return s;
+}
+
+/* DARTBOARD SEGMENT DETECTION */
+
+function classify(x,y){
+
+const dx=x-300;
+
+const dy=y-300;
+
+const r=Math.hypot(dx,dy);
+
+if(r<=9.34)return BULL;
+
+if(r<=23.38)return OB;
+
+if(r>250)return MISS;
+
+const a=
+
+(Math.atan2(dx,-dy)*180/Math.PI+360)%360;
+
+const n=
+
+ORDER[Math.floor((a+9)/18)%20];
+
+return shot(
+
+n,
+
+r>=230?2:
+
+r>=135&&r<=157.35?3:
+
+1
+
+);
+}
+
+let s=fresh();
+
+let undos=[];
+
+let mult=1;
+
+let zoomed=false;
+
+/* DRAW STANDARD DARTBOARD */
+
+const svg=$("board");
+
+const NS="http://www.w3.org/2000/svg";
+
+const shapes=[];
+
+const labels=new Map();
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+Object.entries(attrs).forEach(([k,v])=>{
+
+e.setAttribute(k,v);
+
+});
+
+parent.append(e);
+
+return e;
+}
+
+function xy(r,a){
+
+const t=a*Math.PI/180;
+
+return [
+
+300+r*Math.sin(t),
+
+300-r*Math.cos(t)
+
+];
+}
+
+function wedge(r1,r2,a,b){
+
+const p=xy(r2,a);
+
+const q=xy(r2,b);
+
+const u=xy(r1,b);
+
+const v=xy(r1,a);
+
+return "M"+p.join(",")+
+
+"A"+r2+","+r2+" 0 0 1 "+q.join(",")+
+
+"L"+u.join(",")+
+
+"A"+r1+","+r1+" 0 0 0 "+v.join(",")+
+
+"Z";
+}
+
+function buildBoard(){
+
+const g=$("segments");
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18-9;
+
+const b=i*18+9;
+
+const single=i%2?
+
+"#e9e7dd":
+
+"#171717";
+
+const ring=i%2?
+
+"#218b50":
+
+"#c72c32";
+
+[
+
+[23.38,135,single],
+
+[135,157.35,ring],
+
+[157.35,230,single],
+
+[230,250,ring]
+
+].forEach(([l,r,fill])=>{
+
+const el=node("path",{
+
+d:wedge(l,r,a,b),
+
+fill,
+
+stroke:"#a7a39a",
+
+"stroke-width":1.4
+
+},g);
+
+shapes.push({
+
+el,
+
+number:n,
+
+fill
+
+});
+
+});
+
+const p=xy(270,i*18);
+
+const t=node("text",{
+
+x:p[0],
+
+y:p[1],
+
+fill:"#f4f7fa",
+
+"font-size":24,
+
+"font-weight":750,
+
+"text-anchor":"middle",
+
+"dominant-baseline":"central"
+
+},$("numbers"));
+
+t.textContent=n;
+
+labels.set(n,t);
+
+});
+
+[
+
+[23.38,"#218b50"],
+
+[9.34,"#c72c32"]
+
+].forEach(([r,fill])=>{
+
+const el=node("circle",{
+
+cx:300,
+
+cy:300,
+
+r,
+
+fill,
+
+stroke:"#a7a39a",
+
+"stroke-width":1.3
+
+},g);
+
+shapes.push({
+
+el,
+
+number:25,
+
+fill
+
+});
+
+});
+}
+
+/* TWO-TAP TOUCH MAGNIFICATION */
+
+function resetZoom(){
+
+zoomed=false;
+
+svg.setAttribute(
+
+"viewBox",
+
+"0 0 600 600"
+
+);
+
+$("unzoom").hidden=true;
+
+$("boardhelp").textContent=
+
+"Tap to magnify, then tap to score. Mouse: single click.";
+}
+
+function zoom(x,y){
+
+const size=175;
+
+const l=Math.max(
+
+0,
+
+Math.min(600-size,x-size/2)
+
+);
+
+const t=Math.max(
+
+0,
+
+Math.min(600-size,y-size/2)
+
+);
+
+svg.setAttribute(
+
+"viewBox",
+
+[l,t,size,size].join(" ")
+
+);
+
+zoomed=true;
+
+$("unzoom").hidden=false;
+
+$("boardhelp").textContent=
+
+"Tap the exact dart landing position.";
+}
+
+/* AVAILABLE TARGETS */
+
+function availability(n){
+
+const i=TARGETS.indexOf(n);
+
+if(i<0||s.winner!==null)return "none";
+
+const p=s.players[s.active];
+
+const q=s.players[1-s.active];
+
+if(p.marks[i]<3)return "close";
+
+if(
+
+s.mode==="standard"&&
+
+q.marks[i]<3
+
+)return "score";
+
+return "none";
+}
+
+function drawBoard(){
+
+shapes.forEach(q=>{
+
+const a=availability(q.number);
+
+q.el.setAttribute(
+
+"opacity",
+
+a==="none"?".38":"1"
+
+);
+
+q.el.setAttribute(
+
+"stroke",
+
+a==="close"?
+
+"#d9ff74":
+
+a==="score"?
+
+COLOURS[s.active]:
+
+"#a7a39a"
+
+);
+
+q.el.setAttribute(
+
+"stroke-width",
+
+a==="none"?"1.2":"2.1"
+
+);
+
+});
+
+labels.forEach((e,n)=>{
+
+const a=availability(n);
+
+e.setAttribute(
+
+"fill",
+
+a==="close"?
+
+"#d9ff74":
+
+a==="score"?
+
+COLOURS[s.active]:
+
+"#a4b1bf"
+
+);
+
+});
+
+$("marks").replaceChildren();
+
+s.markers.forEach(m=>{
+
+node("circle",{
+
+cx:m.x,
+
+cy:m.y,
+
+r:6,
+
+fill:COLOURS[m.player],
+
+stroke:"#fff",
+
+"stroke-width":1.5
+
+},$("marks"));
+
+});
+}
+
+/* TRADITIONAL CRICKET MARKS */
+
+function symbol(n){
+
+return '<span class="mark '+
+
+(n===3?"complete":"")+
+
+'" aria-label="'+n+' of 3 marks">'+
+
+["–","/","×","×"][n]+
+
+"</span>";
+}
+
+function mpr(p){
+
+return p.darts?
+
+(3*p.effective/p.darts).toFixed(2):
+
+"—";
+}
+
+/* UPDATE SCOREBOARD */
+
+function render(){
+
+const finished=s.winner!==null;
+
+const started=
+
+s.players.some(p=>p.darts>0)||
+
+s.legs.some(n=>n>0);
+
+$("scores").innerHTML=s.players.map((p,i)=>
+
+'<div class="player '+
+
+(s.winner===i?
+
+"winner":
+
+!finished&&s.active===i?
+
+"active":"")+
+
+'" style="--c:'+COLOURS[i]+'">'+
+
+'<div class="pname">'+
+
+esc(s.names[i])+
+
+'</div>'+
+
+'<div class="points">'+
+
+(s.mode==="standard"?
+
+p.points:
+
+closed(p)+" / 7")+
+
+'</div>'+
+
+'<div class="pointlabel">'+
+
+(s.mode==="standard"?
+
+"Points":
+
+"Targets closed")+
+
+'</div>'+
+
+'<div class="meta"><span>Legs <b>'+
+
+s.legs[i]+
+
+'</b></span><span>Closed <b>'+
+
+closed(p)+
+
+'/7</b></span><span>Eff. MPR <b>'+
+
+mpr(p)+
+
+'</b></span></div></div>'
+
+).join("");
+
+$("head0").textContent=s.names[0];
+
+$("head1").textContent=s.names[1];
+
+$("card").innerHTML=TARGETS.map((n,i)=>{
+
+const a=s.players[0].marks[i];
+
+const b=s.players[1].marks[i];
+
+const dead=a===3&&b===3;
+
+return '<tr class="'+
+
+(dead?"closedboth":"")+
+
+'"><td class="'+
+
+(s.mode==="standard"&&a===3&&b<3?
+
+"scoring":"")+
+
+'">'+symbol(a)+
+
+'</td><td class="targetcell">'+
+
+(n===25?"BULL":n)+
+
+'</td><td class="'+
+
+(s.mode==="standard"&&b===3&&a<3?
+
+"scoring":"")+
+
+'">'+symbol(b)+
+
+'</td></tr>';
+
+}).join("");
+
+$("turnname").textContent=finished?
+
+s.names[s.winner]+" wins the leg!":
+
+s.names[s.active]+" to throw";
+
+$("remaining").textContent=finished?
+
+"Leg complete":
+
+(3-s.turnDarts)+" darts left";
+
+$("status").textContent=s.message;
+
+const shown=finished||s.turnDarts?
+
+s.shots:
+
+[];
+
+for(let i=0;i<3;i++){
+
+const e=$("d"+i);
+
+e.className="dart"+
+
+(i<shown.length?
+
+" used":
+
+!finished&&i===shown.length?
+
+" next":"");
+
+e.textContent=shown[i]??"Dart "+(i+1);
+}
+
+$("next").hidden=!finished;
+
+$("undo").disabled=!undos.length;
+
+$("miss").disabled=finished;
+
+["name0","name1","mode"].forEach(id=>{
+
+$(id).disabled=started;
+
+});
+
+$("settings").classList.toggle("started",started);
+
+document.querySelectorAll(
+
+"[data-m],[data-number],#ob,#bull"
+
+).forEach(b=>{
+
+b.disabled=finished;
+
+});
+
+document.querySelectorAll("[data-m]").forEach(b=>{
+
+b.setAttribute(
+
+"aria-pressed",
+
+String(Number(b.dataset.m)===mult)
+
+);
+
+});
+
+drawBoard();
+}
+
+/* REGISTER DART */
+
+function record(a,mark=null){
+
+if(s.winner!==null)return;
+
+undos.push({
+
+state:copy(s),
+
+mult
+
+});
+
+s=applyDart(s,a,mark);
+
+mult=1;
+
+resetZoom();
+
+render();
+}
+
+$("miss").onclick=()=>record(MISS);
+
+$("ob").onclick=()=>record(OB);
+
+$("bull").onclick=()=>record(BULL);
+
+/* QUICK MANUAL ENTRY */
+
+document.querySelectorAll("[data-number]").forEach(b=>{
+
+b.onclick=()=>record(
+
+shot(Number(b.dataset.number),mult)
+
+);
+
+});
+
+document.querySelectorAll("[data-m]").forEach(b=>{
+
+b.onclick=()=>{
+
+mult=Number(b.dataset.m);
+
+render();
+
+};
+
+});
+
+/* UNDO */
+
+$("undo").onclick=()=>{
+
+if(undos.length){
+
+const p=undos.pop();
+
+s=p.state;
+
+mult=p.mult;
+
+resetZoom();
+
+render();
+}
+};
+
+/* PLAYER NAMES */
+
+function inputNames(){
+
+return ["name0","name1"].map((id,i)=>
+
+$(id).value.trim().slice(0,20)||
+
+"Player "+(i+1)
+
+);
+}
+
+["name0","name1"].forEach(id=>{
+
+$(id).addEventListener("input",()=>{
+
+s.names=inputNames();
+
+render();
+
+});
+
+});
+
+$("mode").onchange=()=>{
+
+if(
+
+!s.players.some(p=>p.darts)&&
+
+!s.legs.some(n=>n)
+
+){
+
+s=fresh(inputNames(),$("mode").value);
+
+undos=[];
+
+render();
+}
+};
+
+/* NEXT LEG */
+
+$("next").onclick=()=>{
+
+if(s.winner!==null){
+
+s=fresh(
+
+s.names,
+
+s.mode,
+
+s.legs,
+
+1-s.starter
+
+);
+
+undos=[];
+
+mult=1;
+
+resetZoom();
+
+render();
+}
+};
+
+/* NEW MATCH */
+
+$("new").onclick=()=>{
+
+s=fresh(inputNames(),$("mode").value);
+
+undos=[];
+
+mult=1;
+
+resetZoom();
+
+render();
+};
+
+$("unzoom").onclick=resetZoom;
+
+/* TOUCH AND MOUSE SCORING */
+
+svg.addEventListener("pointerup",e=>{
+
+if(s.winner!==null||e.button!==0)return;
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return;
+
+const pt=svg.createSVGPoint();
+
+pt.x=e.clientX;
+
+pt.y=e.clientY;
+
+const p=pt.matrixTransform(
+
+matrix.inverse()
+
+);
+
+if(
+
+(e.pointerType==="touch"||
+
+e.pointerType==="pen")&&
+
+!zoomed
+
+){
+
+zoom(p.x,p.y);
+
+return;
+}
+
+record(
+
+classify(p.x,p.y),
+
+{x:p.x,y:p.y}
+
+);
+
+});
+
+/* FULL SCREEN WITH IPHONE FALLBACK */
+
+const game=$("game");
+
+const full=$("full");
+
+function setFit(on){
+
+document.body.classList.toggle(
+
+"fit-screen",
+
+on
+
+);
+
+full.textContent=on?
+
+"✕ Exit full screen":
+
+"⛶ Full screen";
+
+full.setAttribute(
+
+"aria-pressed",
+
+String(on)
+
+);
+}
+
+full.onclick=async()=>{
+
+if(document.body.classList.contains("fit-screen")){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+
+try{
+
+await document.exitFullscreen();
+
+}catch(e){}
+}
+
+setFit(false);
+
+return;
+}
+
+setFit(true);
+
+if(game.requestFullscreen){
+
+try{
+
+await game.requestFullscreen();
+
+}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+
+if(!document.fullscreenElement){
+
+setFit(false);
+}
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+
+if(zoomed){
+
+resetZoom();
+
+}else if(!document.fullscreenElement){
+
+setFit(false);
+}
+}
+});
+
+/* INITIALISE */
+
+buildBoard();
+
+render();
+
+</script>
+</body>
+</html>
+
