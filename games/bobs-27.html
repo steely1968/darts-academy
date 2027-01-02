@@ -1,0 +1,1514 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>Bob's 27 Darts Practice Game | Free Doubles Trainer | Darts Academy</title>
+<meta name="description" content="Play Bob's 27 darts online with a free interactive dartboard and automatic doubles scoring. Practise D1 to D20 and bull, track your accuracy and improve your finishing.">
+<link rel="canonical" href="https://darts-academy.com/games/bobs-27.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Bob's 27 Darts – Free Doubles Practice">
+<meta property="og:description" content="Train every double with an interactive dartboard, rapid scoring and a complete round-by-round record.">
+<meta property="og:url" content="https://darts-academy.com/games/bobs-27.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Play Bob's 27 Darts">
+<meta name="twitter:description" content="The classic doubles training challenge with a free interactive scorekeeper.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/bobs-27.html#page","url":"https://darts-academy.com/games/bobs-27.html","name":"Bob's 27 Darts Practice Game","description":"Interactive Bob's 27 doubles training scorekeeper and rules guide.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/bobs-27.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/bobs-27.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/bobs-27.html#app","name":"Bob's 27 Doubles Trainer","url":"https://darts-academy.com/games/bobs-27.html","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/bobs-27.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"Bob's 27 Darts","item":"https://darts-academy.com/games/bobs-27.html"}]}
+]}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent);text-underline-offset:4px}
+
+button,select{
+font:inherit;
+touch-action:manipulation;
+min-height:44px;
+padding:8px 12px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+color:var(--text);
+font-weight:700
+}
+
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled,select:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+header{
+background:var(--panel);
+border-bottom:1px solid var(--line)
+}
+
+.top{
+max-width:1150px;
+margin:auto;
+padding:12px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+font-size:15px;
+font-weight:850;
+letter-spacing:.6px;
+color:var(--text);
+text-decoration:none
+}
+
+.brand img{width:38px;height:38px;object-fit:contain}
+.home{font-size:13px}
+
+main{max-width:1150px;margin:auto;padding:24px 18px 48px}
+.crumb{font-size:13px;color:var(--muted)}
+
+h1,h2,h3,p{margin:0 0 12px}
+
+h1{
+font-size:clamp(29px,5vw,48px);
+line-height:1.1;
+letter-spacing:-1.4px;
+margin:20px 0 12px
+}
+
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:17px}
+
+.intro{
+color:var(--muted);
+max-width:800px;
+margin-bottom:20px
+}
+
+.game{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden
+}
+
+.gamehead{
+padding:12px 16px;
+border-bottom:1px solid var(--line);
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px
+}
+
+.gamehead h2{font-size:19px;margin:0}
+
+.layout{
+padding:14px;
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);
+grid-template-areas:
+"score board"
+"inputs board"
+"history board";
+gap:12px;
+align-items:start
+}
+
+.scorepanel{
+grid-area:score;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:14px
+}
+
+.scorehead{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:12px;
+align-items:center
+}
+
+.eyebrow{
+font-size:12px;
+color:var(--muted);
+font-weight:700
+}
+
+.score{
+font-size:clamp(44px,7vw,72px);
+font-weight:850;
+letter-spacing:-2px;
+line-height:1.1;
+color:var(--accent);
+font-variant-numeric:tabular-nums
+}
+
+.target{
+font-size:clamp(30px,5vw,52px);
+font-weight:850;
+color:var(--green);
+line-height:1.1
+}
+
+.targetbox{text-align:right}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+margin-top:12px
+}
+
+.metric{
+padding:8px;
+border:1px solid var(--line);
+background:var(--panel);
+border-radius:7px
+}
+
+.metric span{
+display:block;
+color:var(--muted);
+font-size:11px
+}
+
+.metric strong{
+font-size:17px;
+font-variant-numeric:tabular-nums
+}
+
+.progress{
+height:6px;
+background:var(--line);
+border-radius:6px;
+overflow:hidden;
+margin:12px 0 8px
+}
+
+.progress span{
+height:100%;
+display:block;
+background:var(--accent);
+width:0
+}
+
+.status{
+font-size:13px;
+color:var(--muted);
+margin:0;
+min-height:20px
+}
+
+.inputpanel{grid-area:inputs;min-width:0}
+
+.mode{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin:0 0 10px
+}
+
+.mode label{
+font-size:13px;
+color:var(--muted);
+font-weight:700
+}
+
+.mode select{font-size:13px}
+
+.dartslots{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:7px;
+margin-bottom:8px
+}
+
+.dart{
+border:1px solid var(--line);
+background:var(--card);
+border-radius:8px;
+min-height:40px;
+display:grid;
+place-content:center;
+text-align:center;
+font-weight:800;
+font-size:13px
+}
+
+.dart.next{border-color:var(--accent)}
+
+.dart.hit{
+background:#244236;
+color:var(--green);
+border-color:#488b68
+}
+
+.dart.miss{
+background:#422932;
+color:#ffb5b5;
+border-color:#81525a
+}
+
+.hitmiss{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
+}
+
+.hitbtn{
+background:var(--accent);
+border-color:var(--accent);
+color:#182212
+}
+
+.missbtn{border-color:#6e464f}
+
+.quicklabel{
+font-size:12px;
+color:var(--muted);
+margin:10px 0 5px
+}
+
+.quick{
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:6px
+}
+
+.quick button{padding:7px 3px;font-size:13px}
+
+.actions{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:8px
+}
+
+.boardpanel{
+grid-area:board;
+min-width:0;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+overflow:hidden;
+padding:8px;
+display:grid;
+justify-items:center;
+align-content:start
+}
+
+.boardpanel svg{
+display:block;
+width:100%;
+max-width:620px;
+height:auto;
+aspect-ratio:1;
+touch-action:manipulation;
+user-select:none;
+-webkit-user-select:none;
+cursor:crosshair
+}
+
+.boardhelp{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:8px;
+flex-wrap:wrap;
+width:100%;
+padding:4px 6px;
+font-size:12px;
+color:var(--muted);
+text-align:center
+}
+
+.boardhelp button{min-height:36px;font-size:12px}
+
+.history{grid-area:history;min-width:0}
+.history h3{margin:0 0 5px}
+
+.histwrap{
+max-height:180px;
+overflow:auto;
+border:1px solid var(--line);
+border-radius:8px
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+text-align:left;
+font-variant-numeric:tabular-nums
+}
+
+th,td{
+padding:7px 9px;
+border-bottom:1px solid var(--line)
+}
+
+th{
+background:var(--card);
+color:var(--muted);
+font-size:12px
+}
+
+.histwrap th{position:sticky;top:0}
+.histwrap td{font-size:13px}
+.positive{color:var(--green)}
+.negative{color:#ffb5b5}
+
+.guide{margin-top:36px;max-width:850px}
+.guide ol{padding-left:24px}
+.guide li{margin:8px 0}
+
+.callout{
+background:var(--panel);
+padding:14px;
+border-left:4px solid var(--accent);
+margin:14px 0
+}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.link{
+display:block;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:14px;
+text-decoration:none;
+font-weight:750
+}
+
+.link span{
+display:block;
+color:var(--muted);
+font-size:13px;
+font-weight:400
+}
+
+details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+margin:8px 0;
+padding:12px 15px
+}
+
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+
+footer{
+border-top:1px solid var(--line);
+padding:22px;
+text-align:center;
+color:var(--muted);
+font-size:13px
+}
+
+/* FULL SCREEN */
+
+body.fit-screen{overflow:hidden}
+
+body.fit-screen .game{
+position:fixed;
+inset:0;
+z-index:1000;
+border-radius:0;
+border:0;
+overflow:auto;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+.game:fullscreen{
+width:100%;
+height:100%;
+background:var(--panel)
+}
+
+body.fit-screen .layout{
+max-width:1300px;
+margin:auto;
+grid-template-rows:auto 1fr
+}
+
+body.fit-screen .history{display:none}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 120px))
+}
+
+/* MOBILE */
+
+@media(max-width:720px){
+
+main{padding:18px 12px 36px}
+.top{padding:10px 12px}
+.brand img{width:32px;height:32px}
+.gamehead{padding:10px}
+.gamehead h2{font-size:17px}
+.gamehead button{font-size:12px}
+
+.layout{
+grid-template-columns:1fr;
+grid-template-areas:"score" "board" "inputs" "history";
+gap:10px;
+padding:10px
+}
+
+.scorepanel{padding:10px}
+.score{font-size:48px}
+.target{font-size:34px}
+.boardpanel{padding:3px}
+.links{grid-template-columns:1fr}
+
+body.fit-screen .layout{grid-template-rows:auto auto auto}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,max(190px,calc(100dvh - 410px)))
+}
+
+body.fit-screen .scorepanel{padding:7px}
+body.fit-screen .metrics{margin-top:5px}
+body.fit-screen .metric{padding:4px 6px}
+body.fit-screen .score{font-size:37px}
+body.fit-screen .target{font-size:29px}
+body.fit-screen .progress{margin:5px 0}
+body.fit-screen .layout{gap:6px;padding:6px}
+body.fit-screen .mode{margin-bottom:5px}
+body.fit-screen .quicklabel{margin:5px 0 3px}
+}
+
+/* LANDSCAPE */
+
+@media(max-height:600px) and (min-width:600px){
+
+body.fit-screen .layout{
+grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+grid-template-areas:"score board" "inputs board";
+padding:6px;
+gap:6px
+}
+
+body.fit-screen .gamehead{padding:4px 10px}
+body.fit-screen .scorepanel{padding:6px}
+body.fit-screen .score{font-size:34px}
+body.fit-screen .target{font-size:28px}
+body.fit-screen .metrics{margin-top:4px}
+body.fit-screen .metric{padding:3px 6px}
+body.fit-screen .progress{margin:4px 0}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 100px))
+}
+
+body.fit-screen .mode{margin-bottom:4px}
+body.fit-screen .quicklabel{margin:4px 0 2px}
+body.fit-screen .dart{min-height:30px}
+
+body.fit-screen .inputpanel button,
+body.fit-screen .inputpanel select{
+min-height:35px;
+padding:4px 6px
+}
+
+body.fit-screen .actions{margin-top:5px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" width="38" height="38" alt="" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+<a class="home" href="/">Home</a>
+</div>
+</header>
+
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / Bob's 27
+</nav>
+
+<h1>Bob's 27 Darts Practice Game</h1>
+
+<p class="intro">Practise every double with this free Bob's 27 scorekeeper. Start on 27 points, work from double 1 to double 20 and finish on the bullseye. Record your real darts on the interactive board or use the fast hit and miss buttons.</p>
+
+<section class="game" id="game" aria-labelledby="game-title">
+
+<div class="gamehead">
+<h2 id="game-title">Bob's 27 · Doubles trainer</h2>
+<button id="full" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="layout">
+
+<div class="scorepanel" aria-live="polite">
+
+<div class="scorehead">
+
+<div>
+<div class="eyebrow">Score</div>
+<div class="score" id="score">27</div>
+</div>
+
+<div class="targetbox">
+<div class="eyebrow" id="round">Round 1 of 21</div>
+<div class="target" id="target">D1</div>
+<div class="eyebrow" id="value">+2 per hit</div>
+</div>
+
+</div>
+
+<div class="metrics">
+
+<div class="metric">
+<span>Hits / darts</span>
+<strong id="hits">0 / 0</strong>
+</div>
+
+<div class="metric">
+<span>Doubles %</span>
+<strong id="accuracy">—</strong>
+</div>
+
+<div class="metric">
+<span>Session best*</span>
+<strong id="best">—</strong>
+</div>
+
+</div>
+
+<div class="progress" role="progressbar" aria-label="Rounds completed" aria-valuemin="0" aria-valuemax="21" aria-valuenow="0" id="progress">
+<span id="progressbar"></span>
+</div>
+
+<p class="status" id="status">Aim for double 1. Record all three darts.</p>
+
+</div>
+
+<div class="boardpanel">
+
+<svg id="board" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Interactive dartboard. Highlighted area is the current target. Use hit and miss buttons as an alternative.">
+
+<circle cx="300" cy="300" r="289" fill="#080a0b" stroke="#343e49" stroke-width="2"/>
+
+<g id="segments"></g>
+<g id="numbers" pointer-events="none"></g>
+<g id="marks" pointer-events="none"></g>
+
+</svg>
+
+<div class="boardhelp">
+<span id="boardhelp">Tap to magnify, then tap to record. Mouse: single click.</span>
+<button id="unzoom" type="button" hidden>Cancel zoom</button>
+</div>
+
+</div>
+
+<div class="inputpanel">
+
+<div class="mode">
+
+<label for="mode">Game mode</label>
+
+<select id="mode">
+<option value="classic">Classic · elimination</option>
+<option value="practice">Practice · all 21 rounds</option>
+</select>
+
+</div>
+
+<div class="dartslots">
+<div class="dart" id="dart0">Dart 1</div>
+<div class="dart" id="dart1">Dart 2</div>
+<div class="dart" id="dart2">Dart 3</div>
+</div>
+
+<div class="hitmiss">
+<button class="hitbtn" id="hit" type="button">✓ Hit D1</button>
+<button class="missbtn" id="miss" type="button">✕ Miss</button>
+</div>
+
+<p class="quicklabel">Or enter the number of hits from all three darts:</p>
+
+<div class="quick" id="quick">
+<button type="button" data-hits="0">0 hits</button>
+<button type="button" data-hits="1">1 hit</button>
+<button type="button" data-hits="2">2 hits</button>
+<button type="button" data-hits="3">3 hits</button>
+</div>
+
+<div class="actions">
+<button id="undo" type="button">↶ Undo dart</button>
+<button id="new" type="button">New game</button>
+</div>
+
+</div>
+
+<div class="history">
+
+<h3>Round history</h3>
+
+<div class="histwrap">
+<table>
+
+<thead>
+<tr>
+<th scope="col">Target</th>
+<th scope="col">Hits</th>
+<th scope="col">Change</th>
+<th scope="col">Score</th>
+</tr>
+</thead>
+
+<tbody id="history">
+<tr><td colspan="4">No completed rounds yet.</td></tr>
+</tbody>
+
+</table>
+</div>
+
+<p class="eyebrow">*Best completed run in this session, for the selected mode.</p>
+
+</div>
+
+</div>
+</section>
+
+<noscript>
+<p>Enable JavaScript to use the interactive scorekeeper. The complete game rules are below.</p>
+</noscript>
+
+<section class="guide">
+
+<h2>How to play Bob's 27 darts</h2>
+
+<p>Bob's 27 is a traditional doubles exercise associated with professional darts player Bob Anderson. It makes you practise the entire double ring instead of repeatedly aiming at your favourite finishing numbers.</p>
+
+<ol>
+
+<li>Begin with 27 points.</li>
+
+<li>Throw three darts at double 1, followed by three at double 2, continuing in numerical order.</li>
+
+<li>Each dart that lands on the specified target adds its points. Other segments do not score.</li>
+
+<li>If you miss the target with all three darts, deduct its value once.</li>
+
+<li>In classic mode, reaching zero or a negative score ends your run. Complete double 20 and then the inner bull to finish the challenge.</li>
+
+</ol>
+
+<div class="callout">
+<strong>Example:</strong> At double 6, one hit adds 12 points, two hits add 24 and three add 36. Three misses deduct 12.
+</div>
+
+</section>
+
+<section class="guide">
+
+<h2>Bob's 27 scoring examples</h2>
+
+<div class="histwrap" style="max-height:none">
+
+<table>
+
+<thead>
+<tr>
+<th scope="col">Target</th>
+<th scope="col">0 hits</th>
+<th scope="col">1 hit</th>
+<th scope="col">2 hits</th>
+<th scope="col">3 hits</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>D1</td><td class="negative">−2</td><td>+2</td><td>+4</td><td>+6</td></tr>
+<tr><td>D8</td><td class="negative">−16</td><td>+16</td><td>+32</td><td>+48</td></tr>
+<tr><td>D16</td><td class="negative">−32</td><td>+32</td><td>+64</td><td>+96</td></tr>
+<tr><td>D20</td><td class="negative">−40</td><td>+40</td><td>+80</td><td>+120</td></tr>
+<tr><td>Inner bull</td><td class="negative">−50</td><td>+50</td><td>+100</td><td>+150</td></tr>
+</tbody>
+
+</table>
+</div>
+
+<p>A perfect run requires 63 hits from 63 darts and produces 1,437 points, including the initial 27.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Use Bob's 27 to improve your doubles</h2>
+
+<p>Begin in full-practice mode if elimination prevents you from reaching the later doubles. Check your hit percentage and round history after each run to identify the targets that need more attention. When you can finish the sequence consistently, switch to classic mode to add pressure.</p>
+
+<p>Throw with the same routine you use in a match. Compare repeated sessions rather than judging your ability from a single result.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Bob's 27 FAQs</h2>
+
+<details>
+<summary>What happens if I hit a different double?</summary>
+<p>It counts as a miss. Only the highlighted target for the current round contributes to the score.</p>
+</details>
+
+<details>
+<summary>Does the outer bull count in the final round?</summary>
+<p>No. Aim for the inner bull worth 50. The outer bull is not a hit for the final round.</p>
+</details>
+
+<details>
+<summary>How many darts are in a complete Bob's 27 game?</summary>
+<p>There are 21 rounds of three darts, for a total of 63, provided you complete the full sequence.</p>
+</details>
+
+<details>
+<summary>Can beginners play Bob's 27?</summary>
+<p>Yes. Select full-practice mode to keep going below zero and practise every target without early elimination.</p>
+</details>
+
+<details>
+<summary>Can I use this with a real dartboard?</summary>
+<p>Yes. Throw your darts at your own board and enter each result using the graphic or hit and miss controls. The page scores your entries; it does not detect real darts automatically.</p>
+</details>
+
+</section>
+
+<section class="guide">
+
+<h2>More darts practice and games</h2>
+
+<div class="links">
+
+<a class="link" href="/games/darts-practice-games.html">
+Darts practice games
+<span>Build a structured training routine.</span>
+</a>
+
+<a class="link" href="/games/darts-checkout-calculator.html">
+Checkout calculator
+<span>Find finishing combinations.</span>
+</a>
+
+<a class="link" href="/games/how-to-improve-at-darts.html">
+How to improve at darts
+<span>Work on your technique and consistency.</span>
+</a>
+
+<a class="link" href="/games/2player.html">
+Play 501 darts
+<span>Put your doubles practice into match play.</span>
+</a>
+
+<a class="link" href="/games/darts-average-calculator.html">
+Darts average calculator
+<span>Measure your overall scoring.</span>
+</a>
+
+<a class="link" href="/games/darts-games-other-than-501.html">
+Games other than 501
+<span>Try different darts challenges.</span>
+</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="/">Darts Academy</a> · Free darts games and practice tools
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const VALUES=Array.from(
+{length:20},
+(_,i)=>(i+1)*2
+).concat(50);
+
+const name=i=>i===20?"BULL":"D"+(i+1);
+
+const copy=o=>JSON.parse(JSON.stringify(o));
+
+/* GAME ENGINE */
+
+function fresh(mode="classic"){
+return {
+mode,
+score:27,
+round:0,
+shots:[],
+marks:[],
+history:[],
+darts:0,
+hits:0,
+status:"playing",
+message:"Aim for double 1. Record all three darts."
+};
+}
+
+function applyDart(prev,hit,mark=null){
+
+if(prev.status!=="playing")return prev;
+
+const s=copy(prev);
+const v=VALUES[s.round];
+
+if(!s.shots.length)s.marks=[];
+
+s.shots.push(!!hit);
+s.darts++;
+
+if(hit)s.hits++;
+
+if(mark){
+s.marks.push({...mark,hit:!!hit});
+}
+
+const n=s.shots.filter(Boolean).length;
+
+if(s.shots.length<3){
+
+s.message=
+(hit?"Hit! ":"Miss. ")+
+(n?"Visit provisionally +"+n*v:"No hits yet")+
+" · "+(3-s.shots.length)+" dart(s) left.";
+
+return s;
+}
+
+const delta=n?n*v:-v;
+
+s.score+=delta;
+
+s.history.push({
+round:s.round,
+hits:n,
+delta,
+score:s.score
+});
+
+s.shots=[];
+
+const result=name(s.round)+": "+
+(delta>0?"+":"")+
+delta+" points.";
+
+if(s.mode==="classic"&&s.score<=0){
+
+s.status="out";
+
+s.message=result+
+" Eliminated. Start a new game to try again.";
+
+}else if(s.round===20){
+
+s.status="complete";
+s.message=result+" Challenge completed!";
+
+}else{
+
+s.round++;
+
+s.message=result+
+" Next target: "+name(s.round)+".";
+}
+
+return s;
+}
+
+/* DARTBOARD SCORING GEOMETRY */
+
+function classify(x,y){
+
+const dx=x-300;
+const dy=y-300;
+const r=Math.hypot(dx,dy);
+
+if(r<=9.34){
+return {kind:"bull",number:25,label:"BULL"};
+}
+
+if(r<=23.38){
+return {kind:"outerBull",number:25,label:"25"};
+}
+
+if(r>250){
+return {kind:"miss",number:0,label:"MISS"};
+}
+
+const angle=
+(Math.atan2(dx,-dy)*180/Math.PI+360)%360;
+
+const n=ORDER[Math.floor((angle+9)/18)%20];
+
+if(r>=230){
+return {kind:"double",number:n,label:"D"+n};
+}
+
+if(r>=135&&r<=157.35){
+return {kind:"treble",number:n,label:"T"+n};
+}
+
+return {kind:"single",number:n,label:"S"+n};
+}
+
+function isTarget(area,round){
+
+return round===20?
+area.kind==="bull":
+area.kind==="double"&&area.number===round+1;
+}
+
+let s=fresh();
+let undos=[];
+let best={classic:null,practice:null};
+let zoomed=false;
+
+const svg=$("board");
+
+const NS="http://www.w3.org/2000/svg";
+
+const shapes=new Map();
+const labels=new Map();
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+Object.entries(attrs).forEach(([k,v])=>{
+e.setAttribute(k,v);
+});
+
+parent.append(e);
+
+return e;
+}
+
+function xy(r,a){
+
+const t=a*Math.PI/180;
+
+return [
+300+r*Math.sin(t),
+300-r*Math.cos(t)
+];
+}
+
+function wedge(r1,r2,a,b){
+
+const p=xy(r2,a);
+const q=xy(r2,b);
+const u=xy(r1,b);
+const v=xy(r1,a);
+
+return "M"+p.join(",")+
+"A"+r2+","+r2+" 0 0 1 "+q.join(",")+
+"L"+u.join(",")+
+"A"+r1+","+r1+" 0 0 0 "+v.join(",")+
+"Z";
+}
+
+function buildBoard(){
+
+const g=$("segments");
+const nums=$("numbers");
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18-9;
+const b=i*18+9;
+
+const single=i%2?"#e9e7dd":"#171717";
+const ring=i%2?"#218b50":"#c72c32";
+
+[
+[23.38,135,single],
+[135,157.35,ring],
+[157.35,230,single],
+[230,250,ring]
+].forEach(([inner,outer,fill],j)=>{
+
+const path=node("path",{
+d:wedge(inner,outer,a,b),
+fill,
+stroke:"#a7a39a",
+"stroke-width":"1.4"
+},g);
+
+if(j===3){
+shapes.set("D"+n,{el:path,fill});
+}
+
+});
+
+const p=xy(270,i*18);
+
+const t=node("text",{
+x:p[0],
+y:p[1],
+fill:"#f4f7fa",
+"font-size":"24",
+"font-weight":"750",
+"text-anchor":"middle",
+"dominant-baseline":"central"
+},nums);
+
+t.textContent=n;
+
+labels.set("D"+n,t);
+});
+
+node("circle",{
+cx:300,
+cy:300,
+r:23.38,
+fill:"#218b50",
+stroke:"#aaa",
+"stroke-width":"1.3"
+},g);
+
+const bull=node("circle",{
+cx:300,
+cy:300,
+r:9.34,
+fill:"#c72c32",
+stroke:"#aaa",
+"stroke-width":"1.2"
+},g);
+
+shapes.set("BULL",{
+el:bull,
+fill:"#c72c32"
+});
+}
+
+/* TWO-TAP TOUCH MAGNIFICATION */
+
+function resetZoom(){
+
+zoomed=false;
+
+svg.setAttribute("viewBox","0 0 600 600");
+
+$("unzoom").hidden=true;
+
+$("boardhelp").textContent=
+"Tap to magnify, then tap to record. Mouse: single click.";
+}
+
+function zoom(x,y){
+
+const size=175;
+
+const left=Math.max(
+0,
+Math.min(600-size,x-size/2)
+);
+
+const top=Math.max(
+0,
+Math.min(600-size,y-size/2)
+);
+
+svg.setAttribute(
+"viewBox",
+[left,top,size,size].join(" ")
+);
+
+zoomed=true;
+
+$("unzoom").hidden=false;
+
+$("boardhelp").textContent=
+"Tap your exact dart position to record.";
+}
+
+/* HIGHLIGHT CURRENT DOUBLE */
+
+function drawBoard(){
+
+const current=s.status==="playing"?
+name(s.round):"";
+
+shapes.forEach((obj,key)=>{
+
+obj.el.setAttribute(
+"fill",
+key===current?"#d9ff74":obj.fill
+);
+
+obj.el.setAttribute(
+"stroke",
+key===current?"#f3ffe3":"#a7a39a"
+);
+
+});
+
+labels.forEach((el,key)=>{
+
+el.setAttribute(
+"fill",
+key===current?"#d9ff74":"#f4f7fa"
+);
+
+});
+
+$("marks").replaceChildren();
+
+s.marks.forEach(m=>{
+
+node("circle",{
+cx:m.x,
+cy:m.y,
+r:6,
+fill:m.hit?"#2584ee":"#ff7777",
+stroke:"#ffffff",
+"stroke-width":1.4
+},$("marks"));
+
+});
+}
+
+/* SCREEN UPDATE */
+
+function render(){
+
+const active=s.status==="playing";
+const label=name(s.round);
+const v=VALUES[s.round];
+
+const pending=s.shots.filter(Boolean).length*v;
+
+$("score").textContent=s.score+pending;
+
+$("round").textContent=active?
+"Round "+(s.round+1)+" of 21":
+s.history.length+" of 21 rounds";
+
+$("target").textContent=active?
+label:
+s.status==="out"?"OUT":"DONE";
+
+$("value").textContent=active?
+"+"+v+" per hit":
+"Final score";
+
+$("status").textContent=s.message;
+
+$("hits").textContent=
+s.hits+" / "+s.darts;
+
+$("accuracy").textContent=s.darts?
+(100*s.hits/s.darts).toFixed(1)+"%":
+"—";
+
+const record=s.status==="complete"?
+Math.max(best[s.mode]??-Infinity,s.score):
+best[s.mode];
+
+$("best").textContent=record===null?
+"—":record;
+
+$("progress").setAttribute(
+"aria-valuenow",
+s.history.length
+);
+
+$("progressbar").style.width=
+(s.history.length/21*100)+"%";
+
+$("mode").disabled=s.darts>0;
+$("mode").value=s.mode;
+
+for(let i=0;i<3;i++){
+
+const el=$("dart"+i);
+
+el.className="dart"+
+(
+i<s.shots.length?
+(s.shots[i]?" hit":" miss"):
+active&&i===s.shots.length?" next":""
+);
+
+el.textContent=i<s.shots.length?
+(s.shots[i]?"✓ HIT":"✕ MISS"):
+"Dart "+(i+1);
+}
+
+$("hit").textContent=
+"✓ Hit "+(active?label:"");
+
+$("hit").disabled=
+$("miss").disabled=!active;
+
+document.querySelectorAll("[data-hits]").forEach(b=>{
+b.disabled=!active||s.shots.length!==0;
+});
+
+$("undo").disabled=!undos.length;
+
+$("history").innerHTML=s.history.length?
+
+s.history.slice().reverse().map(h=>
+"<tr>"+
+"<td>"+name(h.round)+"</td>"+
+"<td>"+h.hits+"/3</td>"+
+"<td class='"+(h.delta>0?"positive":"negative")+"'>"+
+(h.delta>0?"+":"")+h.delta+"</td>"+
+"<td>"+h.score+"</td>"+
+"</tr>"
+).join(""):
+
+'<tr><td colspan="4">No completed rounds yet.</td></tr>';
+
+drawBoard();
+}
+
+/* DART ENTRY */
+
+function record(hit,mark=null){
+
+if(s.status!=="playing")return;
+
+undos.push(copy(s));
+
+s=applyDart(s,hit,mark);
+
+resetZoom();
+
+render();
+}
+
+$("hit").onclick=()=>record(true);
+
+$("miss").onclick=()=>record(false);
+
+document.querySelectorAll("[data-hits]").forEach(b=>{
+
+b.onclick=()=>{
+
+if(s.shots.length||s.status!=="playing")return;
+
+const n=Number(b.dataset.hits);
+
+for(let i=0;i<3;i++){
+record(i<n);
+}
+};
+});
+
+$("undo").onclick=()=>{
+
+if(undos.length){
+
+s=undos.pop();
+
+resetZoom();
+
+render();
+}
+};
+
+$("new").onclick=()=>{
+
+if(s.status==="complete"){
+
+best[s.mode]=Math.max(
+best[s.mode]??-Infinity,
+s.score
+);
+}
+
+s=fresh($("mode").value);
+
+undos=[];
+
+resetZoom();
+
+render();
+};
+
+$("mode").onchange=()=>{
+
+if(!s.darts){
+
+s=fresh($("mode").value);
+
+undos=[];
+
+render();
+}
+};
+
+$("unzoom").onclick=resetZoom;
+
+svg.addEventListener("pointerup",e=>{
+
+if(s.status!=="playing"||e.button!==0)return;
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return;
+
+const pt=svg.createSVGPoint();
+
+pt.x=e.clientX;
+pt.y=e.clientY;
+
+const p=pt.matrixTransform(matrix.inverse());
+
+if(
+(e.pointerType==="touch"||e.pointerType==="pen")&&
+!zoomed
+){
+
+zoom(p.x,p.y);
+
+return;
+}
+
+record(
+isTarget(classify(p.x,p.y),s.round),
+{x:p.x,y:p.y}
+);
+
+});
+
+/* FULL SCREEN AND IPHONE FALLBACK */
+
+const game=$("game");
+const full=$("full");
+
+function setFit(on){
+
+document.body.classList.toggle("fit-screen",on);
+
+full.textContent=on?
+"✕ Exit full screen":
+"⛶ Full screen";
+
+full.setAttribute("aria-pressed",String(on));
+}
+
+full.onclick=async()=>{
+
+if(document.body.classList.contains("fit-screen")){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+
+try{
+
+await document.exitFullscreen();
+
+}catch(e){}
+}
+
+setFit(false);
+
+return;
+}
+
+setFit(true);
+
+if(game.requestFullscreen){
+
+try{
+
+await game.requestFullscreen();
+
+}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+
+if(!document.fullscreenElement)setFit(false);
+
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+
+if(zoomed)resetZoom();
+
+else if(!document.fullscreenElement)setFit(false);
+}
+});
+
+/* START */
+
+buildBoard();
+render();
+
+</script>
+</body>
+</html>
+
