@@ -1,0 +1,1717 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>121 Checkout Challenge | Free Darts Finishing Practice | Darts Academy</title>
+<meta name="description" content="Play the 121 checkout challenge online. Finish increasing targets with 6, 9 or 12 darts, practise double-outs and get live checkout suggestions with a free interactive dartboard.">
+<link rel="canonical" href="https://darts-academy.com/games/121-checkout-challenge.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="121 Checkout Challenge">
+<meta property="og:description" content="Can you work your way from 121 to 170? Practise finishes under pressure with live checkout routes and locked checkpoints.">
+<meta property="og:url" content="https://darts-academy.com/games/121-checkout-challenge.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="121 Darts Checkout Challenge">
+<meta name="twitter:description" content="A free progressive doubles and checkout practice game.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/121-checkout-challenge.html#page","url":"https://darts-academy.com/games/121-checkout-challenge.html","name":"121 Checkout Challenge","description":"Progressive darts finishing practice with checkpoint scoring and an interactive dartboard.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/121-checkout-challenge.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/121-checkout-challenge.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/121-checkout-challenge.html#app","name":"121 Checkout Challenge","url":"https://darts-academy.com/games/121-checkout-challenge.html","applicationCategory":"GameApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"},"isAccessibleForFree":true},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/121-checkout-challenge.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"121 Checkout Challenge","item":"https://darts-academy.com/games/121-checkout-challenge.html"}]}
+]}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee
+}
+
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.55 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent);text-underline-offset:4px}
+
+button,select{
+font:inherit;
+touch-action:manipulation;
+min-height:44px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+color:var(--text);
+padding:8px 12px;
+font-weight:700
+}
+
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+button:disabled,select:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+
+header{
+border-bottom:1px solid var(--line);
+background:var(--panel)
+}
+
+.top{
+max-width:1160px;
+margin:auto;
+padding:12px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+color:var(--text);
+text-decoration:none;
+font-weight:850;
+font-size:15px;
+letter-spacing:.5px
+}
+
+.brand img{width:38px;height:38px;object-fit:contain}
+.home{font-size:13px}
+
+main{
+max-width:1160px;
+margin:auto;
+padding:24px 18px 48px
+}
+
+.crumb{color:var(--muted);font-size:13px}
+
+h1,h2,h3,p{margin:0 0 12px}
+
+h1{
+font-size:clamp(28px,5vw,48px);
+line-height:1.1;
+letter-spacing:-1.5px;
+margin:20px 0 12px
+}
+
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:17px}
+
+.intro{
+color:var(--muted);
+max-width:800px;
+margin-bottom:22px
+}
+
+.game{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:16px;
+overflow:hidden
+}
+
+.gamehead{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+padding:12px 16px;
+border-bottom:1px solid var(--line)
+}
+
+.gamehead h2{margin:0;font-size:19px}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
+grid-template-areas:
+"score board"
+"entry board"
+"history board";
+align-items:start;
+gap:12px;
+padding:14px
+}
+
+.scorepanel{
+grid-area:score;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+padding:14px
+}
+
+.scorehead{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px
+}
+
+.eyebrow{
+color:var(--muted);
+font-size:12px;
+font-weight:700
+}
+
+.remaining{
+font-size:clamp(50px,8vw,88px);
+line-height:1.05;
+letter-spacing:-3px;
+color:var(--accent);
+font-weight:850;
+font-variant-numeric:tabular-nums
+}
+
+.targetbox{text-align:right}
+
+.target{
+font-size:35px;
+color:var(--green);
+font-weight:850;
+line-height:1.1
+}
+
+.metrics{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+margin-top:10px
+}
+
+.metric{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:7px;
+padding:8px
+}
+
+.metric span{
+display:block;
+font-size:11px;
+color:var(--muted)
+}
+
+.metric strong{
+font-size:18px;
+font-variant-numeric:tabular-nums
+}
+
+.visit{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px;
+margin-top:10px
+}
+
+.dart{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:7px;
+text-align:center;
+padding:6px;
+font-size:13px;
+font-weight:800
+}
+
+.dart.active{border-color:var(--accent)}
+.dart.used{color:var(--green)}
+
+.route{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:8px;
+flex-wrap:wrap;
+border-top:1px solid var(--line);
+margin-top:10px;
+padding-top:10px
+}
+
+.route strong{
+color:var(--green);
+font-size:17px
+}
+
+.status{
+color:var(--muted);
+font-size:13px;
+margin:8px 0 0
+}
+
+.boardpanel{
+grid-area:board;
+min-width:0;
+padding:6px;
+background:var(--card);
+border:1px solid var(--line);
+border-radius:12px;
+display:grid;
+justify-items:center;
+overflow:hidden
+}
+
+.boardpanel svg{
+display:block;
+width:100%;
+max-width:620px;
+aspect-ratio:1;
+height:auto;
+touch-action:manipulation;
+cursor:crosshair;
+user-select:none;
+-webkit-user-select:none
+}
+
+.boardhelp{
+display:flex;
+align-items:center;
+justify-content:center;
+text-align:center;
+gap:8px;
+flex-wrap:wrap;
+color:var(--muted);
+font-size:12px;
+padding:4px
+}
+
+.boardhelp button{min-height:34px;font-size:12px}
+
+.entry{grid-area:entry;min-width:0}
+
+.settings{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:8px;
+margin-bottom:8px
+}
+
+.settings label{
+font-size:13px;
+color:var(--muted);
+font-weight:700
+}
+
+.settings select{font-size:13px}
+
+.actions{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:6px
+}
+
+.actions button{padding:7px 5px;font-size:13px}
+
+.primary{
+background:var(--accent);
+border-color:var(--accent);
+color:#162214;
+width:100%;
+margin:0 0 8px
+}
+
+.manual{
+background:var(--card);
+border:1px solid var(--line);
+border-radius:8px;
+margin-top:8px;
+padding:8px
+}
+
+.manual summary{font-size:13px;color:var(--text)}
+
+.multipliers{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:5px;
+margin:8px 0 5px
+}
+
+.multipliers button[aria-pressed="true"]{
+background:var(--accent);
+color:#162214;
+border-color:var(--accent)
+}
+
+.numbers{
+display:grid;
+grid-template-columns:repeat(5,1fr);
+gap:5px
+}
+
+.numbers button{padding:5px;min-height:40px}
+
+.bullbuttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:5px;
+margin-top:5px
+}
+
+.hint{
+font-size:12px;
+color:var(--muted);
+margin:6px 0 0
+}
+
+.history{grid-area:history;min-width:0}
+.history h3{margin:0 0 5px}
+
+.tablewrap{
+overflow:auto;
+border:1px solid var(--line);
+border-radius:8px;
+max-height:180px
+}
+
+table{
+border-collapse:collapse;
+width:100%;
+text-align:left;
+font-variant-numeric:tabular-nums
+}
+
+th,td{
+padding:8px;
+border-bottom:1px solid var(--line);
+font-size:13px
+}
+
+th{
+color:var(--muted);
+background:var(--card);
+position:sticky;
+top:0
+}
+
+.won{color:var(--green)}
+.lost{color:#ffb5b5}
+
+.guide{margin-top:36px;max-width:850px}
+.guide ol{padding-left:24px}
+.guide li{margin:8px 0}
+
+.callout{
+background:var(--panel);
+border-left:4px solid var(--accent);
+padding:14px;
+margin:14px 0
+}
+
+.guide .tablewrap{max-height:none}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.link{
+display:block;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:14px;
+text-decoration:none;
+font-weight:750
+}
+
+.link span{
+display:block;
+color:var(--muted);
+font-size:13px;
+font-weight:400
+}
+
+.guide details{
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+padding:12px 15px;
+margin:8px 0
+}
+
+summary{cursor:pointer;font-weight:700}
+
+.guide details p{
+margin:10px 0 0;
+color:var(--muted)
+}
+
+footer{
+text-align:center;
+font-size:13px;
+color:var(--muted);
+border-top:1px solid var(--line);
+padding:22px
+}
+
+/* FULL SCREEN */
+
+body.fit-screen{overflow:hidden}
+
+body.fit-screen .game{
+position:fixed;
+inset:0;
+z-index:1000;
+border:0;
+border-radius:0;
+overflow:auto;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+.game:fullscreen{
+width:100%;
+height:100%;
+background:var(--panel)
+}
+
+body.fit-screen .layout{
+max-width:1300px;
+margin:auto
+}
+
+body.fit-screen .history{display:none}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 115px))
+}
+
+/* MOBILE */
+
+@media(max-width:720px){
+
+main{padding:18px 12px 36px}
+.top{padding:10px 12px}
+.brand img{width:32px;height:32px}
+.gamehead{padding:10px}
+.gamehead h2{font-size:17px}
+.gamehead button{font-size:12px}
+
+.layout{
+grid-template-columns:1fr;
+grid-template-areas:"score" "board" "entry" "history";
+padding:9px;
+gap:9px
+}
+
+.scorepanel{padding:10px}
+.remaining{font-size:55px}
+.target{font-size:29px}
+.boardpanel{padding:3px}
+.links{grid-template-columns:1fr}
+
+body.fit-screen .layout{gap:5px;padding:6px}
+body.fit-screen .scorepanel{padding:7px}
+body.fit-screen .remaining{font-size:42px}
+body.fit-screen .metric{padding:3px 6px}
+
+body.fit-screen .metrics,
+body.fit-screen .visit,
+body.fit-screen .route{margin-top:5px}
+
+body.fit-screen .route{padding-top:5px}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,max(190px,calc(100dvh - 355px)))
+}
+
+body.fit-screen .settings{margin-bottom:4px}
+}
+
+/* LANDSCAPE */
+
+@media(max-height:600px) and (min-width:600px){
+
+body.fit-screen .layout{
+grid-template-columns:1fr 1fr;
+grid-template-areas:"score board" "entry board";
+gap:6px;
+padding:6px
+}
+
+body.fit-screen .gamehead{padding:4px 10px}
+body.fit-screen .scorepanel{padding:7px}
+body.fit-screen .remaining{font-size:39px}
+body.fit-screen .target{font-size:27px}
+body.fit-screen .metric{padding:3px 5px}
+
+body.fit-screen .metrics,
+body.fit-screen .visit,
+body.fit-screen .route{margin-top:4px}
+
+body.fit-screen .route{padding-top:4px}
+
+body.fit-screen .boardpanel svg{
+max-width:min(100%,calc(100dvh - 95px))
+}
+
+body.fit-screen .settings{margin-bottom:4px}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" alt="" width="38" height="38" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+<a class="home" href="/">Home</a>
+</div>
+</header>
+
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / 121 checkout challenge
+</nav>
+
+<h1>121 Checkout Challenge</h1>
+
+<p class="intro">Improve your finishing by checking out 121, then 122, 123 and beyond. Complete each target within your dart allowance, lock new checkpoints with a first-visit finish and see how far you can progress towards 170.</p>
+
+<section class="game" id="game" aria-labelledby="game-title">
+
+<div class="gamehead">
+<h2 id="game-title">121 · Finishing challenge</h2>
+<button id="full" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="layout">
+
+<div class="scorepanel" aria-live="polite">
+
+<div class="scorehead">
+
+<div>
+<div class="eyebrow">Remaining</div>
+<div id="remaining" class="remaining">121</div>
+</div>
+
+<div class="targetbox">
+<div class="eyebrow">Current target</div>
+<div class="target" id="target">121</div>
+<div class="eyebrow" id="visitnumber">Visit 1 of 3</div>
+</div>
+
+</div>
+
+<div class="metrics">
+
+<div class="metric">
+<span>Darts available</span>
+<strong id="left">9</strong>
+</div>
+
+<div class="metric">
+<span>🔒 Checkpoint</span>
+<strong id="checkpoint">121</strong>
+</div>
+
+<div class="metric">
+<span>Finishes / attempts</span>
+<strong id="rate">0 / 0</strong>
+</div>
+
+</div>
+
+<div class="visit">
+<div class="dart" id="d0">Dart 1</div>
+<div class="dart" id="d1">Dart 2</div>
+<div class="dart" id="d2">Dart 3</div>
+</div>
+
+<div class="route">
+<span class="eyebrow">Checkout suggestion</span>
+<strong id="route">—</strong>
+</div>
+
+<p class="status" id="status">Finish 121 on a double within nine darts.</p>
+
+</div>
+
+<div class="boardpanel">
+
+<svg id="board" viewBox="0 0 600 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dartboard score entry. The suggested next target is highlighted. Manual score buttons are also available.">
+
+<circle cx="300" cy="300" r="289" fill="#080a0b" stroke="#343e49" stroke-width="2"/>
+
+<g id="segments"></g>
+<g id="numbers" pointer-events="none"></g>
+<g id="marks" pointer-events="none"></g>
+
+</svg>
+
+<div class="boardhelp">
+<span id="boardhelp">Tap to magnify, then tap to score. Mouse: single click.</span>
+<button id="unzoom" type="button" hidden>Cancel zoom</button>
+</div>
+
+</div>
+
+<div class="entry">
+
+<div class="settings">
+
+<label for="limit">Darts per target</label>
+
+<select id="limit">
+<option value="6">6 · advanced</option>
+<option value="9" selected>9 · standard</option>
+<option value="12">12 · practice</option>
+</select>
+
+</div>
+
+<button type="button" class="primary" id="next" hidden>Next attempt</button>
+
+<div class="actions">
+<button type="button" id="miss">✕ Miss</button>
+<button type="button" id="undo">↶ Undo</button>
+<button type="button" id="new">New game</button>
+</div>
+
+<details class="manual" id="manual">
+
+<summary>Manual dart entry</summary>
+
+<div class="multipliers">
+<button type="button" data-m="1" aria-pressed="true">Single</button>
+<button type="button" data-m="2" aria-pressed="false">Double</button>
+<button type="button" data-m="3" aria-pressed="false">Treble</button>
+</div>
+
+<div class="numbers" id="pad"></div>
+
+<div class="bullbuttons">
+<button type="button" id="ob">25</button>
+<button type="button" id="bull">Bull (50)</button>
+</div>
+
+</details>
+
+<p class="hint">Record real darts one at a time. A bust ends the visit and uses the remaining allotted darts from that visit.</p>
+
+</div>
+
+<div class="history">
+
+<h3>Attempt history</h3>
+
+<div class="tablewrap">
+
+<table>
+<thead>
+<tr>
+<th scope="col">Target</th>
+<th scope="col">Result</th>
+<th scope="col">Thrown</th>
+<th scope="col">Checkpoint</th>
+</tr>
+</thead>
+
+<tbody id="history">
+<tr>
+<td colspan="4">No completed attempts yet.</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+
+<noscript>
+<p>Enable JavaScript to use the challenge scorekeeper. The rules and checkout examples are available below.</p>
+</noscript>
+
+<section class="guide">
+
+<h2>How to play the 121 darts checkout game</h2>
+
+<p>121 is a progressive finishing exercise that combines scoring, setup shots and doubles under a limited dart allowance. This version uses the checkpoint rules, so completing a difficult finish in your first visit protects your progress.</p>
+
+<ol>
+
+<li>Start with 121 remaining and nine available darts (three visits).</li>
+
+<li>Subtract each dart's score and finish exactly on zero with a double or the inner bull.</li>
+
+<li>If you finish within the allowance, advance to the next starting total.</li>
+
+<li>A finish in the first three darts locks that starting total as your new checkpoint.</li>
+
+<li>If you run out of allotted darts, your next attempt returns to your checkpoint.</li>
+
+<li>Complete 170 to finish the challenge.</li>
+
+</ol>
+
+<p>The six- and twelve-dart settings use the same progression but change the number of visits available per attempt.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>Checkout routes for 121, 122 and beyond</h2>
+
+<p>There is more than one valid finish for many totals. Here are useful examples to practise before you attempt the progression.</p>
+
+<div class="tablewrap">
+<table>
+
+<thead>
+<tr>
+<th scope="col">Remaining</th>
+<th scope="col">Example checkout</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>121</td><td>T20 · T15 · D8</td></tr>
+<tr><td>122</td><td>T18 · T20 · D4</td></tr>
+<tr><td>123</td><td>T19 · T16 · D9</td></tr>
+<tr><td>124</td><td>T20 · T16 · D8</td></tr>
+<tr><td>125</td><td>25 · T20 · D20</td></tr>
+<tr><td>130</td><td>T20 · T20 · D5</td></tr>
+<tr><td>140</td><td>T20 · T20 · D10</td></tr>
+<tr><td>150</td><td>T20 · T18 · D18</td></tr>
+<tr><td>160</td><td>T20 · T20 · D20</td></tr>
+<tr><td>170</td><td>T20 · T20 · Bull</td></tr>
+</tbody>
+
+</table>
+</div>
+
+<p>The live suggestion recalculates a legal finishing route for your remaining darts in the current visit. It may choose a different route from the examples. When there is no possible finish, use a setup shot rather than forcing a checkout.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>What happens if you bust in 121?</h2>
+
+<p>Scoring too much, leaving one point, or reaching zero without a double or inner bull results in a bust. Your remaining score returns to what it was before the current visit, and the unused darts from that visit are forfeited.</p>
+
+<div class="callout">
+<strong>Example:</strong> Start a visit with 32 remaining, hit single 16 and then treble 6. You have busted, so your score returns to 32 and the next visit begins if darts are still available.
+</div>
+
+</section>
+
+<section class="guide">
+
+<h2>121 checkout challenge FAQs</h2>
+
+<details>
+<summary>Can 121 be finished in three darts?</summary>
+<p>Yes. One example is treble 20, treble 15 and double 8.</p>
+</details>
+
+<details>
+<summary>What happens at a bogey number like 159?</summary>
+<p>159 cannot be checked out in three darts. In this game you have at least two visits, so use the first visit to leave a finish for the next.</p>
+</details>
+
+<details>
+<summary>Does the outer bull count as a double?</summary>
+<p>No. The outer bull scores 25. The inner bull scores 50 and is a legal double-out finish.</p>
+</details>
+
+<details>
+<summary>Do I have to go back to 121 every time I fail?</summary>
+<p>Only until you lock a higher checkpoint. A first-visit finish at 124, for example, makes 124 your fallback target.</p>
+</details>
+
+<details>
+<summary>Can this be played with real darts?</summary>
+<p>Yes. Throw at a physical board, then register each dart on the graphic or manual input pad. This is a scorekeeper, not a camera-based dart detector.</p>
+</details>
+
+</section>
+
+<section class="guide">
+
+<h2>More checkout and doubles practice</h2>
+
+<div class="links">
+
+<a class="link" href="/games/bobs-27.html">
+Bob's 27 doubles trainer
+<span>Work your way around every double.</span>
+</a>
+
+<a class="link" href="/games/darts-checkout-calculator.html">
+Darts checkout calculator
+<span>Find finishing routes for any checkout score.</span>
+</a>
+
+<a class="link" href="/games/2player.html">
+Play 501 darts
+<span>Test your finishing in a two-player match.</span>
+</a>
+
+<a class="link" href="/games/darts-practice-games.html">
+Darts practice games
+<span>Plan a complete practice session.</span>
+</a>
+
+<a class="link" href="/games/darts-average-calculator.html">
+Darts average calculator
+<span>Track your scoring over several legs.</span>
+</a>
+
+<a class="link" href="/games/darts-games-other-than-501.html">
+Darts games other than 501
+<span>Explore other darts challenges.</span>
+</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="/">Darts Academy</a> · Free darts games and practice tools
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+const ORDER=[
+20,1,18,4,13,6,10,15,2,17,
+3,19,7,16,8,11,14,9,12,5
+];
+
+const copy=o=>JSON.parse(JSON.stringify(o));
+
+function shot(n,m){
+
+return {
+value:n*m,
+label:["","S","D","T"][m]+n,
+double:m===2
+};
+}
+
+const OB={value:25,label:"25",double:false};
+const BULL={value:50,label:"BULL",double:true};
+const MISS={value:0,label:"MISS",double:false};
+
+/* CHECKOUT ROUTE ENGINE */
+
+const singles=Array.from(
+{length:20},
+(_,i)=>shot(i+1,1)
+);
+
+const triples=Array.from(
+{length:20},
+(_,i)=>shot(i+1,3)
+);
+
+const doubles=[
+20,16,10,8,12,18,4,6,14,2,
+15,19,17,13,11,9,7,5,3,1
+].map(n=>shot(n,2)).concat(BULL);
+
+const setup=[
+...triples.slice().reverse(),
+...singles.slice().reverse(),
+...doubles,
+OB
+];
+
+function findRoute(score,available){
+
+if(score<2||score>170||available<1){
+return null;
+}
+
+const one=doubles.find(d=>d.value===score);
+
+if(one)return [one];
+
+if(available>=2){
+
+for(const a of setup){
+
+const d=doubles.find(
+x=>x.value===score-a.value
+);
+
+if(d)return [a,d];
+}
+}
+
+if(available>=3){
+
+for(const a of setup){
+
+for(const b of setup){
+
+const d=doubles.find(
+x=>x.value===score-a.value-b.value
+);
+
+if(d)return [a,b,d];
+}
+}
+}
+
+return null;
+}
+
+/* GAME STATE */
+
+function fresh(limit=9){
+
+return {
+limit,
+target:121,
+remaining:121,
+checkpoint:121,
+used:0,
+thrown:0,
+visitStart:121,
+visitShots:[],
+marks:[],
+history:[],
+wins:0,
+phase:"playing",
+next:121,
+message:"Finish 121 on a double within "+limit+" darts."
+};
+}
+
+/* PROGRESSION AND CHECKPOINT RULES */
+
+function conclude(s,win){
+
+if(win){
+
+s.wins++;
+
+if(s.used<=3){
+s.checkpoint=s.target;
+}
+
+s.next=Math.min(170,s.target+1);
+
+s.phase=s.target===170?
+"complete":"success";
+
+s.message=s.phase==="complete"?
+"170 checked out. Challenge completed!":
+
+s.target+" checked out in "+
+s.thrown+" dart(s). "+
+(s.used<=3?"Checkpoint locked. ":"")+
+"Next: "+s.next+".";
+
+}else{
+
+s.next=s.checkpoint;
+s.phase="failed";
+
+s.message=
+"Attempt failed. Return to checkpoint "+
+s.checkpoint+".";
+}
+
+s.history.push({
+target:s.target,
+win,
+thrown:s.thrown,
+checkpoint:s.checkpoint
+});
+}
+
+/* SCORING ENGINE */
+
+function play(prev,a,mark=null){
+
+if(prev.phase!=="playing")return prev;
+
+const s=copy(prev);
+
+if(s.used%3===0){
+
+s.visitStart=s.remaining;
+s.visitShots=[];
+s.marks=[];
+}
+
+s.used++;
+s.thrown++;
+
+s.visitShots.push(a.label);
+
+if(mark)s.marks.push({...mark});
+
+const remainder=s.remaining-a.value;
+
+/* VALID CHECKOUT */
+
+if(remainder===0&&a.double){
+
+s.remaining=0;
+
+conclude(s,true);
+
+return s;
+}
+
+/* BUST */
+
+if(
+remainder<0||
+remainder===1||
+(remainder===0&&!a.double)
+){
+
+s.remaining=s.visitStart;
+
+const lost=(3-s.used%3)%3;
+
+s.used+=lost;
+
+if(s.used>=s.limit){
+
+conclude(s,false);
+s.message="Bust. "+s.message;
+
+}else{
+
+s.message=
+"Bust! Restored to "+s.remaining+
+". "+lost+" unused dart(s) forfeited.";
+}
+
+return s;
+}
+
+s.remaining=remainder;
+
+if(s.used>=s.limit){
+
+conclude(s,false);
+
+return s;
+}
+
+s.message=
+a.label+" scored "+a.value+
+". "+s.remaining+" remaining.";
+
+if(s.used%3===0){
+s.message+=" Next visit.";
+}
+
+return s;
+}
+
+function advance(prev){
+
+if(!["success","failed"].includes(prev.phase)){
+return prev;
+}
+
+const s=copy(prev);
+
+s.target=s.next;
+s.remaining=s.target;
+s.used=0;
+s.thrown=0;
+s.visitStart=s.target;
+s.visitShots=[];
+s.marks=[];
+s.phase="playing";
+
+s.message="Finish "+s.target+" on a double.";
+
+return s;
+}
+
+/* PRECISE DARTBOARD SCORING */
+
+function classify(x,y){
+
+const dx=x-300;
+const dy=y-300;
+
+const r=Math.hypot(dx,dy);
+
+if(r<=9.34)return BULL;
+if(r<=23.38)return OB;
+if(r>250)return MISS;
+
+const angle=
+(Math.atan2(dx,-dy)*180/Math.PI+360)%360;
+
+const n=ORDER[
+Math.floor((angle+9)/18)%20
+];
+
+return shot(
+n,
+r>=230?2:
+r>=135&&r<=157.35?3:1
+);
+}
+
+let s=fresh();
+let undos=[];
+let mult=1;
+let zoomed=false;
+
+const svg=$("board");
+const NS="http://www.w3.org/2000/svg";
+const shapes=[];
+
+function node(tag,attrs,parent){
+
+const e=document.createElementNS(NS,tag);
+
+Object.entries(attrs).forEach(([k,v])=>{
+e.setAttribute(k,v);
+});
+
+parent.append(e);
+
+return e;
+}
+
+function xy(r,a){
+
+const t=a*Math.PI/180;
+
+return [
+300+r*Math.sin(t),
+300-r*Math.cos(t)
+];
+}
+
+function wedge(r1,r2,a,b){
+
+const p=xy(r2,a);
+const q=xy(r2,b);
+const u=xy(r1,b);
+const v=xy(r1,a);
+
+return "M"+p.join(",")+
+"A"+r2+","+r2+" 0 0 1 "+q.join(",")+
+"L"+u.join(",")+
+"A"+r1+","+r1+" 0 0 0 "+v.join(",")+
+"Z";
+}
+
+/* BUILD DARTBOARD */
+
+function buildBoard(){
+
+const g=$("segments");
+
+ORDER.forEach((n,i)=>{
+
+const a=i*18-9;
+const b=i*18+9;
+
+const single=i%2?
+"#e9e7dd":"#171717";
+
+const ring=i%2?
+"#218b50":"#c72c32";
+
+[
+[23.38,135,single,"S"],
+[135,157.35,ring,"T"],
+[157.35,230,single,"S"],
+[230,250,ring,"D"]
+].forEach(([l,r,fill,prefix])=>{
+
+const el=node("path",{
+d:wedge(l,r,a,b),
+fill,
+stroke:"#a7a39a",
+"stroke-width":1.4
+},g);
+
+shapes.push({
+el,
+fill,
+label:prefix+n
+});
+});
+
+const p=xy(270,i*18);
+
+const t=node("text",{
+x:p[0],
+y:p[1],
+fill:"#f4f7fa",
+"font-size":24,
+"font-weight":750,
+"text-anchor":"middle",
+"dominant-baseline":"central"
+},$("numbers"));
+
+t.textContent=n;
+});
+
+[
+["25",23.38,"#218b50"],
+["BULL",9.34,"#c72c32"]
+].forEach(([label,r,fill])=>{
+
+const el=node("circle",{
+cx:300,
+cy:300,
+r,
+fill,
+stroke:"#a7a39a",
+"stroke-width":1.3
+},g);
+
+shapes.push({el,fill,label});
+});
+}
+
+/* TOUCH MAGNIFICATION */
+
+function resetZoom(){
+
+zoomed=false;
+
+svg.setAttribute("viewBox","0 0 600 600");
+
+$("unzoom").hidden=true;
+
+$("boardhelp").textContent=
+"Tap to magnify, then tap to score. Mouse: single click.";
+}
+
+function zoom(x,y){
+
+const size=175;
+
+const l=Math.max(
+0,
+Math.min(600-size,x-size/2)
+);
+
+const t=Math.max(
+0,
+Math.min(600-size,y-size/2)
+);
+
+svg.setAttribute(
+"viewBox",
+[l,t,size,size].join(" ")
+);
+
+zoomed=true;
+
+$("unzoom").hidden=false;
+
+$("boardhelp").textContent=
+"Tap the precise position of your dart.";
+}
+
+/* HIGHLIGHT RECOMMENDED TARGET */
+
+function drawBoard(label){
+
+shapes.forEach(q=>{
+
+q.el.setAttribute(
+"fill",
+q.label===label?"#d9ff74":q.fill
+);
+
+q.el.setAttribute(
+"stroke",
+q.label===label?"#f3ffe3":"#a7a39a"
+);
+
+});
+
+$("marks").replaceChildren();
+
+s.marks.forEach(m=>{
+
+node("circle",{
+cx:m.x,
+cy:m.y,
+r:6,
+fill:"#2584ee",
+stroke:"#ffffff",
+"stroke-width":1.4
+},$("marks"));
+
+});
+}
+
+/* UPDATE GAME DISPLAY */
+
+function render(){
+
+const active=s.phase==="playing";
+
+const left=s.limit-s.used;
+const n=3-s.used%3;
+
+const route=active?
+findRoute(s.remaining,Math.min(n,left)):
+null;
+
+$("remaining").textContent=s.remaining;
+$("target").textContent=s.target;
+$("checkpoint").textContent=s.checkpoint;
+$("left").textContent=left;
+
+const visit=Math.min(
+s.limit/3,
+Math.floor(s.used/3)+1
+);
+
+$("visitnumber").textContent=active?
+"Visit "+visit+" of "+s.limit/3:
+s.phase==="complete"?
+"CHALLENGE COMPLETE":
+s.phase==="success"?
+"CHECKOUT!":
+"ATTEMPT FAILED";
+
+$("rate").textContent=
+s.wins+" / "+s.history.length;
+
+$("status").textContent=s.message;
+
+$("route").textContent=active?
+(route?
+route.map(a=>a.label).join(" · "):
+"No finish this visit"):
+"—";
+
+const showOld=
+!active||s.used%3!==0;
+
+const shots=showOld?s.visitShots:[];
+
+for(let i=0;i<3;i++){
+
+const e=$("d"+i);
+
+e.className="dart"+
+(i<shots.length?
+" used":
+active&&i===shots.length?
+" active":"");
+
+e.textContent=shots[i]??"Dart "+(i+1);
+}
+
+$("next").hidden=
+!["success","failed"].includes(s.phase);
+
+$("next").textContent=
+"Next attempt · "+s.next;
+
+$("limit").disabled=
+s.used>0||s.history.length>0;
+
+$("limit").value=String(s.limit);
+
+$("undo").disabled=!undos.length;
+$("miss").disabled=!active;
+
+document.querySelectorAll(
+"[data-m],#pad button,#ob,#bull"
+).forEach(b=>{
+b.disabled=!active;
+});
+
+document.querySelectorAll("[data-m]").forEach(b=>{
+
+b.setAttribute(
+"aria-pressed",
+String(Number(b.dataset.m)===mult)
+);
+
+});
+
+$("history").innerHTML=s.history.length?
+
+s.history.slice().reverse().map(h=>
+"<tr>"+
+"<td>"+h.target+"</td>"+
+"<td class='"+(h.win?"won":"lost")+"'>"+
+(h.win?"Checkout":"Failed")+
+"</td>"+
+"<td>"+h.thrown+"</td>"+
+"<td>"+h.checkpoint+"</td>"+
+"</tr>"
+).join(""):
+
+'<tr><td colspan="4">No completed attempts yet.</td></tr>';
+
+drawBoard(route?route[0].label:"");
+}
+
+/* RECORD DART */
+
+function record(a,mark=null){
+
+if(s.phase!=="playing")return;
+
+undos.push({
+state:copy(s),
+mult
+});
+
+s=play(s,a,mark);
+
+mult=1;
+
+resetZoom();
+
+render();
+}
+
+$("miss").onclick=()=>record(MISS);
+$("ob").onclick=()=>record(OB);
+$("bull").onclick=()=>record(BULL);
+
+/* MANUAL SCORE PAD */
+
+for(let n=1;n<=20;n++){
+
+const b=document.createElement("button");
+
+b.type="button";
+b.textContent=n;
+
+b.onclick=()=>record(shot(n,mult));
+
+$("pad").append(b);
+}
+
+document.querySelectorAll("[data-m]").forEach(b=>{
+
+b.onclick=()=>{
+
+mult=Number(b.dataset.m);
+
+render();
+};
+});
+
+/* NEXT ATTEMPT */
+
+$("next").onclick=()=>{
+
+undos.push({
+state:copy(s),
+mult
+});
+
+s=advance(s);
+
+resetZoom();
+
+render();
+};
+
+/* UNDO */
+
+$("undo").onclick=()=>{
+
+if(undos.length){
+
+const p=undos.pop();
+
+s=p.state;
+mult=p.mult;
+
+resetZoom();
+
+render();
+}
+};
+
+/* NEW GAME */
+
+$("new").onclick=()=>{
+
+s=fresh(Number($("limit").value));
+
+undos=[];
+mult=1;
+
+resetZoom();
+
+render();
+};
+
+$("limit").onchange=()=>{
+
+if(!s.used&&!s.history.length){
+
+s=fresh(Number($("limit").value));
+
+undos=[];
+
+render();
+}
+};
+
+$("unzoom").onclick=resetZoom;
+
+/* INTERACTIVE DARTBOARD */
+
+svg.addEventListener("pointerup",e=>{
+
+if(s.phase!=="playing"||e.button!==0)return;
+
+const matrix=svg.getScreenCTM();
+
+if(!matrix)return;
+
+const pt=svg.createSVGPoint();
+
+pt.x=e.clientX;
+pt.y=e.clientY;
+
+const p=pt.matrixTransform(matrix.inverse());
+
+if(
+(e.pointerType==="touch"||
+e.pointerType==="pen")&&
+!zoomed
+){
+
+zoom(p.x,p.y);
+
+return;
+}
+
+record(
+classify(p.x,p.y),
+{x:p.x,y:p.y}
+);
+});
+
+/* FULL SCREEN AND IPHONE FALLBACK */
+
+const game=$("game");
+const full=$("full");
+
+function setFit(on){
+
+document.body.classList.toggle("fit-screen",on);
+
+full.textContent=on?
+"✕ Exit full screen":
+"⛶ Full screen";
+
+full.setAttribute("aria-pressed",String(on));
+}
+
+full.onclick=async()=>{
+
+if(document.body.classList.contains("fit-screen")){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+
+try{
+
+await document.exitFullscreen();
+
+}catch(e){}
+}
+
+setFit(false);
+
+return;
+}
+
+setFit(true);
+
+if(game.requestFullscreen){
+
+try{
+
+await game.requestFullscreen();
+
+}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+
+if(!document.fullscreenElement){
+
+setFit(false);
+}
+});
+
+document.addEventListener("keydown",e=>{
+
+if(e.key==="Escape"){
+
+if(zoomed){
+
+resetZoom();
+
+}else if(!document.fullscreenElement){
+
+setFit(false);
+}
+}
+});
+
+/* START GAME */
+
+buildBoard();
+render();
+
+</script>
+</body>
+</html>
+
