@@ -1,0 +1,952 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101419">
+<title>Darts Handicap Calculator | Fairer 501 & 301 Matches | Darts Academy</title>
+<meta name="description" content="Calculate a suggested darts handicap from two players' three-dart averages. Adjust starting scores for 501, 301 or 701 and choose the level of handicap. Free and easy to use.">
+<link rel="canonical" href="https://darts-academy.com/games/darts-handicap-calculator.html">
+<link rel="icon" href="/app-icon.svg" type="image/svg+xml">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Darts Academy">
+<meta property="og:title" content="Darts Handicap Calculator">
+<meta property="og:description" content="Compare two players' averages and calculate suggested starting scores for a more balanced game of darts.">
+<meta property="og:url" content="https://darts-academy.com/games/darts-handicap-calculator.html">
+<meta property="og:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Free Darts Handicap Calculator">
+<meta name="twitter:description" content="Find suggested handicaps for two players in 301, 501 and 701 darts.">
+<meta name="twitter:image" content="https://darts-academy.com/images/darts-logo.webp">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"Organization","@id":"https://darts-academy.com/#organization","name":"Darts Academy","url":"https://darts-academy.com/","logo":"https://darts-academy.com/images/darts-logo.webp"},
+{"@type":"WebSite","@id":"https://darts-academy.com/#website","url":"https://darts-academy.com/","name":"Darts Academy","publisher":{"@id":"https://darts-academy.com/#organization"}},
+{"@type":"WebPage","@id":"https://darts-academy.com/games/darts-handicap-calculator.html#page","url":"https://darts-academy.com/games/darts-handicap-calculator.html","name":"Darts Handicap Calculator","description":"An adjustable starting-score calculator for social darts matches between players of different abilities.","isPartOf":{"@id":"https://darts-academy.com/#website"},"mainEntity":{"@id":"https://darts-academy.com/games/darts-handicap-calculator.html#app"},"breadcrumb":{"@id":"https://darts-academy.com/games/darts-handicap-calculator.html#breadcrumb"}},
+{"@type":"WebApplication","@id":"https://darts-academy.com/games/darts-handicap-calculator.html#app","name":"Darts Handicap Calculator","url":"https://darts-academy.com/games/darts-handicap-calculator.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","browserRequirements":"JavaScript enabled","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"GBP"}},
+{"@type":"BreadcrumbList","@id":"https://darts-academy.com/games/darts-handicap-calculator.html#breadcrumb","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://darts-academy.com/"},{"@type":"ListItem","position":2,"name":"Darts Handicap Calculator","item":"https://darts-academy.com/games/darts-handicap-calculator.html"}]}
+]}
+</script>
+
+<style>
+:root{
+color-scheme:dark;
+--bg:#101419;
+--panel:#1a2027;
+--card:#12181e;
+--line:#343e49;
+--text:#f4f7fa;
+--muted:#a4b1bf;
+--accent:#d9ff74;
+--green:#70e4ad;
+--active:#2584ee
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font:16px/1.6 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif
+}
+
+a{color:var(--accent);text-underline-offset:4px}
+
+button,input,select{
+font:inherit;
+touch-action:manipulation
+}
+
+button,select{
+min-height:44px;
+border:1px solid var(--line);
+background:var(--card);
+color:var(--text);
+border-radius:8px;
+padding:8px 13px;
+font-weight:700
+}
+
+button{cursor:pointer}
+button:hover{border-color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+header{
+background:var(--panel);
+border-bottom:1px solid var(--line)
+}
+
+.top{
+max-width:1100px;
+margin:auto;
+padding:12px 18px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:12px
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:10px;
+color:var(--text);
+text-decoration:none;
+font-size:15px;
+letter-spacing:.5px;
+font-weight:800
+}
+
+.brand img{width:38px;height:38px;object-fit:contain}
+.home{font-size:13px}
+
+main{
+max-width:1100px;
+margin:auto;
+padding:24px 18px 48px
+}
+
+.crumb{color:var(--muted);font-size:13px}
+h1,h2,h3,p{margin:0 0 12px}
+
+h1{
+font-size:clamp(28px,5vw,48px);
+line-height:1.1;
+letter-spacing:-1.4px;
+margin:20px 0 12px
+}
+
+h2{font-size:clamp(21px,3vw,28px);line-height:1.25}
+h3{font-size:18px}
+
+.intro{
+max-width:800px;
+color:var(--muted);
+margin-bottom:24px
+}
+
+.tool{
+border:1px solid var(--line);
+border-radius:16px;
+background:var(--panel);
+overflow:hidden
+}
+
+.toolhead{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:12px;
+padding:14px 18px;
+border-bottom:1px solid var(--line)
+}
+
+.toolhead h2{margin:0;font-size:20px}
+
+.layout{
+display:grid;
+grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);
+gap:18px;
+padding:18px
+}
+
+.controls,.result{min-width:0}
+
+.controls label{
+display:block;
+font-size:13px;
+color:var(--muted);
+font-weight:700
+}
+
+.controlrow{
+display:grid;
+grid-template-columns:1fr auto;
+align-items:center;
+gap:10px;
+margin-bottom:12px
+}
+
+.controlrow label{color:var(--text)}
+
+.players{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.playerinput{
+background:var(--card);
+border:1px solid var(--line);
+border-top:3px solid var(--active);
+border-radius:10px;
+padding:12px;
+min-width:0
+}
+
+.playerinput.b{border-top-color:var(--accent)}
+.playerinput p{font-weight:750;margin:0 0 8px}
+
+.playerinput input{
+width:100%;
+min-width:0;
+background:var(--bg);
+border:1px solid var(--line);
+color:var(--text);
+border-radius:8px;
+padding:11px;
+font-size:24px;
+font-weight:800;
+font-variant-numeric:tabular-nums;
+margin-top:6px
+}
+
+.playerinput input[aria-invalid="true"]{border-color:#ff9090}
+
+.hint{font-size:13px;color:var(--muted);margin:10px 0}
+.hint.error{color:#ffaaaa}
+
+.strength{padding:14px 0}
+
+.strength label{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:10px;
+color:var(--text);
+font-size:15px
+}
+
+.strength output{
+color:var(--accent);
+font-weight:850;
+font-size:22px
+}
+
+.strength input{
+width:100%;
+accent-color:var(--accent);
+cursor:pointer;
+min-height:34px
+}
+
+.ends{
+display:flex;
+justify-content:space-between;
+font-size:12px;
+color:var(--muted)
+}
+
+.presets{
+display:flex;
+gap:8px;
+flex-wrap:wrap
+}
+
+.presets button{font-size:12px}
+
+.result{
+background:var(--card);
+border:1px solid var(--line);
+padding:16px;
+border-radius:12px
+}
+
+.result h3{margin:0 0 14px}
+
+.scores{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px
+}
+
+.score{
+background:var(--panel);
+text-align:center;
+padding:12px 8px;
+border-radius:8px;
+border:1px solid var(--line)
+}
+
+.score .name{
+font-size:12px;
+font-weight:800;
+color:var(--muted);
+text-transform:uppercase;
+letter-spacing:.7px
+}
+
+.score strong{
+display:block;
+color:var(--active);
+font-size:clamp(42px,7vw,70px);
+line-height:1.2;
+letter-spacing:-2px;
+font-variant-numeric:tabular-nums
+}
+
+.score.b strong{color:var(--accent)}
+.score small{color:var(--muted);font-size:12px}
+
+.explanation{
+margin:12px 0;
+padding:12px;
+background:#202b22;
+border:1px solid #405544;
+border-radius:9px;
+color:var(--green);
+font-size:15px;
+font-weight:700
+}
+
+.metric{
+margin:12px 0 0;
+display:grid;
+gap:10px
+}
+
+.metricrow{
+display:grid;
+grid-template-columns:70px 1fr 62px;
+gap:8px;
+align-items:center;
+font-size:12px
+}
+
+.bar{
+height:12px;
+overflow:hidden;
+border-radius:20px;
+background:var(--line)
+}
+
+.bar span{
+height:100%;
+display:block;
+background:var(--active);
+width:0;
+transition:width .25s
+}
+
+.metricrow.b .bar span{background:var(--accent)}
+
+.metricrow output{
+text-align:right;
+font-weight:750;
+font-variant-numeric:tabular-nums
+}
+
+.disclaimer{
+font-size:12px;
+color:var(--muted);
+margin:12px 0 0
+}
+
+.guide{max-width:850px;margin-top:36px}
+
+.formula{
+padding:16px;
+border-left:4px solid var(--accent);
+background:var(--panel);
+margin:16px 0;
+font-weight:750
+}
+
+.guide ol{padding-left:24px}
+.guide li{margin:8px 0}
+.tablewrap{overflow:auto}
+
+table{
+width:100%;
+border-collapse:collapse;
+text-align:left;
+font-variant-numeric:tabular-nums
+}
+
+th,td{
+padding:11px;
+border-bottom:1px solid var(--line)
+}
+
+th{
+background:var(--panel);
+font-size:13px;
+color:var(--muted)
+}
+
+td:last-child{font-weight:800;color:var(--green)}
+
+details{
+padding:12px 15px;
+background:var(--panel);
+border:1px solid var(--line);
+border-radius:9px;
+margin:8px 0
+}
+
+summary{cursor:pointer;font-weight:700}
+details p{margin:10px 0 0;color:var(--muted)}
+
+.links{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px
+}
+
+.link{
+display:block;
+background:var(--panel);
+padding:14px;
+border:1px solid var(--line);
+border-radius:9px;
+text-decoration:none;
+font-weight:750
+}
+
+.link span{
+display:block;
+color:var(--muted);
+font-size:13px;
+font-weight:400
+}
+
+footer{
+padding:22px;
+text-align:center;
+font-size:13px;
+color:var(--muted);
+border-top:1px solid var(--line)
+}
+
+/* FULL SCREEN AND IPHONE FALLBACK */
+
+body.fit-screen{overflow:hidden}
+
+body.fit-screen .tool{
+position:fixed;
+inset:0;
+z-index:1000;
+overflow:auto;
+border:0;
+border-radius:0;
+padding:env(safe-area-inset-top)
+env(safe-area-inset-right)
+env(safe-area-inset-bottom)
+env(safe-area-inset-left)
+}
+
+body.fit-screen .layout{
+max-width:1250px;
+margin:auto
+}
+
+.tool:fullscreen{
+width:100%;
+height:100%;
+background:var(--panel)
+}
+
+/* MOBILE */
+
+@media(max-width:720px){
+main{padding:18px 12px 36px}
+.layout{grid-template-columns:1fr;padding:12px;gap:12px}
+.toolhead{padding:12px}
+.toolhead h2{font-size:17px}
+.toolhead button{font-size:12px}
+.top{padding:10px 12px}
+.links{grid-template-columns:1fr}
+.result{padding:12px}
+.brand img{width:32px;height:32px}
+}
+
+/* LANDSCAPE */
+
+@media(max-height:600px) and (min-width:600px){
+body.fit-screen .layout{grid-template-columns:1fr 1fr;padding:8px;gap:8px}
+body.fit-screen .toolhead{padding:6px 12px}
+body.fit-screen .playerinput,body.fit-screen .result{padding:8px}
+body.fit-screen .score strong{font-size:44px}
+body.fit-screen .strength{padding:5px 0}
+body.fit-screen .explanation{margin:6px 0;padding:7px}
+}
+
+@media(prefers-reduced-motion:reduce){
+*{scroll-behavior:auto!important;transition:none!important}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="top">
+<a class="brand" href="/">
+<img src="/images/darts-logo.webp" alt="" width="38" height="38" onerror="this.style.display='none'">
+DARTS ACADEMY
+</a>
+<a class="home" href="/">Home</a>
+</div>
+</header>
+
+<main>
+
+<nav class="crumb" aria-label="Breadcrumb">
+<a href="/">Home</a> / Darts Handicap Calculator
+</nav>
+
+<h1>Darts Handicap Calculator</h1>
+
+<p class="intro">Give players of different abilities a more balanced challenge. Enter two three-dart averages to calculate suggested starting scores for 301, 501 or 701. Adjust the handicap to suit your friends, pub matches or practice sessions.</p>
+
+<section id="tool" class="tool" aria-labelledby="tool-title">
+
+<div class="toolhead">
+<h2 id="tool-title">Set up your match</h2>
+<button id="full" type="button" aria-pressed="false">⛶ Full screen</button>
+</div>
+
+<div class="layout">
+
+<div class="controls">
+
+<div class="controlrow">
+<label for="base">Game format</label>
+
+<select id="base">
+<option value="301">301</option>
+<option value="501" selected>501</option>
+<option value="701">701</option>
+</select>
+</div>
+
+<div class="players">
+
+<div class="playerinput">
+<p>Player 1</p>
+<label for="a">Three-dart average</label>
+<input type="number" id="a" min="1" max="180" step="0.01" inputmode="decimal" value="60">
+</div>
+
+<div class="playerinput b">
+<p>Player 2</p>
+<label for="b">Three-dart average</label>
+<input type="number" id="b" min="1" max="180" step="0.01" inputmode="decimal" value="40">
+</div>
+
+</div>
+
+<p class="hint" id="hint">Use recent full-leg or match averages, including doubles.</p>
+
+<div class="strength">
+
+<label for="strength">
+Handicap allowance
+<output id="allowance" for="strength">100%</output>
+</label>
+
+<input id="strength" type="range" min="0" max="100" step="5" value="100">
+
+<div class="ends">
+<span>0% · Same scores</span>
+<span>100% · Full allowance</span>
+</div>
+
+</div>
+
+<div class="presets">
+<button type="button" data-a="60" data-b="40">60 vs 40</button>
+<button type="button" data-a="75" data-b="50">75 vs 50</button>
+<button type="button" id="swap">Swap players</button>
+<button type="button" id="reset">Reset</button>
+</div>
+
+<p class="hint">
+Don't know your average?
+<a href="/games/darts-average-calculator.html">Calculate it here.</a>
+</p>
+
+</div>
+
+<div class="result" aria-live="polite">
+
+<h3>Recommended starting scores</h3>
+
+<div class="scores">
+
+<div class="score">
+<div class="name">Player 1</div>
+<strong id="sa">501</strong>
+<small id="ha">No head start</small>
+</div>
+
+<div class="score b">
+<div class="name">Player 2</div>
+<strong id="sb">334</strong>
+<small id="hb">167-point head start</small>
+</div>
+
+</div>
+
+<div class="explanation" id="explanation">
+Player 2 receives a 167-point head start.
+</div>
+
+<h3>Estimated darts to finish</h3>
+
+<div class="metric">
+
+<div class="metricrow">
+<span>Player 1</span>
+<div class="bar"><span id="ba"></span></div>
+<output id="da">25.1</output>
+</div>
+
+<div class="metricrow b">
+<span>Player 2</span>
+<div class="bar"><span id="bb"></span></div>
+<output id="db">25.1</output>
+</div>
+
+</div>
+
+<p class="disclaimer">Estimates are calculated from the entered averages and starting scores. Actual results depend on finishing ability, consistency and who throws first.</p>
+
+</div>
+</div>
+</section>
+
+<noscript>
+<p>Enable JavaScript to calculate a handicap, or use the formula below.</p>
+</noscript>
+
+<section class="guide">
+
+<h2>How does a darts handicap work?</h2>
+
+<p>A starting-score handicap reduces the number of points the lower-average player needs to score. The higher-average player starts at the normal game total. Both players still count down to zero using the same agreed finishing rules.</p>
+
+<p>This calculator uses a proportional-average method designed for informal games. It is not an official league handicap system or a guarantee of equal winning chances.</p>
+
+<div class="formula">
+Full handicap = starting total × (1 − lower average ÷ higher average)
+</div>
+
+<p>The calculator multiplies that handicap by your selected allowance, rounds it to the nearest point and subtracts it from the lower-average player's starting score. Starting scores never fall below two.</p>
+
+</section>
+
+<section class="guide">
+
+<h2>501 handicap examples</h2>
+
+<p>These examples apply the full proportional allowance, rounded to the nearest point.</p>
+
+<div class="tablewrap">
+<table>
+<thead>
+<tr>
+<th scope="col">Higher average</th>
+<th scope="col">Lower average</th>
+<th scope="col">Head start</th>
+<th scope="col">Lower player's start</th>
+</tr>
+</thead>
+
+<tbody>
+<tr><td>50</td><td>40</td><td>100</td><td>401</td></tr>
+<tr><td>60</td><td>45</td><td>125</td><td>376</td></tr>
+<tr><td>60</td><td>40</td><td>167</td><td>334</td></tr>
+<tr><td>80</td><td>60</td><td>125</td><td>376</td></tr>
+<tr><td>75</td><td>50</td><td>167</td><td>334</td></tr>
+<tr><td>90</td><td>45</td><td>251</td><td>250</td></tr>
+</tbody>
+</table>
+</div>
+
+</section>
+
+<section class="guide">
+
+<h2>How to organise a handicap darts match</h2>
+
+<ol>
+
+<li><strong>Measure both players.</strong> Use recent three-dart averages from comparable games, rather than a single exceptional leg.</li>
+
+<li><strong>Select the format.</strong> Choose 301 for a shorter game, 501 for a standard-length challenge or 701 for a longer leg.</li>
+
+<li><strong>Agree the allowance.</strong> Start at 100% for a full proportional handicap, or use a smaller percentage if you want to retain more of the skill difference.</li>
+
+<li><strong>Play the match.</strong> Use the calculated starting scores, the same checkout rules and alternate who starts each leg.</li>
+
+<li><strong>Review after several legs.</strong> If results are consistently one-sided, update the averages or agree a new allowance before the next match.</li>
+
+</ol>
+
+</section>
+
+<section class="guide">
+
+<h2>Frequently asked questions</h2>
+
+<details>
+<summary>Who gets the handicap in darts?</summary>
+<p>In this calculator, the player with the lower three-dart average gets a reduced starting score. If the two averages are equal, both start at the normal total.</p>
+</details>
+
+<details>
+<summary>Can two players start on different scores in 501?</summary>
+<p>Yes, in an agreed social handicap match. Both players can use the same double-out rule while starting from different totals.</p>
+</details>
+
+<details>
+<summary>What is a 50% darts handicap?</summary>
+<p>Here it means half of the calculated full allowance. If the full handicap is 200 points, the 50% setting gives a 100-point head start.</p>
+</details>
+
+<details>
+<summary>Is handicap darts fair for beginners?</summary>
+<p>It can make a friendly game more competitive, but scoring averages do not capture every aspect of finishing ability. Use results from several matches to find an allowance that works for both players.</p>
+</details>
+
+<details>
+<summary>Can I use this for a darts league?</summary>
+<p>It can help you explore a voluntary handicap format, but if your league has its own rules, use the league's prescribed method instead.</p>
+</details>
+
+</section>
+
+<section class="guide">
+
+<h2>More darts tools and games</h2>
+
+<div class="links">
+
+<a class="link" href="/games/darts-average-calculator.html">
+Darts average calculator
+<span>Find the three-dart averages for both players.</span>
+</a>
+
+<a class="link" href="/games/2player.html">
+Play two-player 501
+<span>Put your match-play skills to the test.</span>
+</a>
+
+<a class="link" href="/games/darts-games-for-two-players.html">
+Darts games for two players
+<span>Explore more head-to-head challenges.</span>
+</a>
+
+<a class="link" href="/games/darts-checkout-calculator.html">
+Checkout calculator
+<span>Work out your finishing combinations.</span>
+</a>
+
+<a class="link" href="/games/how-to-improve-at-darts.html">
+Improve your darts game
+<span>Build your scoring and finishing skills.</span>
+</a>
+
+<a class="link" href="/games/darts-practice-games.html">
+Darts practice games
+<span>Create a focused training routine.</span>
+</a>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<a href="/">Darts Academy</a> · Free darts games and training tools
+</footer>
+
+<script>
+"use strict";
+
+const $=id=>document.getElementById(id);
+
+function calculate(base,a,b,allowance){
+
+const high=Math.max(a,b);
+const low=Math.min(a,b);
+
+const handicap=Math.min(
+base-2,
+Math.max(
+0,
+Math.round(base*(1-low/high)*allowance/100)
+)
+);
+
+const sa=a<b?base-handicap:base;
+const sb=b<a?base-handicap:base;
+
+return {
+sa,
+sb,
+handicap,
+da:sa*3/a,
+db:sb*3/b
+};
+}
+
+function valid(el){
+return el.value!==""&&
+Number.isFinite(Number(el.value))&&
+Number(el.value)>=1&&
+Number(el.value)<=180;
+}
+
+function update(){
+
+const base=Number($("base").value);
+const allowance=Number($("strength").value);
+
+$("allowance").textContent=allowance+"%";
+
+const av=valid($("a"));
+const bv=valid($("b"));
+
+$("a").setAttribute("aria-invalid",String(!av));
+$("b").setAttribute("aria-invalid",String(!bv));
+
+$("hint").classList.toggle("error",!av||!bv);
+
+$("hint").textContent=av&&bv?
+"Use recent full-leg or match averages, including doubles.":
+"Enter both averages between 1 and 180.";
+
+if(!av||!bv){
+
+["sa","sb","ha","hb","da","db"].forEach(id=>{
+$(id).textContent="—";
+});
+
+$("ba").style.width="0%";
+$("bb").style.width="0%";
+
+$("explanation").textContent=
+"Enter two valid averages to calculate your handicap.";
+
+return;
+}
+
+const a=Number($("a").value);
+const b=Number($("b").value);
+
+const r=calculate(base,a,b,allowance);
+
+$("sa").textContent=r.sa;
+$("sb").textContent=r.sb;
+
+$("ha").textContent=r.sa===base?
+"No head start":
+(base-r.sa)+"-point head start";
+
+$("hb").textContent=r.sb===base?
+"No head start":
+(base-r.sb)+"-point head start";
+
+$("explanation").textContent=r.handicap?
+"Player "+(a<b?"1":"2")+" receives a "+r.handicap+"-point head start.":
+"Both players start at "+base+".";
+
+$("da").textContent=r.da.toFixed(1);
+$("db").textContent=r.db.toFixed(1);
+
+const max=Math.max(r.da,r.db);
+
+$("ba").style.width=(100*r.da/max)+"%";
+$("bb").style.width=(100*r.db/max)+"%";
+}
+
+["a","b","base","strength"].forEach(id=>{
+$(id).addEventListener("input",update);
+});
+
+document.querySelectorAll("[data-a]").forEach(button=>{
+button.onclick=()=>{
+$("a").value=button.dataset.a;
+$("b").value=button.dataset.b;
+update();
+};
+});
+
+$("swap").onclick=()=>{
+const a=$("a").value;
+$("a").value=$("b").value;
+$("b").value=a;
+update();
+};
+
+$("reset").onclick=()=>{
+$("base").value="501";
+$("a").value="60";
+$("b").value="40";
+$("strength").value="100";
+update();
+};
+
+/* FULL SCREEN */
+
+const tool=$("tool");
+const full=$("full");
+
+function setFit(on){
+
+document.body.classList.toggle("fit-screen",on);
+
+full.textContent=on?
+"✕ Exit full screen":
+"⛶ Full screen";
+
+full.setAttribute("aria-pressed",String(on));
+}
+
+full.onclick=async()=>{
+
+if(document.body.classList.contains("fit-screen")){
+
+if(document.fullscreenElement&&document.exitFullscreen){
+try{
+await document.exitFullscreen();
+}catch(e){}
+}
+
+setFit(false);
+return;
+}
+
+setFit(true);
+
+if(tool.requestFullscreen){
+try{
+await tool.requestFullscreen();
+}catch(e){}
+}
+};
+
+document.addEventListener("fullscreenchange",()=>{
+if(!document.fullscreenElement)setFit(false);
+});
+
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&!document.fullscreenElement){
+setFit(false);
+}
+});
+
+update();
+
+</script>
+</body>
+</html>
+
